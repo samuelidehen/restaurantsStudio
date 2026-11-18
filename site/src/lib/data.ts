@@ -42,3 +42,14 @@ export function loadSiteData(
     }),
   };
 }
+
+/** The downloaded logo (T017), if any: assets/logo.{png,jpg,jpeg,webp}. */
+export function logoPath(
+  slug: string,
+  contentDir = process.env['CONTENT_DIR'] ?? '../content/restaurants',
+): string | undefined {
+  const dir = resolve(join(contentDir, slug, 'assets'));
+  return ['png', 'jpg', 'jpeg', 'webp']
+    .map((ext) => join(dir, `logo.${ext}`))
+    .find((f) => existsSync(f));
+}

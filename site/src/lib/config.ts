@@ -13,6 +13,11 @@ export interface BuildConfig {
   mode: SiteMode;
   /** Canonical origin for production, e.g. https://oziaspizza.ca. Unused in demo mode. */
   siteUrl: string | undefined;
+  /**
+   * Where the built site is reachable, for absolute og:image URLs: SITE_URL in production, else the
+   * demo host from DEMO_ORIGIN (e.g. https://demos.example.ca) once Cloudflare is set up (T061).
+   */
+  publicOrigin: string | undefined;
 }
 
 export function readBuildConfig(env: Record<string, string | undefined>): BuildConfig {
@@ -24,5 +29,11 @@ export function readBuildConfig(env: Record<string, string | undefined>): BuildC
   if (mode === 'production' && !siteUrl?.startsWith('https://')) {
     throw new Error('SITE_MODE=production needs SITE_URL=https://<client domain>');
   }
-  return { slug, mode, siteUrl: mode === 'production' ? siteUrl : undefined };
+  const demoOrigin = env['DEMO_ORIGIN']?.startsWith('https://') ? env['DEMO_ORIGIN'] : undefined;
+  return {
+    slug,
+    mode,
+    siteUrl: mode === 'production' ? siteUrl : undefined,
+    publicOrigin: mode === 'production' ? siteUrl : demoOrigin,
+  };
 }

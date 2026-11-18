@@ -55,6 +55,10 @@ try {
     assert.match(prod('fr'), new RegExp(`"@id":"${DOMAIN}/fr/#restaurant"`));
     assert.doesNotMatch(demo('fr'), /"@id"/);
   });
+  check('og:image is absolute on the client domain in production', () => {
+    assert.match(prod('fr'), new RegExp(`<meta property="og:image" content="${DOMAIN}/fr/og.png"`));
+    assert.match(prod('fr'), new RegExp(`<meta property="og:url" content="${DOMAIN}/fr/"`));
+  });
   check('production without SITE_URL fails the build', () => {
     assert.throws(() =>
       execFileSync('pnpm', ['--filter', '@rdsf/site', 'exec', 'astro', 'build'], {

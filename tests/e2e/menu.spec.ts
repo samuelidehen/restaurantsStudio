@@ -72,3 +72,23 @@ test('menu carries schema.org Restaurant + Menu JSON-LD and a local-SEO title (T
   await page.goto(`${DEMO}en/`);
   await expect(page).toHaveTitle('Pizza delivery in Otterburn Park | Ozias Pizza');
 });
+
+test('link previews: Open Graph tags and a generated 1200×630 image per language (T037)', async ({
+  page,
+  request,
+}) => {
+  for (const lang of ['fr', 'en']) {
+    await page.goto(`${DEMO}${lang}/menu/`);
+    const og = (p: string) => page.locator(`meta[property="og:${p}"]`).getAttribute('content');
+    expect(await og('title')).toBe('Menu · Ozias Pizza, Otterburn Park');
+    expect(await og('locale')).toBe(lang === 'fr' ? 'fr_CA' : 'en_CA');
+    const image = await og('image');
+    expect(image).toBe(`${DEMO}${lang}/og.png`);
+    const res = await request.get(image ?? '');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toBe('image/png');
+    // PNG IHDR: width and height are big-endian at bytes 16 and 20.
+    const png = await res.body();
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  }
+});

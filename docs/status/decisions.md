@@ -196,3 +196,12 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
 - Date: 2026-11-18 · Status: accepted (owner, Gate 4)
 - Decision: The ozias-pizza demo is approved. The defaults stay for now and the owner will update them if needed: assumed pizza sizes (+3/+6/+9 $) and extras (1,50–2,00 $) until real prices go into `menu-overrides.json`; prep times of 20 min (pickup) and 45 min (delivery); the privacy and terms templates, which need review before any site takes real orders (spec 002).
 - Consequences: Phase 3 starts (T030).
+
+## ADR-025: SEO and link-preview details (T036–T037)
+- Date: 2026-11-18 · Status: accepted
+- Decision:
+  - `SITE_MODE=production` requires `SITE_URL=https://…`; without it, the build fails. Demos ignore `SITE_URL`, so a demo can never emit canonical URLs, hreflang links or absolute JSON-LD URLs. `pnpm test:modes` checks this in CI.
+  - JSON-LD: `Restaurant`, plus the full `Menu` on the menu page only, so the home page stays small. Items listed at $0.00 get no price.
+  - OG images are 1200×630 PNGs, built per language by `sharp` at build time. They use generic font stacks because librsvg can't load the woff2 fonts. Demo images carry "Website concept by Haven Studios", so a shared link can't pass for the restaurant's official site.
+  - Crawlers need an absolute `og:image` URL. In production that's `SITE_URL`; for demos it's `DEMO_ORIGIN` (https only), which is set once the Cloudflare host exists (T061). Until then the URL is root-relative, so the image appears on the site but not in link previews.
+- Consequences: T061 must set `DEMO_ORIGIN` in the deploy build.

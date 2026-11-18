@@ -87,3 +87,9 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Checks: 186 unit, 76 e2e (axe on 18 pages, no non-GET or third-party requests, no customer data in storage), Lighthouse 99–100 on home/menu/cart/checkout/about/privacy. JS gz: home 2 KB, menu 34 KB, checkout 53 KB.
 - Owner to review before launch: privacy/terms wording is a template (Law 25 essentials), not legal advice; prep times; the assumed pizza sizes/toppings (+3/+6/+9 $, extras 1,50–2,00 $).
 - Next: Gate 4. After approval, Phase 3 (T030 upsell…).
+
+## 2026-11-18: T030–T037 (Phase 3 complete)
+- T030 upsell row in the cart; T031 the best active offer applied at checkout and recorded on `OrderPayload.offer`, with the discount shown on the confirmation; T032 free-delivery progress bar; T033 "Order again" (menu lines only, repriced against the current menu); T034 club sign-up with Law 25 / CASL express consent (never submits, stores nothing); T035 "order direct" comparison table (`brand.json showAppComparison`), with an e2e guard that no page names an app or the menu platform; T036 JSON-LD, local-SEO titles, `pnpm test:modes` (demo vs. production builds, in CI); T037 1200×630 OG images per language.
+- Decisions: ADR-025. Production builds require `SITE_URL`. Absolute `og:image` URLs in demos need `DEMO_ORIGIN`, which is added to T061.
+- Checks: 208 unit tests, 83 e2e tests, test:modes 11/11, Lighthouse budgets green.
+- Next: Phase 4 (T040 token system).

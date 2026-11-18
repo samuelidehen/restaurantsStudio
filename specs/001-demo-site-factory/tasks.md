@@ -60,7 +60,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T034** [P] Loyalty/club signup UI with Law 25 / CASL consent (no submit in demo).
 - [x] **T035** [P] "Order direct & save" comparison block (toggle in `brand.json`).
 - [x] **T036** JSON-LD (Restaurant, Menu, Offer, hours) validated in tests; local-SEO titles/meta FR/EN; `SITE_MODE` switch (ADR-012) with a test that the banner and noindex are present when it is off.
-- [ ] **T037** OG image generation per restaurant.
+- [x] **T037** OG image generation per restaurant.
 
 ## Phase 4 — Templates & branding
 - [ ] **T040** Token system: CSS variables from `brand.json`; contrast guard (auto-adjusts to AA).
@@ -84,6 +84,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
   - `_headers` sets noindex on `/*`;
   - document the Zero Trust Access setup for `/gallery*` in `docs/deploy.md`;
   - add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` to `.env.example`.
+  - set `DEMO_ORIGIN` to the demo host in the deploy build, so link previews get an absolute `og:image` (ADR-025).
   *Done when:* a pilot demo is live on `*.pages.dev`, `curl -I` shows `X-Robots-Tag`, and `/gallery/` asks for a login.
 - [ ] **T062** `pnpm qa` runs Lighthouse + axe + e2e per demo and fails on budget misses.
 - 🚦 **GATE 6:** 10 pilot demos deployed privately, QA green (ADR-009).
