@@ -1,0 +1,41 @@
+---
+import Base from '../../../layouts/Base.astro';
+import LegalSections from '../../../components/LegalSections.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { LOCALES, t, type Lang } from '../../../i18n/i18n';
+import { STUDIO_NAME } from '../../../lib/config';
+import { getSite } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const { restaurant, config } = getSite();
+const { street, city, province, postal } = restaurant.address;
+const params = {
+  restaurant: restaurant.name,
+  phone: restaurant.phone,
+  address: `${street}, ${city} (${province}) ${postal}`,
+  studio: STUDIO_NAME,
+};
+---
+
+<Base
+  lang={lang}
+  title={t(lang, 'privacy.title', { restaurant: restaurant.name })}
+  description={t(lang, 'privacy.description', { restaurant: restaurant.name })}
+>
+  <article class="mx-auto max-w-3xl px-4 pt-8">
+    <PageHeader title={t(lang, 'privacy.heading')} />
+    <p class="mt-2 text-sm text-[var(--color-muted)]">{t(lang, 'privacy.updated', { date: t(lang, 'page.updatedDate') })}</p>
+    {
+      config.mode === 'demo' && (
+        <p class="mt-6 rounded-xl bg-accent/30 p-4 font-semibold" data-testid="legal-demo-note">
+          {t(lang, 'privacy.demo', params)}
+        </p>
+      )
+    }
+    <LegalSections lang={lang} prefix="privacy" params={params} />
+  </article>
+</Base>

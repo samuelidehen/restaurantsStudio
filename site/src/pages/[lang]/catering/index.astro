@@ -1,0 +1,70 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { LOCALES, pageHref, t, type Lang } from '../../../i18n/i18n';
+import { groupSections } from '../../../lib/copy';
+import { sentenceCase, telHref } from '../../../lib/format';
+import { getSite } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const { restaurant, menu } = getSite();
+const { name, phone, address } = restaurant;
+const ideas = groupSections(menu);
+const menuHref = pageHref(import.meta.env.BASE_URL, lang, 'menu');
+const steps = [t(lang, 'catering.step1', { phone }), t(lang, 'catering.step2'), t(lang, 'catering.step3')];
+---
+
+<Base
+  lang={lang}
+  title={t(lang, 'catering.title', { restaurant: name })}
+  description={t(lang, 'catering.description', { restaurant: name, city: address.city })}
+>
+  <div class="mx-auto max-w-5xl px-4 pt-8">
+    <PageHeader title={t(lang, 'catering.heading')} lead={t(lang, 'catering.intro', { restaurant: name })} />
+    <section aria-labelledby="how" class="mt-8 rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-black/5">
+      <h2 id="how" class="font-display text-2xl font-bold">{t(lang, 'catering.how')}</h2>
+      <ol class="mt-4 space-y-3">
+        {
+          steps.map((step, i) => (
+            <li class="flex gap-4">
+              <span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-full bg-primary font-bold text-white">
+                {i + 1}
+              </span>
+              <span class="pt-1.5">{step}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <a
+        href={telHref(phone)}
+        class="mt-6 inline-flex min-h-12 items-center rounded-full bg-primary px-6 font-semibold text-white"
+        >{t(lang, 'catering.call')}</a
+      >
+    </section>
+    {
+      ideas.length > 0 && (
+        <section aria-labelledby="ideas" class="mt-10">
+          <h2 id="ideas" class="font-display text-2xl font-bold">
+            {t(lang, 'catering.ideas')}
+          </h2>
+          <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {ideas.map((s) => (
+              <li>
+                <a
+                  href={`${menuHref}#${s.id}`}
+                  class="flex min-h-16 items-center rounded-xl border border-black/10 bg-[var(--color-surface)] p-4 font-semibold hover:border-primary"
+                >
+                  {sentenceCase(s.name[lang], lang)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Base>

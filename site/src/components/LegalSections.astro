@@ -1,0 +1,28 @@
+---
+// Numbered sections from the catalog: `<prefix>.s1.title` / `<prefix>.s1.body`, … until one is missing.
+import { isMessageKey, t, type Lang } from '../i18n/i18n';
+
+interface Props {
+  lang: Lang;
+  prefix: 'privacy' | 'terms';
+  params: Record<string, string>;
+}
+
+const { lang, prefix, params } = Astro.props;
+const sections: { title: string; body: string }[] = [];
+for (let i = 1; ; i++) {
+  const title = `${prefix}.s${String(i)}.title`;
+  const body = `${prefix}.s${String(i)}.body`;
+  if (!isMessageKey(title) || !isMessageKey(body)) break;
+  sections.push({ title: t(lang, title), body: t(lang, body, params) });
+}
+---
+
+{
+  sections.map((s) => (
+    <section class="mt-8">
+      <h2 class="font-display text-2xl font-bold">{s.title}</h2>
+      <p class="mt-2 leading-relaxed">{s.body}</p>
+    </section>
+  ))
+}

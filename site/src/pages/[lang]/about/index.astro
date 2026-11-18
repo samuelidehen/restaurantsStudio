@@ -1,0 +1,112 @@
+---
+import Base from '../../../layouts/Base.astro';
+import OpenStatus from '../../../components/OpenStatus.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { LOCALES, t, type Lang, type MessageKey } from '../../../i18n/i18n';
+import { cuisineList } from '../../../lib/copy';
+import { telHref, weeklyHours } from '../../../lib/format';
+import { deliveryZone } from '../../../lib/geo';
+import { deliveryTerms, directionsHref } from '../../../lib/home';
+import { formatCents } from '../../../lib/money';
+import { getSite } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const { restaurant, menu, brand } = getSite();
+const { name, address, phone } = restaurant;
+const cuisines = cuisineList(restaurant, lang);
+const zone = deliveryZone(restaurant, brand);
+const terms = deliveryTerms(brand);
+const money = (cents: number) => formatCents(cents, lang, menu.currency);
+const PAYMENT: Record<string, MessageKey> = { Credit: 'payment.Credit', Cash: 'payment.Cash', Paypal: 'payment.Paypal' };
+const payment = restaurant.payment.map((p) => (PAYMENT[p] ? t(lang, PAYMENT[p]) : p)).join(', ');
+const card = 'rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-black/5';
+---
+
+<Base
+  lang={lang}
+  title={t(lang, 'about.title', { restaurant: name })}
+  description={t(lang, 'about.description', { restaurant: name, city: address.city })}
+>
+  <div class="mx-auto max-w-5xl px-4 pt-8">
+    <PageHeader
+      title={t(lang, 'about.heading')}
+      lead={cuisines
+        ? t(lang, 'about.intro', { restaurant: name, cuisines, city: address.city })
+        : t(lang, 'about.introPlain', { restaurant: name, city: address.city })}
+    />
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <section aria-labelledby="contact" class={card}>
+        <h2 id="contact" class="font-display text-2xl font-bold">{t(lang, 'about.contact')}</h2>
+        <dl class="mt-4 space-y-3">
+          <div>
+            <dt class="text-sm text-[var(--color-muted)]">{t(lang, 'about.address')}</dt>
+            <dd>
+              <address class="not-italic">
+                {address.street}<br />{address.city}, {address.province}
+                {address.postal}
+              </address>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm text-[var(--color-muted)]">{t(lang, 'about.phone')}</dt>
+            <dd><a class="font-semibold underline underline-offset-4" href={telHref(phone)}>{phone}</a></dd>
+          </div>
+          {
+            payment && (
+              <div>
+                <dt class="text-sm text-[var(--color-muted)]">{t(lang, 'about.payment')}</dt>
+                <dd class="first-letter:uppercase">{payment}</dd>
+              </div>
+            )
+          }
+          <div>
+            <dt class="text-sm text-[var(--color-muted)]">{t(lang, 'about.delivery')}</dt>
+            <dd>
+              {
+                zone.kind === 'circle'
+                  ? t(lang, 'home.deliveryArea', { km: zone.radiusKm })
+                  : t(lang, 'home.deliveryAreaPolygon')
+              }
+              {' '}
+              {t(lang, 'about.deliveryTerms', { fee: money(terms.feeCents), threshold: money(terms.freeOverCents) })}
+            </dd>
+          </div>
+        </dl>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={telHref(phone)}
+            class="inline-flex min-h-12 items-center rounded-full bg-primary px-5 font-semibold text-white"
+            >{t(lang, 'about.call', { phone })}</a
+          >
+          <a
+            href={directionsHref(restaurant)}
+            rel="noopener"
+            target="_blank"
+            class="inline-flex min-h-12 items-center rounded-full border-2 border-current px-5 font-semibold"
+            >{t(lang, 'home.directions')}</a
+          >
+        </div>
+      </section>
+      <section aria-labelledby="hours" class={card}>
+        <h2 id="hours" class="font-display text-2xl font-bold">{t(lang, 'hours.title')}</h2>
+        <OpenStatus lang={lang} class="mt-2" />
+        <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
+          {
+            weeklyHours(restaurant.hours, lang).map(({ day, ranges }) => (
+              <>
+                <dt class="capitalize">{t(lang, `day.${day}`)}</dt>
+                <dd class="text-[var(--color-muted)]">
+                  {ranges.length ? ranges.join(', ') : t(lang, 'hours.closed')}
+                </dd>
+              </>
+            ))
+          }
+        </dl>
+      </section>
+    </div>
+  </div>
+</Base>

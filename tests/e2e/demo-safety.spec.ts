@@ -14,6 +14,14 @@ const PAGES = [
   'en/checkout/',
   'fr/confirmation/',
   'en/confirmation/',
+  'fr/about/',
+  'en/about/',
+  'fr/catering/',
+  'en/catering/',
+  'fr/privacy/',
+  'en/privacy/',
+  'fr/terms/',
+  'en/terms/',
 ];
 
 test.describe('demo safety', () => {
