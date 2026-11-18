@@ -15,12 +15,15 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
+    "build:fixture": "tsx scripts/build-fixture.ts",
     "e2e": "playwright test",
+    "lhci": "lhci autorun",
     "prepare": "simple-git-hooks"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
     "@eslint/js": "10.0.1",
+    "@lhci/cli": "0.16.1",
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.6",
     "eslint": "10.15.0",
