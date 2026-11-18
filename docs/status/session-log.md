@@ -51,3 +51,10 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Decisions: ADR-008 to ADR-017
 - Blockers / questions for owner: approve Gate 2 (spec, plan, ADR-017); deferred: studio domain + contact details; optional `sudo chown -R 501:20 ~/.npm`
 - Next: after Gate 2 approval → T010 (`packages/schema`)
+
+## 2026-11-18 — Gate 2 approved; T010 schema
+- Tasks: Gate 2 ✅ (ADR-017 accepted), T010 [x]
+- Changed: `packages/schema` (`@rdsf/schema`: common, restaurant, menu, brand, lead, deploy, validate); zod 4.6.7; `allowImportingTsExtensions`; ESLint allows `!` in `*.test.ts` only; plan §4 synced with the code
+- Verified: lint, typecheck, unit 20/20 (incl. slug/file/field error message)
+- Decisions: none new (plan §4 refined, no stack change)
+- Next: T011 (save FR+EN fixtures: ozias-pizza + one Indian + one sushi, QC)

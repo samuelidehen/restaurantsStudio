@@ -108,6 +108,7 @@ Each package is added in the task that first needs it, at the version above. If 
 ```
 
 ## 4. Data model (Zod, in `packages/schema`)
+Implemented in T010 as `@rdsf/schema`. The code is authoritative; this is a summary. Every object is strict (unknown keys fail), text is `Localized` (`{fr, en}`, both non-empty), and asset paths must be local (ADR-006).
 ```ts
 Restaurant {
   slug: string; name: string; phone: string;
@@ -133,13 +134,19 @@ Item {
 }
 OptionGroup { id; name:{fr;en}; min; max; source:'scraped'|'assumed'|'manual';
               choices: { id; name:{fr;en}; priceDeltaCents }[] }
-Brand { template:'classic'|'modern'|'fresh'; colors?:{primary;accent;bg;text};
+Offer { id; title:{fr;en}; description?:{fr;en}; percentOff?: number }   // refined in T015
+Brand { template:'classic'|'modern'|'fresh' = 'classic'; colors?:{primary?;accent?;bg?;text?};
         fonts?:{heading;body}; logo?; hero?; tagline?:{fr;en};
-        deliveryFeeCents; freeDeliveryOverCents; deliveryRadiusKm;
-        bestSellers?: itemId[]; upsellSections?: sectionId[]; showAppComparison: boolean }
-        // delivery defaults (ADR-010): 399 / 3500 / 10, fee 0 when features.freeDelivery
+        deliveryFeeCents?; freeDeliveryOverCents?; deliveryRadiusKm?;
+        bestSellers?: itemId[]; upsellSections?: sectionId[]; showAppComparison = true;
+        currentSite?: url }                    // brand.json: all optional, `{}` is valid
+        // unset delivery fields fall back to DELIVERY_DEFAULTS (ADR-010): 399 / 3500 / 10, fee 0 when features.freeDelivery
 Deploy { token: string }                       // deploy.json, generated once (ADR-013)
-Lead { slug; status; contact?; lastTouch?; notes? }
+Lead { slug; status: 'not-contacted'|'demo-built'|'pitched'|'follow-up'|'won'|'lost'; contact?; lastTouch?: YYYY-MM-DD; notes? }
+
+// Invariants enforced by the schema: priceCents null ⇒ 'missing-price' flag; any assumed option
+// group ⇒ 'assumed-options' flag; item ids unique per menu; option group min ≤ max and min ≤ choices.
+// validate() / parseOrThrow() report errors as "<slug>/<file> is invalid: - <field.path>: <message>".
 ```
 
 ## 5. Parsing notes (verified 2026-11-18 on `/en/ozias-pizza/menu`)

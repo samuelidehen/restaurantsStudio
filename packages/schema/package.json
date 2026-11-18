@@ -1,0 +1,13 @@
+{
+  "name": "@rdsf/schema",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zod schemas and inferred types: the single source of truth for restaurant, menu, brand, lead and deploy data.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

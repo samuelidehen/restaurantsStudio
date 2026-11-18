@@ -37,5 +37,10 @@ export default defineConfig(
       ],
     },
   },
+  {
+    // Tests index into known fixtures; a wrong index fails the test anyway.
+    files: ['**/*.test.ts'],
+    rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
+  },
   prettier,
 );
