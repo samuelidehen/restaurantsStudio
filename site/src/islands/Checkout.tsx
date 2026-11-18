@@ -11,6 +11,7 @@ import {
   type CheckoutForm,
 } from '../lib/checkout';
 import { confirmationKey, toConfirmation } from '../lib/confirmation';
+import { lastOrderKey, serializeLastOrder } from '../lib/last-order';
 import { checkPostal, type Lookup } from '../lib/delivery-check';
 import { formatTime } from '../lib/format';
 import type { DeliveryZone, LatLng } from '../lib/geo';
@@ -229,6 +230,15 @@ export default function Checkout(props: Props) {
         );
       } catch {
         // storage blocked: the confirmation page falls back to a generic thank-you
+      }
+      try {
+        // Menu lines only, for "Order again" (T033, ADR-016).
+        localStorage.setItem(
+          lastOrderKey(props.slug),
+          serializeLastOrder(cart.value.lines, new Date()),
+        );
+      } catch {
+        // storage blocked: no reorder shortcut next time
       }
       clearCart();
       location.assign(links.confirmation);

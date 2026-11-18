@@ -224,3 +224,24 @@ test('the cart key holds menu lines only, before and after checkout', async ({ p
     'v',
   ]);
 });
+
+test('order again: the last order refills the cart from the menu page (T033)', async ({ page }) => {
+  await page.clock.setFixedTime(OPEN);
+  await page.goto(`${DEMO}fr/menu/`);
+  await expect(page.getByTestId('reorder')).toHaveCount(0);
+  await addLargePizzaWithTopping(page, COPY.fr);
+  await page.goto(`${DEMO}fr/checkout/`);
+  await page.getByText('Cueillette', { exact: true }).click();
+  await page.getByLabel('Nom', { exact: true }).fill(CUSTOMER.name);
+  await page.getByLabel('Téléphone').fill(CUSTOMER.phone);
+  await page.getByRole('button', { name: /^Passer la commande · / }).click();
+  await expect(page.getByTestId('order-number')).toBeVisible();
+  expectNoCustomerData(await storageDump(page));
+
+  await page.goto(`${DEMO}fr/menu/`);
+  const card = page.getByTestId('reorder');
+  await expect(card).toContainText('1 × Pizza Nature');
+  await card.getByRole('button', { name: 'Commander à nouveau' }).click();
+  await expect(page).toHaveURL(new RegExp(`${DEMO}fr/cart/$`));
+  await expect(page.locator('[data-cart-line="127273"]')).toContainText('Grande, Fromage');
+});

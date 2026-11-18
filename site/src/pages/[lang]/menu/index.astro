@@ -1,8 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import ItemSheet from '../../../islands/ItemSheet';
+import ReorderCard from '../../../islands/ReorderCard';
 import type { SheetItem } from '../../../lib/cart';
-import { LOCALES, t, type Lang } from '../../../i18n/i18n';
+import { LOCALES, pageHref, t, type Lang } from '../../../i18n/i18n';
 import { capitalize, searchKey, sentenceCase, telHref } from '../../../lib/format';
 import { activeOffers } from '../../../lib/home';
 import { formatCents } from '../../../lib/money';
@@ -74,6 +75,13 @@ const searchMessages = {
         </p>
       )
     }
+    <ReorderCard
+      client:idle
+      lang={lang}
+      slug={restaurant.slug}
+      cartHref={pageHref(import.meta.env.BASE_URL, lang, 'cart')}
+      messages={{ title: t(lang, 'reorder.title'), cta: t(lang, 'reorder.cta'), more: t(lang, 'reorder.more', { count: '{count}' }) }}
+    />
     <search class="mt-6 block">
       <label for="menu-search" class="sr-only">{t(lang, 'menu.search')}</label>
       <div class="relative">
