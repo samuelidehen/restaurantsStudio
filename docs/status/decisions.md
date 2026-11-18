@@ -80,11 +80,59 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
   - The GitHub Pages fallback is dropped.
   - Production client sites can later use separate Cloudflare Pages projects on their own domains (spec 002).
 
-## ADR-008: Marketplace food/section photos — pending owner
-- Date: 2026-11-18 · Status: proposed
+## ADR-008: Marketplace food/section photos — stock/AI until the licence is confirmed
+- Date: 2026-11-18 · Status: accepted (owner approved the default, 2026-11-18)
 - Context: The menu pages include section and item photos hosted on the marketplace CDN. ADR-006 covers names and logos only.
 - Options:
   - (a) The owner confirms these photos are also covered by their licence, so they are downloaded with provenance.
   - (b) Use licensed stock or AI-generated food images, marked in `assets.json`.
   - (c) Use photos supplied by the restaurant.
-- Default until decided: (b), with (c) when available.
+- Decision: **(b)**, licensed stock or AI-generated food images marked in `assets.json`, and **(c)** whenever a restaurant supplies photos. Marketplace CDN photos are **not** downloaded or hot-linked.
+- Consequences: Option (a) needs a new ADR in which the owner confirms in writing that their licence covers marketplace photos.
+
+## ADR-009: Pilot batch is 10 restaurants
+- Date: 2026-11-18 · Status: accepted (owner)
+- Context: Spec §7 proposed 5 pilot restaurants.
+- Decision: The pilot is **10** restaurants: `ozias-pizza` plus the 9 Québec standalone pizzerias in Montréal, Laval or the South Shore with the most menu items. The agent proposes the list after T012 (import) and T013 (fetch); the owner confirms it. The T011 parser fixtures add one Indian and one sushi restaurant from Québec, chosen by the agent.
+- Consequences: Gate 6, T070 and the plan's Phase 7 say 10 instead of 5. Twice the pitch-kit and QA runtime for the pilot.
+
+## ADR-010: Delivery defaults
+- Date: 2026-11-18 · Status: accepted (owner approved the default)
+- Decision: `deliveryFeeCents = 399`, `freeDeliveryOverCents = 3500`, `deliveryRadiusKm = 10`. If the source data advertises "✓ Free Delivery", the default fee is **0** so the demo doesn't contradict what the restaurant already offers. `brand.json` can override all three.
+- Consequences: The import parses the `✓ …` flags out of `menu_categories` into structured fields.
+
+## ADR-011: Import Québec standalone restaurants by default
+- Date: 2026-11-18 · Status: accepted (owner approved the default)
+- Context: Of the 338 standalone rows, 30 are in the US (MA, NH, RI) and 4 in Ontario. US sites would need USD, US sales tax and English as the default language, which spec 001 doesn't cover.
+- Decision: `pnpm import` defaults to `type=standalone` **and** `province=QC` (308 rows). The `--province <code|all>` and `--include-chains` flags widen the scope. Schemas keep `currency: 'CAD'|'USD'` and a tax table by region so other regions can be added later.
+- Consequences: The T012 *Done when* target becomes 308 restaurants (338 with `--province all`).
+
+## ADR-012: A single `SITE_MODE` switch replaces `DEMO_MODE` and `PRODUCTION_MODE`
+- Date: 2026-11-18 · Status: accepted (owner approved the default)
+- Context: Two booleans allow contradictory states (both true, or both false).
+- Decision: There is one build-time variable, `SITE_MODE=demo|production`, and it defaults to `demo`. Any missing or unknown value builds as `demo`. "Demo mode" in the docs means `SITE_MODE=demo`.
+- Consequences: Constitution §2.6, spec US-6 AC4 and CLAUDE.md are reworded to match. Production mode stays unreachable in spec 001 apart from its test.
+
+## ADR-013: Demo URL tokens live in a generated `deploy.json`
+- Date: 2026-11-18 · Status: accepted (owner approved the default)
+- Context: Plan §8 stored the URL token in `brand.json`, but `brand.json` is manual and tooling must never write it.
+- Decision: Tooling creates `content/restaurants/<slug>/deploy.json` with `{ "token": "<8-char base32>" }` the first time a demo is built, and never changes an existing token. Rotating a token is a manual delete followed by a rebuild.
+- Consequences: Demo URLs stay stable, and `brand.json` stays purely manual.
+
+## ADR-014: The private gallery lives at `/gallery/`
+- Date: 2026-11-18 · Status: accepted (owner approved the default)
+- Context: Astro ignores page files that start with `_`, so `/_index` would need special handling.
+- Decision: The gallery is built to `dist/gallery/` and protected by Cloudflare Zero Trust Access on `/gallery*`.
+- Consequences: T044 and T061 refer to `/gallery/`.
+
+## ADR-015: Gate 2 follows T006; logo download follows T013
+- Date: 2026-11-18 · Status: accepted (owner approved the default)
+- Context: PROMPT.md asks for Phase 0 (T001–T006, including a green CI run) before Gate 2, but `tasks.md` placed the gate before T005. T003b needs the pilot list and the polite fetcher, which only exist after T012 and T013.
+- Decision: Gate 2 now sits after T006. T003b moves to Phase 1 as T016, after T015.
+- Consequences: The owner reviews the plan with working tooling and CI.
+
+## ADR-016: Checkout never persists customer data
+- Date: 2026-11-18 · Status: accepted (owner approved the default)
+- Context: The cart (NFR-5) and "reorder last order" (US-5 AC4) use local storage, while constitution §2.1 forbids storing PII.
+- Decision: Local storage holds only cart lines and the last order's line items (item ids, options, quantities). Customer name, phone, email, address and notes stay in memory and are discarded after the demo confirmation. An e2e test checks that local storage has no customer fields after checkout.
+- Consequences: Covered by T029.

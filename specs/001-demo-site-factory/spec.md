@@ -1,7 +1,7 @@
 # Feature Spec 001 — Restaurant Demo Site Factory
 
 - **Status:** Draft → awaiting owner approval (Gate 1)
-- **Owner:** {OWNER}
+- **Owner:** Samuel Haven (Haven Studios)
 - **Last updated:** 2026-11-18
 - **Related:** `../constitution.md`, `./plan.md`, `./tasks.md`
 
@@ -30,7 +30,7 @@ Build a factory that turns one row of restaurant data (plus its public menu) int
 
 ### US-1 Import the restaurant list (P1)
 As the owner, I can import `restomenu_restaurants.csv`, which creates a validated record for each restaurant.
-- AC1: Only rows with `type=standalone` are imported by default; a flag includes multi-location brands.
+- AC1: Only rows with `type=standalone` in Québec are imported by default (ADR-011); flags include other provinces/states and multi-location brands.
 - AC2: Invalid rows are reported with slug + field. They do not abort the import.
 - AC3: Re-running the import is idempotent. Manual overrides are never overwritten.
 
@@ -77,7 +77,7 @@ As a diner on the demo, I see features that grow the average order and repeat bu
 - AC1: JSON-LD for `Restaurant`, `Menu`, `MenuSection`, `MenuItem`, `OpeningHoursSpecification` and `Offer`.
 - AC2: Local-SEO page titles and meta in FR/EN, e.g. "Pizza livraison Otterburn Park | Ozias Pizza".
 - AC3: Open Graph image auto-generated per restaurant.
-- AC4: A "production mode" switch (default off) removes the demo banner and noindex, and sets the canonical URL to the client's domain. **This switch exists only so a signed client's site can go live (ADR-005).** Real checkout arrives with spec 002.
+- AC4: A "production mode" switch (`SITE_MODE`, default `demo`, ADR-012) removes the demo banner and noindex, and sets the canonical URL to the client's domain. **This switch exists only so a signed client's site can go live (ADR-005).** Real checkout arrives with spec 002.
 
 ### US-7 Pitch kit (P2)
 As the owner, I can produce sales collateral for each restaurant:
@@ -110,13 +110,14 @@ Resolved 2026-11-18:
 - ✅ Real names and logos may be used; the owner holds the licence (ADR-006).
 - ✅ Former-employer conflict: cleared (ADR-003).
 
-Still open:
 - ✅ Demo hosting: **Cloudflare Pages** with Access protecting the gallery (ADR-007).
-- [NEEDS CLARIFICATION: Haven Studios domain for `demos.<domain>`. Until then, use the `*.pages.dev` address.]
-- [NEEDS CLARIFICATION: Marketplace food/section photos. Are they covered by the owner's licence? (ADR-008). Default: stock/AI placeholders.]
-- [NEEDS CLARIFICATION: Haven Studios contact details for the pitch kit and banner link: email, phone, website, and the logo file]
-- [NEEDS CLARIFICATION: Which 5 restaurants to use as the pilot batch? Default: `ozias-pizza` + 4 standalone pizzerias in Montréal / Laval / South Shore with the most menu items]
-- [NEEDS CLARIFICATION: Delivery fee and free-delivery threshold defaults. Proposal: $3.99 fee, free over $35; can be overridden per restaurant in `brand.json`]
+- ✅ Marketplace food/section photos: stock/AI images, or photos the restaurant supplies; no marketplace photos (ADR-008).
+- ✅ Pilot batch: **10** restaurants, `ozias-pizza` + 9 Québec standalone pizzerias in Montréal / Laval / South Shore with the most menu items; the list is proposed after import + fetch (ADR-009).
+- ✅ Delivery defaults: $3.99 fee, free over $35, 10 km radius; fee $0 when the source says "Free Delivery"; overridable in `brand.json` (ADR-010).
+
+Deferred (owner: Samuel Haven):
+- Haven Studios domain for `demos.<domain>`. Use the `*.pages.dev` address until it is provided; needed only for the custom subdomain in T061.
+- Haven Studios contact details (email, phone, website, logo file) for the banner link and pitch kit. Placeholders until provided; required before Gate 6 / Phase 5 output is pitched.
 
 ### FR-PROD-1 Production readiness (added 2026-11-18, ADR-005)
 - Checkout calls an `OrderSubmitter` interface. Spec 001 ships only `DemoSubmitter` (no network). Spec 002 adds the real implementation.

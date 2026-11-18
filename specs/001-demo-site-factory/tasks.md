@@ -12,26 +12,26 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
   *Done when:* `pnpm install` succeeds; first commit made and pushed to the private repo.
 - [x] **T002** Move `restomenu_restaurants.csv` → `data/raw/`; create `data/leads.csv` with headers.
   *Done when:* files exist at the new paths and the docs reference the new paths.
-- [~] **T003** Resolve every `[NEEDS CLARIFICATION]` in spec.md with the owner; record the answers as ADRs.
-  *Progress 2026-11-18:* studio name, production path, names and logos, and the employer conflict are resolved (ADR-003 to ADR-006). Still open: hosting (ADR-007), food photos (ADR-008), studio contact details, pilot list, delivery defaults.
+- [x] **T003** Resolve every `[NEEDS CLARIFICATION]` in spec.md with the owner; record the answers as ADRs.
+  *Done 2026-11-18:* ADR-003 to ADR-016. Domain and studio contact details are deferred with owner Samuel Haven (spec §7).
   *Done when:* spec.md has no open markers, or each is explicitly deferred with an owner.
-- [ ] **T003b** Download each pilot restaurant's logo once into `content/restaurants/<slug>/assets/` with an `assets.json` provenance entry (ADR-006). The logo URL is the JSON-LD `image` field.
 - [ ] **T004** Refine plan.md (versions, any stack changes, with an ADR for each change).
-- 🚦 **GATE 2:** owner approves the spec and plan. Do not start Phase 1 before approval.
 - [ ] **T005** Tooling: TypeScript strict, ESLint, Prettier, Vitest, Playwright, lint-staged + simple-git-hooks.
 - [ ] **T006** CI (GitHub Actions): install → lint → typecheck → unit → build fixture demo → e2e → Lighthouse CI budgets.
   *Done when:* CI is green on an empty demo.
+- 🚦 **GATE 2:** owner approves the spec and plan, with tooling and CI green (ADR-015). Do not start Phase 1 before approval.
 
 ## Phase 1 — Data pipeline
 - [ ] **T010** `packages/schema`: Zod schemas from plan §4, with inferred types exported.
 - [ ] **T011** [P] Save fixtures: `ozias-pizza` (pizza), one Indian and one sushi restaurant, FR + EN HTML → `tests/fixtures/`.
 - [ ] **T012** `pnpm import`: CSV → `content/restaurants/<slug>/restaurant.json`. Idempotent; never touches `brand.json`; prints a validation report.
-  *Done when:* 338 standalone restaurants are imported; the report lists any invalid rows.
+  *Done when:* 308 Québec standalone restaurants are imported (ADR-011); the report lists any invalid rows; `✓` flags are split out of `menu_categories`.
 - [ ] **T013** `pnpm fetch`: polite fetcher (1 req/s, retries with backoff, cache, generic UA, robots check).
 - [ ] **T014** `pnpm parse`: cache → `menu.json`. Pair FR/EN by `data-item`; prices to cents; detect "from" prices; seed assumed pizza size/topping options; write `review.md` listing the flagged items.
   *Done when:* unit tests pass on all 3 fixtures; ozias-pizza has about 170 items with correct prices.
 - [ ] **T015** Extract offers, cuisine and hours from the JSON-LD into `restaurant.json`.
-- 🚦 **GATE 3:** show the owner the parsed menus for 3 restaurants and the review report.
+- [ ] **T016** Propose the 10 pilot restaurants (ADR-009). Once the owner confirms them, download each pilot's logo once through the polite fetcher into `content/restaurants/<slug>/assets/`, with an `assets.json` provenance entry (ADR-006). Check that the JSON-LD `image` field is really a logo before using it. (Formerly T003b, moved by ADR-015.)
+- 🚦 **GATE 3:** show the owner the parsed menus for 3 restaurants, the review report and the pilot list.
 
 ## Phase 2 — Site core (Classic template)
 - [ ] **T020** Astro app scaffold, i18n routing (`/fr` default, `/en`), build parameterized by `SLUG` env.
@@ -43,7 +43,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [ ] **T026** `Cart` island + `lib/cart.ts`: persisted per slug; totals with discount, fee, threshold, tip, taxes.
 - [ ] **T027** Checkout: pickup/delivery, `DeliveryCheck` (radius), time slots from hours, tip, summary. Submit goes through the `OrderSubmitter` interface with the `DemoSubmitter` implementation, then shows the confirmation page. The validated `OrderPayload` schema lives in `packages/schema` (FR-PROD-1).
 - [ ] **T028** About/contact, catering, privacy (Law 25), terms pages.
-- [ ] **T029** e2e: order a large pizza with an extra topping for delivery in FR; same flow in EN; out-of-zone address; closed-hours behaviour; **assert no outbound POST**.
+- [ ] **T029** e2e: order a large pizza with an extra topping for delivery in FR; same flow in EN; out-of-zone address; closed-hours behaviour; **assert no outbound POST**; assert no customer fields in local storage after checkout (ADR-016).
 - 🚦 **GATE 4:** demo of `ozias-pizza` reviewed on a real phone by the owner.
 
 ## Phase 3 — Sales features & SEO
@@ -53,7 +53,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [ ] **T033** [P] "Reorder last order" (local only).
 - [ ] **T034** [P] Loyalty/club signup UI with Law 25 / CASL consent (no submit in demo).
 - [ ] **T035** [P] "Order direct & save" comparison block (toggle in `brand.json`).
-- [ ] **T036** JSON-LD (Restaurant, Menu, Offer, hours) validated in tests; local-SEO titles/meta FR/EN; `PRODUCTION_MODE` switch with a test that the banner and noindex are present when it is off.
+- [ ] **T036** JSON-LD (Restaurant, Menu, Offer, hours) validated in tests; local-SEO titles/meta FR/EN; `SITE_MODE` switch (ADR-012) with a test that the banner and noindex are present when it is off.
 - [ ] **T037** OG image generation per restaurant.
 
 ## Phase 4 — Templates & branding
@@ -61,7 +61,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [ ] **T041** [P] *Modern Bold* template.
 - [ ] **T042** [P] *Fresh Market* template.
 - [ ] **T043** Logo colour extraction → palette when no colours are set.
-- [ ] **T044** Private gallery page (`dist/_index`) listing demos with thumbnails + links.
+- [ ] **T044** Private gallery page (`dist/gallery/`, ADR-014) listing demos with thumbnails + links.
 - 🚦 **GATE 5:** owner picks a default template per cuisine.
 
 ## Phase 5 — Pitch kit
@@ -76,12 +76,12 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [ ] **T061** Cloudflare Pages deploy (ADR-007):
   - `pnpm deploy` runs `wrangler pages deploy dist`, plus a GitHub Actions job on `main`;
   - `_headers` sets noindex on `/*`;
-  - document the Zero Trust Access setup for `/_index` in `docs/deploy.md`;
+  - document the Zero Trust Access setup for `/gallery*` in `docs/deploy.md`;
   - add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` to `.env.example`.
-  *Done when:* a pilot demo is live on `*.pages.dev`, `curl -I` shows `X-Robots-Tag`, and `/_index` asks for a login.
+  *Done when:* a pilot demo is live on `*.pages.dev`, `curl -I` shows `X-Robots-Tag`, and `/gallery/` asks for a login.
 - [ ] **T062** `pnpm qa` runs Lighthouse + axe + e2e per demo and fails on budget misses.
-- 🚦 **GATE 6:** 5 pilot demos deployed privately, QA green.
+- 🚦 **GATE 6:** 10 pilot demos deployed privately, QA green (ADR-009).
 
 ## Phase 7 — Pilot & learn
-- [ ] **T070** Build and review 5 pilot restaurants (owner picks); fix data issues in `brand.json`.
+- [ ] **T070** Build and review the 10 pilot restaurants (ADR-009); fix data issues in `brand.json`.
 - [ ] **T071** Record pitch outcomes in leads; write a retrospective in `docs/status/decisions.md`; draft spec `002-production-ordering` (real payments, kitchen order delivery, promotion to the client's domain; see ADR-005). Use `/new-spec 002-production-ordering`.

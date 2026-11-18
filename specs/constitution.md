@@ -16,12 +16,12 @@ Amendments require an ADR entry and explicit owner approval.
    - shows a visible banner: "Concept demo prepared for {Restaurant} by Haven Studios" / "Démo conceptuelle préparée pour {Restaurant} par Haven Studios" (ADR-004);
    - sends `noindex, nofollow` (meta + `X-Robots-Tag` header) and is excluded from sitemaps;
    - is served from an unguessable URL (`/<slug>-<random token>`), never the restaurant's own domain;
-   - **cannot take real orders or real payments** — checkout ends in a "demo confirmation" screen; no PII is stored or sent.
+   - **cannot take real orders or real payments** — checkout ends in a "demo confirmation" screen; no PII is stored or sent (ADR-016).
 2. Never imply affiliation with RestoMenu, Solution Prints, Uber Eats, DoorDash or Google.
 3. Restaurant facts (name, address, phone, hours, menu, prices) come from public sources and are shown back to *that* restaurant only.
 4. Images (amended by ADR-006): the restaurant's **real name and logo** are used (owner-licensed). Logos are downloaded once into the repo, never hot-linked, and their provenance is recorded in `assets.json`. Marketplace food and section photos follow ADR-008; until it is decided, food imagery comes from licensed stock, AI generation (marked in `assets.json`), or photos the restaurant provides.
-6. These demo rules end only when a signed client's site is promoted to production (`PRODUCTION_MODE=true`, ADR-005). Production then follows spec 002.
 5. Scraping is polite: honour robots.txt, ≤1 request/second, identify with a generic User-Agent, cache everything, never scrape logged-in areas.
+6. These demo rules end only when a signed client's site is promoted to production (`SITE_MODE=production`, ADR-005, ADR-012). Production then follows spec 002.
 
 ## 3. Built to sell more food
 Every page decision is judged by: *does it make ordering direct faster, easier, or bigger?*

@@ -39,7 +39,7 @@ pnpm status            # progress + leads summary
 ## Environment
 - Node v26.13.1 (no corepack), npm 11.20.0, pnpm 12.21.0, all in `/usr/local/bin`
 - Git remote: `https://github.com/samuelidehen/restaurantsStudio` (must be **private**; check before any push). GitHub CLI `gh` 2.105.0 is signed in as `samuelidehen`; use it for repo and CI tasks.
-- Hosting: Cloudflare Pages (ADR-007)
+- Hosting: Cloudflare Pages (ADR-007); private gallery at `/gallery/` (ADR-014)
 
 ## Key paths
 - Restaurant list: `data/raw/restomenu_restaurants.csv`; pitch tracker: `data/leads.csv`
@@ -48,7 +48,7 @@ pnpm status            # progress + leads summary
 - Site: `site/` (Astro). Templates in `site/src/templates/`, islands in `site/src/islands/`
 
 ## Hard rules (summary of the constitution)
-- `DEMO_MODE` defaults to true: banner + noindex + no real submit. Never weaken this without an owner-approved ADR.
+- `SITE_MODE` defaults to `demo` (ADR-012): banner + noindex + no real submit. Never weaken this without an owner-approved ADR.
 - FR is the default locale; every UI string goes through i18n catalogs; no hard-coded copy.
 - Money is in integer cents; QC taxes are GST 5% + QST 9.975%; timezone is America/Toronto.
 - Scraping: ≤ 1 req/s, cache first, generic UA, public pages only.
