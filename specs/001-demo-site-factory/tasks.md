@@ -55,7 +55,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 ## Phase 3 — Sales features & SEO
 - [x] **T030** Upsell "Complete your meal" in the cart.
 - [x] **T031** [P] Deal strip + offer applied at checkout (from `makesOffer`).
-- [ ] **T032** [P] Free-delivery progress bar.
+- [x] **T032** [P] Free-delivery progress bar.
 - [ ] **T033** [P] "Reorder last order" (local only).
 - [ ] **T034** [P] Loyalty/club signup UI with Law 25 / CASL consent (no submit in demo).
 - [ ] **T035** [P] "Order direct & save" comparison block (toggle in `brand.json`).

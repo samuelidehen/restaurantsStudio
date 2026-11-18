@@ -40,6 +40,10 @@ test.describe('cart (T026)', () => {
     await expect(page.getByTestId('mobile-bar')).toHaveCount(0);
 
     const totals = page.getByTestId('cart-totals');
+    // T032: 35,00 − 21,49 = 13,51 $ to free delivery.
+    await expect(page.getByTestId('free-delivery')).toHaveText(
+      'Plus que 13,51 $ pour la livraison gratuite',
+    );
     // 21,49 − 10 % (2,15) = 19,34; + 3,99 delivery = 23,33; TPS 1,17; TVQ 2,33 → 26,83 $.
     await expect(totals).toContainText('Sous-total21,49 $');
     await expect(totals).toContainText('Rabais en ligne (10 %)−2,15 $');
@@ -50,6 +54,7 @@ test.describe('cart (T026)', () => {
 
     await page.getByText('Cueillette', { exact: true }).click();
     await expect(totals).not.toContainText('Livraison');
+    await expect(page.getByTestId('free-delivery')).toHaveCount(0);
     // 19,34 + TPS 0,97 + TVQ 1,93 = 22,24 $.
     await expect(page.getByTestId('cart-totals-total')).toHaveText('22,24 $');
   });
@@ -62,6 +67,7 @@ test.describe('cart (T026)', () => {
     for (let i = 0; i < 2; i++) await line.getByRole('button', { name: /^Add one/ }).click();
     await expect(line.locator('output')).toHaveText('3');
     await expect(page.getByTestId('cart-totals')).toContainText('DeliveryFree');
+    await expect(page.getByTestId('free-delivery')).toHaveText("You've unlocked free delivery!");
 
     await line.getByRole('button', { name: /^Remove one/ }).click();
     await line.getByRole('button', { name: /^Remove one/ }).click();

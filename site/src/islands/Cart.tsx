@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { buildLine, computeTotals, lineCents, unitCents, type SheetItem } from '../lib/cart';
 import { formatCents } from '../lib/money';
 import type { Pricing } from '../lib/pricing';
+import FreeDeliveryBar from './FreeDeliveryBar';
 import TotalsList, { type TotalsMessages } from './TotalsList';
 import type { Lang } from '../i18n/i18n';
 import { add, cart, setFulfilment, updateQty } from './cart-store';
@@ -23,6 +24,8 @@ export interface CartMessages {
   continue: string;
   items: string;
   upsellTitle: string;
+  freeDeliveryLeft: string;
+  freeDeliveryDone: string;
   upsellAdd: string;
   added: string;
 }
@@ -119,6 +122,15 @@ export default function Cart({
           </div>
         </fieldset>
 
+        {fulfilment === 'delivery' && (
+          <FreeDeliveryBar
+            lang={lang}
+            currency={currency}
+            totals={totals}
+            thresholdCents={pricing.freeDeliveryOverCents}
+            messages={{ left: m.freeDeliveryLeft, done: m.freeDeliveryDone }}
+          />
+        )}
         <section aria-label={m.items}>
           <ul class="divide-y divide-black/10 rounded-2xl bg-[var(--color-surface)] shadow-sm ring-1 ring-black/5">
             {lines.map((line) => {

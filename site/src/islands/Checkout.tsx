@@ -20,6 +20,7 @@ import type { Pricing } from '../lib/pricing';
 import { PREP_MINUTES, slotPlan, type Slot } from '../lib/slots';
 import type { Lang } from '../i18n/i18n';
 import { cart, clearCart, setFulfilment } from './cart-store';
+import FreeDeliveryBar from './FreeDeliveryBar';
 import TotalsList, { type TotalsMessages } from './TotalsList';
 
 /** Catalog keys under `checkout.` the island needs; the page passes their raw strings. */
@@ -82,6 +83,8 @@ export type CheckoutMessages = Record<(typeof CHECKOUT_KEYS)[number], string> & 
   };
   empty: string;
   browse: string;
+  freeDeliveryLeft: string;
+  freeDeliveryDone: string;
 };
 
 interface Props {
@@ -295,6 +298,15 @@ export default function Checkout(props: Props) {
           </div>
         </fieldset>
 
+        {fulfilment === 'delivery' && (
+          <FreeDeliveryBar
+            lang={lang}
+            currency={currency}
+            totals={totals}
+            thresholdCents={pricing.freeDeliveryOverCents}
+            messages={{ left: m.freeDeliveryLeft, done: m.freeDeliveryDone }}
+          />
+        )}
         {fulfilment === 'delivery' && (
           <fieldset class={`${cardClass} space-y-4`}>
             <legend class="float-left mb-2 w-full font-display text-xl font-bold">
