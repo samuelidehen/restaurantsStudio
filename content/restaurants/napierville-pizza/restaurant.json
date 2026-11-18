@@ -55,7 +55,15 @@
     "Cash"
   ],
   "offers": [],
-  "cuisine": [],
+  "cuisine": [
+    "pizza",
+    "greek",
+    "poutine",
+    "wings",
+    "pasta",
+    "subs",
+    "burgers"
+  ],
   "features": {
     "freeDelivery": true,
     "cash": true,
@@ -63,5 +71,31 @@
   },
   "sourceUrl": "https://order.restomenu.com/en/napierville-pizza/menu",
   "type": "standalone",
-  "importedAt": "2026-11-18T19:34:03.522Z"
+  "importedAt": "2026-11-18T19:34:03.522Z",
+  "enrichedAt": "2026-11-18T19:46:28.970Z",
+  "deliveryArea": {
+    "kind": "polygon",
+    "points": [
+      {
+        "lat": 45.15098193036148,
+        "lng": -73.35902782302036
+      },
+      {
+        "lat": 45.14662350859309,
+        "lng": -73.27663036208286
+      },
+      {
+        "lat": 45.120465979374124,
+        "lng": -73.26427074294223
+      },
+      {
+        "lat": 45.08750980188457,
+        "lng": -73.31645580153598
+      },
+      {
+        "lat": 45.091872741286906,
+        "lng": -73.38512035231723
+      }
+    ]
+  }
 }

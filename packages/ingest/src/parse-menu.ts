@@ -77,6 +77,21 @@ function pair(
   return { value: { fr: f || e, en: e || f }, fellBack: !f || !e };
 }
 
+/** The page lists no items at all, typically a listing marked "Currently Unavailable". */
+export class NoMenuError extends Error {
+  override readonly name = 'NoMenuError';
+
+  constructor(
+    readonly slug: string,
+    readonly unavailable: boolean,
+  ) {
+    super(
+      `${slug}: the page has no menu items` +
+        (unavailable ? ' (the listing says it is not accepting online orders)' : ''),
+    );
+  }
+}
+
 export interface ParseInput {
   slug: string;
   frHtml: string;
@@ -89,6 +104,12 @@ export interface ParseInput {
 export function parseMenu(input: ParseInput): ParsedMenu {
   const fr = readPage(load(input.frHtml));
   const en = readPage(load(input.enHtml));
+  if (fr.items.length === 0 && en.items.length === 0) {
+    throw new NoMenuError(
+      input.slug,
+      /not accepting online orders|n'accepte pas/i.test(input.enHtml + input.frHtml),
+    );
+  }
   const review: ReviewNote[] = [];
   const enSections = new Map(en.sections.map((s) => [s.key, s]));
   const enItems = new Map(en.items.map((i) => [i.id, i]));

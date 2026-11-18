@@ -4,14 +4,14 @@
 
 **Active spec:** 001-demo-site-factory
 **Current phase:** 1 — Data pipeline
-**Next gate:** 🚦 Gate 3 (parsed menus for 3 restaurants + review report + pilot list). Gate 2 ✅ approved 2026-11-18.
-**Last updated:** 2026-11-18 (T012 done: 308 restaurants imported; ADR-018 to ADR-020)
+**Next gate:** 🚦 **Gate 3 — waiting for owner review** (parsed menus, review reports, pilot list in `docs/pilot-proposal.md`, ADR-020). Gate 2 ✅ 2026-11-18.
+**Last updated:** 2026-11-18 (T010–T015 done, T016 proposed; at Gate 3)
 
 ## Snapshot
 | Phase | Status | Tasks done | Notes |
 |---|---|---|---|
 | 0 Setup & context | ✅ done | 6/6 | Gate 2 approved |
-| 1 Data pipeline | in progress | 6/7 | T010–T015 done; ozias-pizza parsed + enriched |
+| 1 Data pipeline | at Gate 3 | 6/7 | T016 waiting on owner (pilot list) |
 | 2 Site core | not started | 0/10 | |
 | 3 Sales & SEO | not started | 0/8 | |
 | 4 Templates | not started | 0/5 | |
@@ -20,7 +20,7 @@
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T016 pilot list (proposal for the owner)
+T016: pilot list proposed (`docs/pilot-proposal.md`); logos are downloaded after the owner confirms.
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)
@@ -42,7 +42,10 @@ No hard blockers.
 2. Haven Studios contact details (email, phone, website, logo file), needed before pitch-kit output is used (Phase 5).
 3. A free Cloudflare account, needed by T061.
 
-**To confirm at Gate 3:** ADR-020, the CSV "Free Delivery" flag is on every row, so it's ignored and the $3.99 default applies.
+**To confirm at Gate 3:**
+1. The 10 pilot restaurants (`docs/pilot-proposal.md`).
+2. ADR-020: the CSV "Free Delivery" flag is on every row, so it's ignored and the $3.99 default applies.
+3. Menu corrections: `brand.json` has no field to fix a parsed item (price, name, options). Proposal: an optional `menu-overrides.json` per restaurant, applied at parse time (needs a spec change).
 
 **Housekeeping (owner, optional):** `~/.npm` contains root-owned files, so plain `npm` commands fail with EACCES. pnpm is unaffected. To fix it, run `sudo chown -R 501:20 ~/.npm`.
 

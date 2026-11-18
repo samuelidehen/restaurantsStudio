@@ -54,8 +54,30 @@
     "Credit",
     "Cash"
   ],
-  "offers": [],
-  "cuisine": [],
+  "offers": [
+    {
+      "id": "offer-1",
+      "title": {
+        "fr": "10% de réduction sur votre commande en ligne!",
+        "en": "10% OFF on your online order!"
+      },
+      "description": {
+        "fr": "10% de réduction sur vos commandes en ligne!",
+        "en": "10% OFF on your online orders!"
+      },
+      "percentOff": 10,
+      "validThrough": "2027-05-07T04:00:00-04:00"
+    }
+  ],
+  "cuisine": [
+    "greek",
+    "pizza",
+    "burgers",
+    "poutine",
+    "subs",
+    "pasta",
+    "wings"
+  ],
   "features": {
     "freeDelivery": true,
     "cash": true,
@@ -63,5 +85,67 @@
   },
   "sourceUrl": "https://order.restomenu.com/en/mamma-s-pizzeria/menu",
   "type": "standalone",
-  "importedAt": "2026-11-18T19:34:03.522Z"
+  "importedAt": "2026-11-18T19:34:03.522Z",
+  "enrichedAt": "2026-11-18T19:46:28.791Z",
+  "deliveryArea": {
+    "kind": "polygon",
+    "points": [
+      {
+        "lat": 45.541998865599666,
+        "lng": -73.64130759951172
+      },
+      {
+        "lat": 45.502188893250285,
+        "lng": -73.66688514467774
+      },
+      {
+        "lat": 45.49611288821744,
+        "lng": -73.67495383739698
+      },
+      {
+        "lat": 45.494367915928265,
+        "lng": -73.68439460512695
+      },
+      {
+        "lat": 45.49424758471541,
+        "lng": -73.69108939882813
+      },
+      {
+        "lat": 45.488832414023804,
+        "lng": -73.70894218203125
+      },
+      {
+        "lat": 45.49015617049575,
+        "lng": -73.73537803408203
+      },
+      {
+        "lat": 45.502429521479655,
+        "lng": -73.7556340765625
+      },
+      {
+        "lat": 45.511091452787284,
+        "lng": -73.76387382265625
+      },
+      {
+        "lat": 45.531297442459994,
+        "lng": -73.73280311342774
+      },
+      {
+        "lat": 45.53730972861242,
+        "lng": -73.72250343081055
+      },
+      {
+        "lat": 45.54187863620295,
+        "lng": -73.71065879580078
+      },
+      {
+        "lat": 45.54776957428197,
+        "lng": -73.70087409731445
+      },
+      {
+        "lat": 45.55347958826568,
+        "lng": -73.67993140932617
+      }
+    ]
+  }
 }

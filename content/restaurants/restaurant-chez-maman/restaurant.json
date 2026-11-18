@@ -55,7 +55,15 @@
     "Cash"
   ],
   "offers": [],
-  "cuisine": [],
+  "cuisine": [
+    "pizza",
+    "poutine",
+    "burgers",
+    "pasta",
+    "greek",
+    "wings",
+    "subs"
+  ],
   "features": {
     "freeDelivery": true,
     "cash": true,
@@ -63,5 +71,43 @@
   },
   "sourceUrl": "https://order.restomenu.com/en/restaurant-chez-maman/menu",
   "type": "standalone",
-  "importedAt": "2026-11-18T19:34:03.522Z"
+  "importedAt": "2026-11-18T19:34:03.522Z",
+  "enrichedAt": "2026-11-18T19:46:29.679Z",
+  "deliveryArea": {
+    "kind": "polygon",
+    "points": [
+      {
+        "lat": 45.577798334702834,
+        "lng": -73.66803382513123
+      },
+      {
+        "lat": 45.5838056477422,
+        "lng": -73.67481444952088
+      },
+      {
+        "lat": 45.57930022322066,
+        "lng": -73.67927764532166
+      },
+      {
+        "lat": 45.57034837387811,
+        "lng": -73.6919805872162
+      },
+      {
+        "lat": 45.560734060857534,
+        "lng": -73.70983337041932
+      },
+      {
+        "lat": 45.54919471321471,
+        "lng": -73.69987701055604
+      },
+      {
+        "lat": 45.55298132284698,
+        "lng": -73.67962096807557
+      },
+      {
+        "lat": 45.56626249189924,
+        "lng": -73.66957877752381
+      }
+    ]
+  }
 }

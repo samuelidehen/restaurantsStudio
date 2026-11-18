@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Menu, type Item, type Menu as MenuT } from '@rdsf/schema';
 import { isPizzaSection } from './assumed-options.ts';
-import { parseMenu, type ParsedMenu } from './parse-menu.ts';
+import { NoMenuError, parseMenu, type ParsedMenu } from './parse-menu.ts';
 import { parsePriceCents } from './price.ts';
 import { formatReview } from './review.ts';
 
@@ -145,12 +145,29 @@ describe('parseMenu pairing edge cases', () => {
     );
   });
 
-  it('fails loudly, naming the slug, when the page has no menu', () => {
+  it('reports a page with no items as NoMenuError, naming the slug', () => {
+    const unavailable = '<html><p>This place is currently not accepting online orders</p></html>';
+    expect(() =>
+      parseMenu({
+        slug: 'gone',
+        frHtml: unavailable,
+        enHtml: unavailable,
+        fetchedAt: '2026-11-18T00:00:00Z',
+        currency: 'CAD',
+      }),
+    ).toThrow(new NoMenuError('gone', true));
+  });
+
+  it('fails loudly, naming the slug, when sections exist but are unnamed', () => {
+    const unnamed = page(it_('1', 'Toute garnie', '', '$15.49')).replace(
+      '<h3>Pizza</h3>',
+      '<h3></h3>',
+    );
     expect(() =>
       parseMenu({
         slug: 'empty',
-        frHtml: '<html></html>',
-        enHtml: '<html></html>',
+        frHtml: unnamed,
+        enHtml: unnamed,
         fetchedAt: '2026-11-18T00:00:00Z',
         currency: 'CAD',
       }),

@@ -33,7 +33,8 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
   *Done 2026-11-18:* 170/124/133 items on the fixtures; all 170 ozias prices cross-checked against the raw HTML.
 - [x] **T015** Extract offers, cuisine and hours from the JSON-LD into `restaurant.json`.
   *Done 2026-11-18:* runs inside `pnpm data:parse`; also extracts the delivery area (ADR-021); idempotent with `data:import` (ADR-019).
-- [ ] **T016** Propose the 10 pilot restaurants (ADR-009). Once the owner confirms them, download each pilot's logo once through the polite fetcher into `content/restaurants/<slug>/assets/`, with an `assets.json` provenance entry (ADR-006). Check that the JSON-LD `image` field is really a logo before using it. (Formerly T003b, moved by ADR-015.)
+- [~] **T016** Propose the 10 pilot restaurants (ADR-009). Once the owner confirms them, download each pilot's logo once through the polite fetcher into `content/restaurants/<slug>/assets/`, with an `assets.json` provenance entry (ADR-006). Check that the JSON-LD `image` field is really a logo before using it. (Formerly T003b, moved by ADR-015.)
+  *Progress 2026-11-18:* 118 candidates fetched + parsed; proposal in `docs/pilot-proposal.md`. **Waiting for owner confirmation** before the logo download.
 - 🚦 **GATE 3:** show the owner the parsed menus for 3 restaurants, the review report and the pilot list.
 
 ## Phase 2 — Site core (Classic template)

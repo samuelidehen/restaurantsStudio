@@ -55,7 +55,14 @@
     "Cash"
   ],
   "offers": [],
-  "cuisine": [],
+  "cuisine": [
+    "pizza",
+    "poutine",
+    "greek",
+    "subs",
+    "pasta",
+    "burgers"
+  ],
   "features": {
     "freeDelivery": true,
     "cash": true,
@@ -63,5 +70,43 @@
   },
   "sourceUrl": "https://order.restomenu.com/en/chez-tony-pizza/menu",
   "type": "standalone",
-  "importedAt": "2026-11-18T19:34:03.522Z"
+  "importedAt": "2026-11-18T19:34:03.522Z",
+  "enrichedAt": "2026-11-18T19:46:27.843Z",
+  "deliveryArea": {
+    "kind": "polygon",
+    "points": [
+      {
+        "lat": 45.267997189098864,
+        "lng": -73.7514093888662
+      },
+      {
+        "lat": 45.35141816107144,
+        "lng": -73.6477259171865
+      },
+      {
+        "lat": 45.40387056046542,
+        "lng": -73.61099038251854
+      },
+      {
+        "lat": 45.42278970702243,
+        "lng": -73.68531975873924
+      },
+      {
+        "lat": 45.40254477757968,
+        "lng": -73.7685755265615
+      },
+      {
+        "lat": 45.33440590720276,
+        "lng": -73.8341501725576
+      },
+      {
+        "lat": 45.327647849007946,
+        "lng": -73.82393632062889
+      },
+      {
+        "lat": 45.29764713090071,
+        "lng": -73.78782544189414
+      }
+    ]
+  }
 }

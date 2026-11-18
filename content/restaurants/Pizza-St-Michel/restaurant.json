@@ -55,7 +55,14 @@
     "Cash"
   ],
   "offers": [],
-  "cuisine": [],
+  "cuisine": [
+    "pizza",
+    "wings",
+    "poutine",
+    "greek",
+    "burgers",
+    "subs"
+  ],
   "features": {
     "freeDelivery": true,
     "cash": true,
@@ -63,5 +70,10 @@
   },
   "sourceUrl": "https://order.restomenu.com/en/Pizza-St-Michel/menu",
   "type": "standalone",
-  "importedAt": "2026-11-18T19:34:03.522Z"
+  "importedAt": "2026-11-18T19:34:03.522Z",
+  "enrichedAt": "2026-11-18T19:46:27.425Z",
+  "deliveryArea": {
+    "kind": "circle",
+    "radiusKm": 4
+  }
 }

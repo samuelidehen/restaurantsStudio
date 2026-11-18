@@ -54,8 +54,30 @@
     "Credit",
     "Cash"
   ],
-  "offers": [],
-  "cuisine": [],
+  "offers": [
+    {
+      "id": "offer-1",
+      "title": {
+        "fr": "15% de réduction sur votre commande en ligne!",
+        "en": "15% OFF on your online order"
+      },
+      "description": {
+        "fr": "15% de réduction sur vos commandes en ligne!",
+        "en": "15% OFF on your online orders!"
+      },
+      "percentOff": 15,
+      "validThrough": "2026-12-08T05:00:00-05:00"
+    }
+  ],
+  "cuisine": [
+    "pizza",
+    "poutine",
+    "greek",
+    "subs",
+    "burgers",
+    "wings",
+    "pasta"
+  ],
   "features": {
     "freeDelivery": true,
     "cash": true,
@@ -63,5 +85,51 @@
   },
   "sourceUrl": "https://order.restomenu.com/en/restaurant-del-paradiso/menu",
   "type": "standalone",
-  "importedAt": "2026-11-18T19:34:03.522Z"
+  "importedAt": "2026-11-18T19:34:03.522Z",
+  "enrichedAt": "2026-11-18T19:46:29.736Z",
+  "deliveryArea": {
+    "kind": "polygon",
+    "points": [
+      {
+        "lat": 45.561712854526846,
+        "lng": -73.11584225935769
+      },
+      {
+        "lat": 45.52251819679975,
+        "lng": -73.17043057722879
+      },
+      {
+        "lat": 45.50928684006001,
+        "lng": -73.23325864119363
+      },
+      {
+        "lat": 45.52179656665092,
+        "lng": -73.31222287459207
+      },
+      {
+        "lat": 45.563155081252425,
+        "lng": -73.29608670515847
+      },
+      {
+        "lat": 45.59199184099209,
+        "lng": -73.28819028181863
+      },
+      {
+        "lat": 45.60544392758993,
+        "lng": -73.28063718123269
+      },
+      {
+        "lat": 45.61841252822109,
+        "lng": -73.19137326521707
+      },
+      {
+        "lat": 45.61649144327515,
+        "lng": -73.16425076765847
+      },
+      {
+        "lat": 45.595835623390684,
+        "lng": -73.13953152937722
+      }
+    ]
+  }
 }

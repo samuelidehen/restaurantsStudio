@@ -65,3 +65,12 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Verified: robots.txt allows all; 6 pages HTTP 200, 2 s apart; 170/124/133 items, FR/EN ids identical; unit 23/23, lint, typecheck
 - Decisions: none (Indian = nouveau-delhi, sushi = yama-sushi, as delegated by the owner)
 - Next: T012 (`pnpm import`)
+
+## 2026-11-18 — Phase 1 data pipeline (T012–T016) → Gate 3
+- Tasks: T012 [x], T013 [x], T014 [x], T015 [x], T016 [~] (waiting on owner)
+- Changed: `packages/ingest` (csv, hours-text, csv-row, import, rate-limit, robots, fetch-menu, price, assumed-options, parse-menu, review, enrich, json + CLIs `data:import|fetch|parse`); schema (relaxed slug, `enrichedAt`, `deliveryArea`, `Offer.validThrough`); 308 `restaurant.json`; 95 parsed menus; `data/import-report.md`; `docs/pilot-proposal.md`
+- Verified: unit 83/83, lint, typecheck; import 308/0 invalid, idempotent (308 unchanged twice, also after enrichment); 242 pages fetched at 1 req/s, 0 failures; ozias 170 prices cross-checked against the raw HTML
+- Decisions: ADR-018 (`data:` command names), ADR-019 (field ownership), ADR-020 (ignore the Free Delivery flag, owner to confirm), ADR-021 (published delivery area)
+- Findings: 25 of 118 candidate listings have no menu ("not accepting online orders"); merged 24:00/00:00 late-close splits; `servesCuisine` is always "mixed"
+- Blockers / questions for owner: Gate 3, i.e. confirm the pilot list, ADR-020, and menu overrides
+- Next: after Gate 3, finish T016 (logos for the confirmed pilots) → T020

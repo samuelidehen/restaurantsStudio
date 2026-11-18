@@ -55,7 +55,16 @@
     "Cash"
   ],
   "offers": [],
-  "cuisine": [],
+  "cuisine": [
+    "pizza",
+    "pasta",
+    "greek",
+    "subs",
+    "poutine",
+    "burgers",
+    "wings",
+    "chinese"
+  ],
   "features": {
     "freeDelivery": true,
     "cash": true,
@@ -63,5 +72,10 @@
   },
   "sourceUrl": "https://order.restomenu.com/en/dominic-sous-marins/menu",
   "type": "standalone",
-  "importedAt": "2026-11-18T19:34:03.522Z"
+  "importedAt": "2026-11-18T19:34:03.522Z",
+  "enrichedAt": "2026-11-18T19:46:28.034Z",
+  "deliveryArea": {
+    "kind": "circle",
+    "radiusKm": 4
+  }
 }

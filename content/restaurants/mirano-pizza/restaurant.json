@@ -54,8 +54,30 @@
     "Credit",
     "Cash"
   ],
-  "offers": [],
-  "cuisine": [],
+  "offers": [
+    {
+      "id": "offer-1",
+      "title": {
+        "fr": "10% de réduction sur votre commande en ligne!",
+        "en": "10% OFF on your online order"
+      },
+      "description": {
+        "fr": "10% de réduction sur vos commandes en ligne!",
+        "en": "10% OFF on your online orders!"
+      },
+      "percentOff": 10,
+      "validThrough": "2029-08-31T04:00:00-04:00"
+    }
+  ],
+  "cuisine": [
+    "pizza",
+    "pasta",
+    "wings",
+    "poutine",
+    "greek",
+    "subs",
+    "burgers"
+  ],
   "features": {
     "freeDelivery": true,
     "cash": true,
@@ -63,5 +85,63 @@
   },
   "sourceUrl": "https://order.restomenu.com/en/mirano-pizza/menu",
   "type": "standalone",
-  "importedAt": "2026-11-18T19:34:03.522Z"
+  "importedAt": "2026-11-18T19:34:03.522Z",
+  "enrichedAt": "2026-11-18T19:46:28.894Z",
+  "deliveryArea": {
+    "kind": "polygon",
+    "points": [
+      {
+        "lat": 45.57799222964365,
+        "lng": -73.2941014556508
+      },
+      {
+        "lat": 45.613305886720205,
+        "lng": -73.28586170955705
+      },
+      {
+        "lat": 45.62267108619589,
+        "lng": -73.23848316951799
+      },
+      {
+        "lat": 45.61690807162609,
+        "lng": -73.1619221953969
+      },
+      {
+        "lat": 45.59913504780079,
+        "lng": -73.13960621639299
+      },
+      {
+        "lat": 45.57150363202504,
+        "lng": -73.12587330623674
+      },
+      {
+        "lat": 45.509463667049985,
+        "lng": -73.15368244930315
+      },
+      {
+        "lat": 45.52822715513655,
+        "lng": -73.21994374080705
+      },
+      {
+        "lat": 45.52654350792785,
+        "lng": -73.24809620662737
+      },
+      {
+        "lat": 45.500320213843466,
+        "lng": -73.27624867244768
+      },
+      {
+        "lat": 45.50368902727891,
+        "lng": -73.29684803768205
+      },
+      {
+        "lat": 45.518365076090156,
+        "lng": -73.30749104305315
+      },
+      {
+        "lat": 45.53063227801734,
+        "lng": -73.31401417537737
+      }
+    ]
+  }
 }

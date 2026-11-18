@@ -54,8 +54,30 @@
     "Credit",
     "Cash"
   ],
-  "offers": [],
-  "cuisine": [],
+  "offers": [
+    {
+      "id": "offer-1",
+      "title": {
+        "fr": "10% de réduction sur votre commande en ligne!",
+        "en": "10% OFF on your online order"
+      },
+      "description": {
+        "fr": "10% de réduction sur vos commandes en ligne!",
+        "en": "10% OFF on your online orders!"
+      },
+      "percentOff": 10,
+      "validThrough": "2029-12-31T05:00:00-05:00"
+    }
+  ],
+  "cuisine": [
+    "greek",
+    "pizza",
+    "pasta",
+    "poutine",
+    "burgers",
+    "subs",
+    "chinese"
+  ],
   "features": {
     "freeDelivery": true,
     "cash": true,
@@ -63,5 +85,51 @@
   },
   "sourceUrl": "https://order.restomenu.com/en/chateau-laval/menu",
   "type": "standalone",
-  "importedAt": "2026-11-18T19:34:03.522Z"
+  "importedAt": "2026-11-18T19:34:03.522Z",
+  "enrichedAt": "2026-11-18T19:46:27.763Z",
+  "deliveryArea": {
+    "kind": "polygon",
+    "points": [
+      {
+        "lat": 45.55780494276583,
+        "lng": -73.88225365753975
+      },
+      {
+        "lat": 45.58520152286511,
+        "lng": -73.83445836648329
+      },
+      {
+        "lat": 45.61150662894445,
+        "lng": -73.80826760407295
+      },
+      {
+        "lat": 45.61594943290318,
+        "lng": -73.79316140290108
+      },
+      {
+        "lat": 45.61775046937641,
+        "lng": -73.78921319123116
+      },
+      {
+        "lat": 45.576912771401645,
+        "lng": -73.75007439728584
+      },
+      {
+        "lat": 45.5670592312012,
+        "lng": -73.76312066193428
+      },
+      {
+        "lat": 45.555881782454506,
+        "lng": -73.80191613312569
+      },
+      {
+        "lat": 45.539652496775894,
+        "lng": -73.85564614411201
+      },
+      {
+        "lat": 45.55401869747086,
+        "lng": -73.87135101189723
+      }
+    ]
+  }
 }

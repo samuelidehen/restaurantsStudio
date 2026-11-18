@@ -55,7 +55,16 @@
     "Cash"
   ],
   "offers": [],
-  "cuisine": [],
+  "cuisine": [
+    "pizza",
+    "greek",
+    "subs",
+    "pasta",
+    "wings",
+    "chinese",
+    "burgers",
+    "poutine"
+  ],
   "features": {
     "freeDelivery": true,
     "cash": true,
@@ -63,5 +72,31 @@
   },
   "sourceUrl": "https://order.restomenu.com/en/vincent-ristorante-pasteria/menu",
   "type": "standalone",
-  "importedAt": "2026-11-18T19:34:03.522Z"
+  "importedAt": "2026-11-18T19:34:03.522Z",
+  "enrichedAt": "2026-11-18T19:46:30.210Z",
+  "deliveryArea": {
+    "kind": "polygon",
+    "points": [
+      {
+        "lat": 45.584224481459906,
+        "lng": -73.63071396102183
+      },
+      {
+        "lat": 45.575453654016975,
+        "lng": -73.6366362785267
+      },
+      {
+        "lat": 45.56193657537643,
+        "lng": -73.60689030959186
+      },
+      {
+        "lat": 45.55285946189032,
+        "lng": -73.5805888389515
+      },
+      {
+        "lat": 45.56079250060956,
+        "lng": -73.57372238387339
+      }
+    ]
+  }
 }

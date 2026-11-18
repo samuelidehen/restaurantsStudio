@@ -54,8 +54,30 @@
     "Credit",
     "Cash"
   ],
-  "offers": [],
-  "cuisine": [],
+  "offers": [
+    {
+      "id": "offer-1",
+      "title": {
+        "fr": "10% de réduction sur votre commande en ligne!",
+        "en": "10% OFF on your online order!"
+      },
+      "description": {
+        "fr": "10% de réduction sur vos commandes en ligne!",
+        "en": "10% OFF on your online orders!"
+      },
+      "percentOff": 10,
+      "validThrough": "2029-07-01T04:00:00-04:00"
+    }
+  ],
+  "cuisine": [
+    "pizza",
+    "pasta",
+    "poutine",
+    "greek",
+    "wings",
+    "subs",
+    "burgers"
+  ],
   "features": {
     "freeDelivery": true,
     "cash": true,
@@ -63,5 +85,10 @@
   },
   "sourceUrl": "https://order.restomenu.com/en/pizzeria-grande-allee/menu",
   "type": "standalone",
-  "importedAt": "2026-11-18T19:34:03.522Z"
+  "importedAt": "2026-11-18T19:34:03.522Z",
+  "enrichedAt": "2026-11-18T19:46:29.563Z",
+  "deliveryArea": {
+    "kind": "circle",
+    "radiusKm": 5
+  }
 }

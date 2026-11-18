@@ -1,0 +1,5253 @@
+{
+  "slug": "paragon-beaubien",
+  "fetchedAt": "2026-11-18T19:44:14.228Z",
+  "currency": "CAD",
+  "sections": [
+    {
+      "id": "pizza-1",
+      "name": {
+        "fr": "Pizza",
+        "en": "Pizza"
+      },
+      "items": [
+        {
+          "id": "129974",
+          "name": {
+            "fr": "Pizza Napolitaine",
+            "en": "Neapolitan Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate et fromage",
+            "en": "Tomato sauce & cheese"
+          },
+          "priceCents": 1606,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129975",
+          "name": {
+            "fr": "Pizza Funghetta",
+            "en": "Funghetta Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, champignons et fromage",
+            "en": "Tomato sauce, mushrooms & cheese"
+          },
+          "priceCents": 1606,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129976",
+          "name": {
+            "fr": "Pizza Québécoise",
+            "en": "Quebec Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, pepperoni et fromage",
+            "en": "Tomato sauce, pepperoni & cheese"
+          },
+          "priceCents": 1746,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129977",
+          "name": {
+            "fr": "Pizza Montréalaise",
+            "en": "Montreal Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, bacon et fromage",
+            "en": "Tomato sauce, bacon & cheese"
+          },
+          "priceCents": 1746,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129978",
+          "name": {
+            "fr": "Pizza Marco Polo",
+            "en": "Marco Polo Pizza"
+          },
+          "description": {
+            "fr": "Sauce à la viande et fromage",
+            "en": "Meat sauce & cheese"
+          },
+          "priceCents": 1746,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129979",
+          "name": {
+            "fr": "Pizza Toute Garnie",
+            "en": "All Dressed Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, champignons, piments verts, pepperoni et fromage",
+            "en": "Tomato sauce, mushrooms, green peppers, pepperoni & cheese"
+          },
+          "priceCents": 1886,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129980",
+          "name": {
+            "fr": "Pizza Végétarienne",
+            "en": "Vegetarian Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, champignons, piments verts, oignons, tomates en dés, olives noires, origan et fromage",
+            "en": "Tomato sauce, mushrooms, green peppers, onions, diced tomatoes, black olives, oregano & cheese"
+          },
+          "priceCents": 1886,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129981",
+          "name": {
+            "fr": "Pizza Italienne",
+            "en": "Italian Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, champignons, saucisses italiennes et fromage",
+            "en": "Tomato sauce, mushrooms, Italian sausage & cheese"
+          },
+          "priceCents": 1956,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129982",
+          "name": {
+            "fr": "Pizza New Yorkaise",
+            "en": "New York Style Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, capicollo, champignons, piments verts et fromage",
+            "en": "Tomato sauce, capicola, mushrooms, green peppers & cheese"
+          },
+          "priceCents": 1956,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129983",
+          "name": {
+            "fr": "Pizza Hawaienne",
+            "en": "Hawaiian Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, jambon, ananas et fromage",
+            "en": "Tomato sauce, ham, pineapple & cheese"
+          },
+          "priceCents": 1956,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129984",
+          "name": {
+            "fr": "PIZZA ARRABIATA",
+            "en": "PIZZA ARRABIATA"
+          },
+          "description": {
+            "fr": "Sauce tomate, boeuf haché, champignons, piments forts et fromage",
+            "en": "Tomato sauce, ground beef, hot peppers, mushrooms & cheese"
+          },
+          "priceCents": 1956,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129985",
+          "name": {
+            "fr": "Pizza Fruitti di mare",
+            "en": "Fruitti di mare Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, crevettes, pétoncles, goberge, ail et fromage",
+            "en": "Tomato sauce, shrimp, scallops, pollock, garlic & cheese"
+          },
+          "priceCents": 2026,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129986",
+          "name": {
+            "fr": "Pizza Paragon",
+            "en": "Paragon Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, champignons, piments verts, pepperoni, bacon, capicollo, steak et fromage",
+            "en": "Tomato sauce, mushrooms, green peppers, pepperoni, bacon, capicola, steak & cheese"
+          },
+          "priceCents": 2026,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "129987",
+          "name": {
+            "fr": "Pizza Le Poulet Plus",
+            "en": "The Chicken Plus Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, poulet grillé, champignons, piments verts et fromage",
+            "en": "Tomato sauce, grilled chicken, mushrooms, green peppers & cheese"
+          },
+          "priceCents": 2026,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-pizzas-2",
+      "name": {
+        "fr": "2 Pizzas",
+        "en": "2 Pizzas"
+      },
+      "items": [
+        {
+          "id": "130083",
+          "name": {
+            "fr": "Pizza Napolitaine",
+            "en": "Neapolitan Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate et fromage",
+            "en": "Tomato sauce & cheese"
+          },
+          "priceCents": 2295,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130084",
+          "name": {
+            "fr": "Pizza Funghetta",
+            "en": "Funghetta Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, champignons et fromage",
+            "en": "Tomato sauce, mushrooms & cheese"
+          },
+          "priceCents": 2295,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130085",
+          "name": {
+            "fr": "Pizza Québécoise",
+            "en": "Quebec Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, pepperoni et fromage",
+            "en": "Tomato sauce, pepperoni & cheese"
+          },
+          "priceCents": 2495,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130086",
+          "name": {
+            "fr": "Pizza Montréalaise",
+            "en": "Montreal Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, bacon et fromage",
+            "en": "Tomato sauce, bacon & cheese"
+          },
+          "priceCents": 2495,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130087",
+          "name": {
+            "fr": "Pizza Marco Polo",
+            "en": "Marco Polo Pizza"
+          },
+          "description": {
+            "fr": "Sauce à la viande et fromage",
+            "en": "Meat sauce & cheese"
+          },
+          "priceCents": 2495,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130088",
+          "name": {
+            "fr": "Pizza Toute Garnie",
+            "en": "All Dressed Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, champignons, piments verts, pepperoni et fromage",
+            "en": "Tomato sauce, mushrooms, green peppers, pepperoni & cheese"
+          },
+          "priceCents": 2695,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130089",
+          "name": {
+            "fr": "Pizza Végétarienne",
+            "en": "Vegetarian Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, champignons, piments verts, oignons, tomates en dés, olives noires, origan et fromage",
+            "en": "Tomato sauce, mushrooms, green peppers, onions, diced tomatoes, black olives, oregano & cheese"
+          },
+          "priceCents": 2695,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130090",
+          "name": {
+            "fr": "Pizza Italienne",
+            "en": "Italian Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, champignons, saucisses italiennes et fromage",
+            "en": "Tomato sauce, mushrooms, Italian sausage & cheese"
+          },
+          "priceCents": 2795,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130091",
+          "name": {
+            "fr": "Pizza New Yorkaise",
+            "en": "New York Style Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, capicollo, champignons, piments verts et fromage",
+            "en": "Tomato sauce, capicola, mushrooms, green peppers & cheese"
+          },
+          "priceCents": 2795,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130092",
+          "name": {
+            "fr": "Pizza Hawaienne",
+            "en": "Hawaiian Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, jambon, ananas et fromage",
+            "en": "Tomato sauce, ham, pineapple & cheese"
+          },
+          "priceCents": 2795,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130093",
+          "name": {
+            "fr": "PIZZA ARRABIATA",
+            "en": "PIZZA ARRABIATA"
+          },
+          "description": {
+            "fr": "Sauce tomate, boeuf haché, champignons, piments forts et fromage",
+            "en": "Tomato sauce, ground beef, hot peppers, mushrooms & cheese"
+          },
+          "priceCents": 2795,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130094",
+          "name": {
+            "fr": "Pizza Fruitti di mare",
+            "en": "Fruitti di mare Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, crevettes, pétoncles, goberge, ail et fromage",
+            "en": "Tomato sauce, shrimp, scallops, pollock, garlic & cheese"
+          },
+          "priceCents": 2895,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130095",
+          "name": {
+            "fr": "Pizza Paragon",
+            "en": "Paragon Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, champignons, piments verts, pepperoni, bacon, capicollo, steak et fromage",
+            "en": "Tomato sauce, mushrooms, green peppers, pepperoni, bacon, capicola, steak & cheese"
+          },
+          "priceCents": 2895,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        },
+        {
+          "id": "130096",
+          "name": {
+            "fr": "Pizza Le Poulet Plus",
+            "en": "The Chicken Plus Pizza"
+          },
+          "description": {
+            "fr": "Sauce tomate, poulet grillé, champignons, piments verts et fromage",
+            "en": "Tomato sauce, grilled chicken, mushrooms, green peppers & cheese"
+          },
+          "priceCents": 2895,
+          "priceIsFrom": true,
+          "options": [
+            {
+              "id": "size",
+              "name": {
+                "fr": "Format",
+                "en": "Size"
+              },
+              "min": 1,
+              "max": 1,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "small",
+                  "name": {
+                    "fr": "Petite",
+                    "en": "Small"
+                  },
+                  "priceDeltaCents": 0
+                },
+                {
+                  "id": "medium",
+                  "name": {
+                    "fr": "Moyenne",
+                    "en": "Medium"
+                  },
+                  "priceDeltaCents": 300
+                },
+                {
+                  "id": "large",
+                  "name": {
+                    "fr": "Grande",
+                    "en": "Large"
+                  },
+                  "priceDeltaCents": 600
+                },
+                {
+                  "id": "xlarge",
+                  "name": {
+                    "fr": "Très grande",
+                    "en": "Extra large"
+                  },
+                  "priceDeltaCents": 900
+                }
+              ]
+            },
+            {
+              "id": "extra-toppings",
+              "name": {
+                "fr": "Garnitures supplémentaires",
+                "en": "Extra toppings"
+              },
+              "min": 0,
+              "max": 5,
+              "source": "assumed",
+              "choices": [
+                {
+                  "id": "cheese",
+                  "name": {
+                    "fr": "Fromage",
+                    "en": "Cheese"
+                  },
+                  "priceDeltaCents": 200
+                },
+                {
+                  "id": "pepperoni",
+                  "name": {
+                    "fr": "Pepperoni",
+                    "en": "Pepperoni"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "mushrooms",
+                  "name": {
+                    "fr": "Champignons",
+                    "en": "Mushrooms"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "green-peppers",
+                  "name": {
+                    "fr": "Poivrons verts",
+                    "en": "Green peppers"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "onions",
+                  "name": {
+                    "fr": "Oignons",
+                    "en": "Onions"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "olives",
+                  "name": {
+                    "fr": "Olives",
+                    "en": "Olives"
+                  },
+                  "priceDeltaCents": 150
+                },
+                {
+                  "id": "bacon",
+                  "name": {
+                    "fr": "Bacon",
+                    "en": "Bacon"
+                  },
+                  "priceDeltaCents": 200
+                }
+              ]
+            }
+          ],
+          "tags": [],
+          "flags": [
+            "assumed-options"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "super-specials-3",
+      "name": {
+        "fr": "Super Spéciaux",
+        "en": "Super Specials"
+      },
+      "items": [
+        {
+          "id": "129988",
+          "name": {
+            "fr": "Assiette d’ailes de poule",
+            "en": "Chicken wings Plate"
+          },
+          "description": {
+            "fr": "+ 1 frite, 1 salade de chou et 1 breuvage",
+            "en": "+ 1 fries, 1 coleslaw and 1 drink"
+          },
+          "priceCents": 1595,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "129989",
+          "name": {
+            "fr": "1 Petite pizza",
+            "en": "1 Small pizza"
+          },
+          "description": {
+            "fr": "+ 1 frite et 1 breuvage",
+            "en": "+ 1 fries and 1 drink"
+          },
+          "priceCents": 2095,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "129990",
+          "name": {
+            "fr": "1 Moyenne pizza",
+            "en": "1 Medium pizza"
+          },
+          "description": {
+            "fr": "+ 1 frite et 2 breuvages",
+            "en": "+ 1 fries and 2 drinks"
+          },
+          "priceCents": 2795,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "129991",
+          "name": {
+            "fr": "1 Sous-marin 7\"",
+            "en": "1 Sub 7\""
+          },
+          "description": {
+            "fr": "+ 1 frite et 1 breuvage",
+            "en": "+ 1 fries and 1 drink"
+          },
+          "priceCents": 1995,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "129992",
+          "name": {
+            "fr": "Assiette de pâtes",
+            "en": "Pasta plate"
+          },
+          "description": {
+            "fr": "+ pain à l'ail et 1 breuvage",
+            "en": "+ garlic bread and 1 beverage"
+          },
+          "priceCents": 1995,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "129993",
+          "name": {
+            "fr": "Pizza-ghetti",
+            "en": "Pizza-ghetti"
+          },
+          "description": {
+            "fr": "toute garnie + 1 breuvage",
+            "en": "all dressed + 1 drink"
+          },
+          "priceCents": 2395,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "129994",
+          "name": {
+            "fr": "1 Club Sandwich",
+            "en": "1 Club Sandwich"
+          },
+          "description": {
+            "fr": "+ 1 frite et 1 breuvage",
+            "en": "+ 1 fries and 1 drink"
+          },
+          "priceCents": 1995,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "129995",
+          "name": {
+            "fr": "1 Hamburger steak",
+            "en": "1 Hamburger steak"
+          },
+          "description": {
+            "fr": "+ 1 frites, salade de chou, cornichon, pain et 1 breuvage",
+            "en": "+ 1 fries, coleslaw, pickle, bread and 1 drink"
+          },
+          "priceCents": 2295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "129996",
+          "name": {
+            "fr": "1 Salade format entrée",
+            "en": "1 Salad (starter size)"
+          },
+          "description": {
+            "fr": "+ 1 breuvage",
+            "en": "+ 1 beverage"
+          },
+          "priceCents": 1495,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "129997",
+          "name": {
+            "fr": "Assiette de brochette",
+            "en": "Skewer Plate"
+          },
+          "description": {
+            "fr": "+ 1 breuvage",
+            "en": "+ 1 beverage"
+          },
+          "priceCents": 2295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "129998",
+          "name": {
+            "fr": "Assiette de hamburger",
+            "en": "Hamburger plate"
+          },
+          "description": {
+            "fr": "+ 1 frite, salade et 1 breuvage",
+            "en": "+ 1 fries, salad and 1 drink"
+          },
+          "priceCents": 1695,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "129999",
+          "name": {
+            "fr": "Assiette de burger au poulet",
+            "en": "Chicken burger plate"
+          },
+          "description": {
+            "fr": "+ 1 frite, salade et 1 breuvage",
+            "en": "+ 1 fries, salad and 1 drink"
+          },
+          "priceCents": 1695,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130000",
+          "name": {
+            "fr": "Assiette de fish 'n' chips",
+            "en": "Fish 'n' chips plate"
+          },
+          "description": {
+            "fr": "8 mcx + 1 frite, salade et 1 breuvage",
+            "en": "8 pcs + 1 fries, salad and 1 drink"
+          },
+          "priceCents": 1895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130001",
+          "name": {
+            "fr": "1 Large pizza",
+            "en": "1 Large pizza"
+          },
+          "description": {
+            "fr": "+ 1 frite et 3 breuvages",
+            "en": "+ 1 fries and 3 drinks"
+          },
+          "priceCents": 3395,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130002",
+          "name": {
+            "fr": "1 X-Large pizza",
+            "en": "1 X-Large pizza"
+          },
+          "description": {
+            "fr": "+ 1 frite et 3 breuvages",
+            "en": "+ 1 fries and 3 drinks"
+          },
+          "priceCents": 3895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130003",
+          "name": {
+            "fr": "Festin familial",
+            "en": "Family feast"
+          },
+          "description": {
+            "fr": "1 Sous-marin 14\" + 1 Sous-marin 7\" + 1 Frites + 3 Breuvages",
+            "en": "1 Sub 14\" + 1 Sub 7\" + 1 Fries + 3 Drinks"
+          },
+          "priceCents": 3395,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "hot-subs-4",
+      "name": {
+        "fr": "Sous-marins chauds",
+        "en": "Hot Subs"
+      },
+      "description": {
+        "fr": "Tous nos sous-marins chauds sont servis avec oignons frits, tomates, laitue et vinaigrette maison",
+        "en": "All our hot subs are served with fried onions, tomatoes, lettuce and homemade vinaigrette"
+      },
+      "items": [
+        {
+          "id": "130004",
+          "name": {
+            "fr": "S1. Le Spencer",
+            "en": "S1. The Spencer"
+          },
+          "description": {
+            "fr": "Steak et fromage",
+            "en": "Steak and Cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130007",
+          "name": {
+            "fr": "S2. Le Vienna",
+            "en": "S2. The Vienna"
+          },
+          "description": {
+            "fr": "Pepperoni et fromage",
+            "en": "Pepperoni and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130008",
+          "name": {
+            "fr": "S3. Le Stepperoni",
+            "en": "S3. The Stepperoni"
+          },
+          "description": {
+            "fr": "Steak, pepperoni et fromage",
+            "en": "Steak, pepperoni and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130009",
+          "name": {
+            "fr": "S4. Le Waterloo",
+            "en": "S4. The Waterloo"
+          },
+          "description": {
+            "fr": "Steak, champignons et fromage",
+            "en": "Steak, mushrooms and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130010",
+          "name": {
+            "fr": "S5. L'Italien",
+            "en": "S5. The Italian"
+          },
+          "description": {
+            "fr": "Steak, capicollo, champignons et fromage",
+            "en": "Steak, capicola, mushrooms and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130011",
+          "name": {
+            "fr": "S6. Le Pimento",
+            "en": "S6. The Pimento"
+          },
+          "description": {
+            "fr": "Steak, piments verts et fromage",
+            "en": "Steak, green peppers and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130012",
+          "name": {
+            "fr": "S7. Le Canadien",
+            "en": "S7. The Canadian"
+          },
+          "description": {
+            "fr": "Steak, bacon et fromage",
+            "en": "Steak, bacon and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130013",
+          "name": {
+            "fr": "S8. Le Québecois",
+            "en": "S8. The Québécois"
+          },
+          "description": {
+            "fr": "Pepperoni, champignons et fromage",
+            "en": "Pepperoni, mushrooms and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130014",
+          "name": {
+            "fr": "S9. Le Végétarien",
+            "en": "S9. The Vegetarian"
+          },
+          "description": {
+            "fr": "Champignons, piments verts et fromage",
+            "en": "Mushrooms, green peppers and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130015",
+          "name": {
+            "fr": "S10. Le Toro",
+            "en": "S10. Le Toro"
+          },
+          "description": {
+            "fr": "Boulettes de viande et fromage",
+            "en": "Meatballs and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130016",
+          "name": {
+            "fr": "S11. L'Arrabiata",
+            "en": "S11. The Arrabiata"
+          },
+          "description": {
+            "fr": "Steak, pepperoni, piments forts et fromage",
+            "en": "Steak, pepperoni, hot peppers and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130017",
+          "name": {
+            "fr": "S12. Le Calabrese",
+            "en": "S12. The Calabrese"
+          },
+          "description": {
+            "fr": "Saucisses italiennes, champignons et fromage",
+            "en": "Italian sausages, mushrooms and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130018",
+          "name": {
+            "fr": "S13. Le Poulet",
+            "en": "S13. The Chicken"
+          },
+          "description": {
+            "fr": "Filet de poulet et fromage",
+            "en": "Chicken fillet and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130019",
+          "name": {
+            "fr": "S14. Le Poulet PLUS",
+            "en": "S14. The Chicken PLUS"
+          },
+          "description": {
+            "fr": "Filet de poulet, champignons et fromage",
+            "en": "Chicken fillet, mushrooms and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130020",
+          "name": {
+            "fr": "S15. Le PARAGON",
+            "en": "S15. The PARAGON"
+          },
+          "description": {
+            "fr": "Steak, capicollo, pepperoni, champignons, piments vertrs et fromage",
+            "en": "Steak, capicola, pepperoni, mushrooms, green peppers and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "cold-subs-5",
+      "name": {
+        "fr": "Sous-marins froids",
+        "en": "Cold Subs"
+      },
+      "items": [
+        {
+          "id": "130005",
+          "name": {
+            "fr": "S16. Le New Yorker",
+            "en": "S16. The New Yorker"
+          },
+          "description": {
+            "fr": "Capicollo et fromage",
+            "en": "Capicollo and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130006",
+          "name": {
+            "fr": "S17. Le Marin",
+            "en": "S17. The Sailor"
+          },
+          "description": {
+            "fr": "Saumon ou thon, mayonnaise et fromage",
+            "en": "Salmon or tuna, mayonnaise and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "1-pasta-6",
+      "name": {
+        "fr": "1 Pâte",
+        "en": "1 Pasta"
+      },
+      "items": [
+        {
+          "id": "130045",
+          "name": {
+            "fr": "Napolitana",
+            "en": "Napolitana"
+          },
+          "description": {
+            "fr": "Sauce tomates et parmesan rapé",
+            "en": "Tomato sauce and grated parmesan"
+          },
+          "priceCents": 1607,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130046",
+          "name": {
+            "fr": "Bolognese",
+            "en": "Bolognese"
+          },
+          "description": {
+            "fr": "Sauce à la viande",
+            "en": "Meat sauce"
+          },
+          "priceCents": 1747,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130047",
+          "name": {
+            "fr": "Arrabiata",
+            "en": "Arrabiata"
+          },
+          "description": {
+            "fr": "Sauce tomates, piments forts et parmesan rapé",
+            "en": "Tomato sauce, hot peppers and grated parmesan"
+          },
+          "priceCents": 1747,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130048",
+          "name": {
+            "fr": "Cardinale",
+            "en": "Cardinal"
+          },
+          "description": {
+            "fr": "Sauce tomates, crème et parmesan rapé",
+            "en": "Tomato sauce, cream and grated parmesan"
+          },
+          "priceCents": 1747,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130049",
+          "name": {
+            "fr": "Alfredo",
+            "en": "Alfredo"
+          },
+          "description": {
+            "fr": "Crème et parmesan rapé",
+            "en": "Cream and grated parmesan"
+          },
+          "priceCents": 2027,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130050",
+          "name": {
+            "fr": "Lasagne gratinée au four",
+            "en": "Baked lasagna gratin"
+          },
+          "priceCents": 1817,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130051",
+          "name": {
+            "fr": "Tortellini",
+            "en": "Tortellini"
+          },
+          "description": {
+            "fr": "avec sauce au choix",
+            "en": "with sauce of your choice"
+          },
+          "priceCents": 1887,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130052",
+          "name": {
+            "fr": "Cannelloni",
+            "en": "Cannelloni"
+          },
+          "description": {
+            "fr": "avec sauce au choix",
+            "en": "with sauce of your choice"
+          },
+          "priceCents": 1887,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "2-pastas-7",
+      "name": {
+        "fr": "2 Pâtes",
+        "en": "2 Pastas"
+      },
+      "description": {
+        "fr": "Remplacez une pâte par une petite pizza !",
+        "en": "Replace one pasta with a small pizza!"
+      },
+      "items": [
+        {
+          "id": "130022",
+          "name": {
+            "fr": "Napolitana",
+            "en": "Napolitana"
+          },
+          "description": {
+            "fr": "Sauce tomates et parmesan rapé",
+            "en": "Tomato sauce and grated parmesan"
+          },
+          "priceCents": 2295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130037",
+          "name": {
+            "fr": "Bolognese",
+            "en": "Bolognese"
+          },
+          "description": {
+            "fr": "Sauce à la viande",
+            "en": "Meat sauce"
+          },
+          "priceCents": 2495,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130038",
+          "name": {
+            "fr": "Arrabiata",
+            "en": "Arrabiata"
+          },
+          "description": {
+            "fr": "Sauce tomates, piments forts et parmesan rapé",
+            "en": "Tomato sauce, hot peppers and grated parmesan"
+          },
+          "priceCents": 2495,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130039",
+          "name": {
+            "fr": "Cardinale",
+            "en": "Cardinal"
+          },
+          "description": {
+            "fr": "Sauce tomates, crème et parmesan rapé",
+            "en": "Tomato sauce, cream and grated parmesan"
+          },
+          "priceCents": 2495,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130040",
+          "name": {
+            "fr": "Alfredo",
+            "en": "Alfredo"
+          },
+          "description": {
+            "fr": "Crème et parmesan rapé",
+            "en": "Cream and grated parmesan"
+          },
+          "priceCents": 2895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130041",
+          "name": {
+            "fr": "Lasagne gratinée au four",
+            "en": "Baked lasagna gratin"
+          },
+          "priceCents": 2595,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130042",
+          "name": {
+            "fr": "Tortellini",
+            "en": "Tortellini"
+          },
+          "description": {
+            "fr": "avec sauce au choix",
+            "en": "with sauce of your choice"
+          },
+          "priceCents": 2695,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130044",
+          "name": {
+            "fr": "Cannelloni",
+            "en": "Cannelloni"
+          },
+          "description": {
+            "fr": "avec sauce au choix",
+            "en": "with sauce of your choice"
+          },
+          "priceCents": 2695,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "garlic-bread-8",
+      "name": {
+        "fr": "Pain à l'ail",
+        "en": "Garlic bread"
+      },
+      "items": [
+        {
+          "id": "130053",
+          "name": {
+            "fr": "Pain à l'ail 7\"",
+            "en": "Garlic bread 7\""
+          },
+          "priceCents": 595,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130054",
+          "name": {
+            "fr": "Pain à l'ail gratiné 7\"",
+            "en": "Garlic bread gratin 7\""
+          },
+          "priceCents": 895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "snack-9",
+      "name": {
+        "fr": "Casse-croûte",
+        "en": "Snack"
+      },
+      "items": [
+        {
+          "id": "130055",
+          "name": {
+            "fr": "Burger au poulet",
+            "en": "Chicken burger"
+          },
+          "priceCents": 895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130056",
+          "name": {
+            "fr": "Hamburger B.B.Q.",
+            "en": "BBQ Hamburger"
+          },
+          "description": {
+            "fr": "+ Frites et salade de chou",
+            "en": "+ French fries and coleslaw"
+          },
+          "priceCents": 1595,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130057",
+          "name": {
+            "fr": "Hamburger",
+            "en": "Hamburger"
+          },
+          "description": {
+            "fr": "tout garni",
+            "en": "all dressed"
+          },
+          "priceCents": 895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130058",
+          "name": {
+            "fr": "Cheeseburger",
+            "en": "Cheeseburger"
+          },
+          "priceCents": 995,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130059",
+          "name": {
+            "fr": "Hamburger « Michigan »",
+            "en": "\"Michigan\" hamburger"
+          },
+          "description": {
+            "fr": "+ frites et salade de chou",
+            "en": "+ fries and coleslaw"
+          },
+          "priceCents": 1795,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130060",
+          "name": {
+            "fr": "Hot-Dog grillé",
+            "en": "Grilled Hot Dog"
+          },
+          "priceCents": 375,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130061",
+          "name": {
+            "fr": "2 Hot-Dog « Michigan »",
+            "en": "2 Hot Dogs \"Michigan\""
+          },
+          "description": {
+            "fr": "+ frites et salade de chou",
+            "en": "+ fries and coleslaw"
+          },
+          "priceCents": 1795,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130067",
+          "name": {
+            "fr": "Extra: Sauce à la viande",
+            "en": "Extra: Meat sauce"
+          },
+          "priceCents": 1200,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130062",
+          "name": {
+            "fr": "Frites",
+            "en": "Fries"
+          },
+          "priceCents": 475,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130063",
+          "name": {
+            "fr": "Frites sauce",
+            "en": "Fries with sauce"
+          },
+          "priceCents": 1095,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130064",
+          "name": {
+            "fr": "Rondelles d'oignon",
+            "en": "Onion rings"
+          },
+          "priceCents": 795,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130065",
+          "name": {
+            "fr": "Poutine régulière",
+            "en": "Regular poutine"
+          },
+          "description": {
+            "fr": "fromage en grain ou mozzarela",
+            "en": "cheese curds or mozzarella"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130066",
+          "name": {
+            "fr": "Poutine italienne",
+            "en": "Italian poutine"
+          },
+          "description": {
+            "fr": "sauce à la viande",
+            "en": "meat sauce"
+          },
+          "priceCents": 1495,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130068",
+          "name": {
+            "fr": "Sandwich aux tomates",
+            "en": "Tomato sandwich"
+          },
+          "priceCents": 795,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130069",
+          "name": {
+            "fr": "Sandwich aux oeufs",
+            "en": "Egg sandwich"
+          },
+          "priceCents": 795,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130070",
+          "name": {
+            "fr": "Sandwich au jambon",
+            "en": "Ham sandwich"
+          },
+          "priceCents": 795,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130071",
+          "name": {
+            "fr": "Sandwich au saumon",
+            "en": "Salmon sandwich"
+          },
+          "priceCents": 895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130072",
+          "name": {
+            "fr": "Sandwich au thon",
+            "en": "Tuna sandwich"
+          },
+          "priceCents": 895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130073",
+          "name": {
+            "fr": "Sandwich « Western »",
+            "en": "\"Western\" sandwich"
+          },
+          "priceCents": 895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130074",
+          "name": {
+            "fr": "Sandwich au poulet",
+            "en": "Chicken sandwich"
+          },
+          "priceCents": 895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130075",
+          "name": {
+            "fr": "Sandwich aux tomates et bacon",
+            "en": "Tomato and bacon sandwich"
+          },
+          "priceCents": 795,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130076",
+          "name": {
+            "fr": "Fromage grillé",
+            "en": "Grilled cheese"
+          },
+          "priceCents": 495,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130077",
+          "name": {
+            "fr": "Fromage grillé avec bacon",
+            "en": "Grilled cheese with bacon"
+          },
+          "priceCents": 695,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "club-10",
+      "name": {
+        "fr": "Club",
+        "en": "Club"
+      },
+      "items": [
+        {
+          "id": "130078",
+          "name": {
+            "fr": "Club (viande blanche)",
+            "en": "Club (white meat)"
+          },
+          "description": {
+            "fr": "servi avec frites et salade du chou",
+            "en": "served with fries and coleslaw"
+          },
+          "priceCents": 1895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130079",
+          "name": {
+            "fr": "Club « PARAGON »",
+            "en": "Club “PARAGON”"
+          },
+          "description": {
+            "fr": "tomates, bacon, capicollo, steak et laitue",
+            "en": "tomatoes, bacon, capicola, steak and lettuce"
+          },
+          "priceCents": 2095,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130080",
+          "name": {
+            "fr": "Hot Chicken",
+            "en": "Hot Chicken"
+          },
+          "description": {
+            "fr": "frites et salade de chou",
+            "en": "fries and coleslaw"
+          },
+          "priceCents": 1895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "skewers-11",
+      "name": {
+        "fr": "Brochettes",
+        "en": "Skewers"
+      },
+      "description": {
+        "fr": "servies avec frites, riz et salade",
+        "en": "served with fries, rice and salad"
+      },
+      "items": [
+        {
+          "id": "130081",
+          "name": {
+            "fr": "Assiette de brochette (1)",
+            "en": "Skewers plate (1)"
+          },
+          "priceCents": 2095,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130082",
+          "name": {
+            "fr": "Assiette de brochette (2)",
+            "en": "Skewers plate (2)"
+          },
+          "priceCents": 2595,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130097",
+          "name": {
+            "fr": "Assiette de pita au poulet (1)",
+            "en": "Chicken pita plate (1)"
+          },
+          "priceCents": 2295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130098",
+          "name": {
+            "fr": "Assiette de pita au poulet (2)",
+            "en": "Chicken pita plate (2)"
+          },
+          "priceCents": 2895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130099",
+          "name": {
+            "fr": "Pita au poulet (1)",
+            "en": "Chicken pita (1)"
+          },
+          "priceCents": 1095,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "salad-12",
+      "name": {
+        "fr": "Salade",
+        "en": "Salad"
+      },
+      "items": [
+        {
+          "id": "130100",
+          "name": {
+            "fr": "Du chef",
+            "en": "Chef’s Salad"
+          },
+          "priceCents": 1095,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130101",
+          "name": {
+            "fr": "« Paragon »",
+            "en": "“Paragon”"
+          },
+          "description": {
+            "fr": "jambon et fromage",
+            "en": "ham and cheese"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130102",
+          "name": {
+            "fr": "De poulet",
+            "en": "Chicken"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130103",
+          "name": {
+            "fr": "César",
+            "en": "Caesar"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130104",
+          "name": {
+            "fr": "Grecque",
+            "en": "Greek"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130105",
+          "name": {
+            "fr": "De thon",
+            "en": "Tuna"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130106",
+          "name": {
+            "fr": "Saumon",
+            "en": "Salmon"
+          },
+          "priceCents": 1295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130107",
+          "name": {
+            "fr": "César et poulet grillé",
+            "en": "Caesar and grilled chicken"
+          },
+          "priceCents": 1695,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "desserts-13",
+      "name": {
+        "fr": "Desserts",
+        "en": "Desserts"
+      },
+      "items": [
+        {
+          "id": "130108",
+          "name": {
+            "fr": "Gâteau « Ferrero Rocher »",
+            "en": "Ferrero Rocher cake"
+          },
+          "priceCents": 795,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130109",
+          "name": {
+            "fr": "Gâteau au fromage",
+            "en": "Cheesecake"
+          },
+          "priceCents": 895,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130110",
+          "name": {
+            "fr": "Gâteau « Milky Way »",
+            "en": "Milky Way Cake"
+          },
+          "priceCents": 795,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130112",
+          "name": {
+            "fr": "« Brio »",
+            "en": "\"Brio\""
+          },
+          "priceCents": 395,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130113",
+          "name": {
+            "fr": "Jus assortis",
+            "en": "Assorted juices"
+          },
+          "priceCents": 395,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "soft-drinks-14",
+      "name": {
+        "fr": "Boissons gazeuses",
+        "en": "Soft drinks"
+      },
+      "items": [
+        {
+          "id": "130114",
+          "name": {
+            "fr": "Coke (Can)",
+            "en": "Coke (Can)"
+          },
+          "priceCents": 295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130117",
+          "name": {
+            "fr": "Coke Diete (Can)",
+            "en": "Diet Coke (Can)"
+          },
+          "priceCents": 295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130115",
+          "name": {
+            "fr": "Pepsi (Can)",
+            "en": "Pepsi (Can)"
+          },
+          "priceCents": 295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130118",
+          "name": {
+            "fr": "Pepsi Diete (Can)",
+            "en": "Diet Pepsi (Can)"
+          },
+          "priceCents": 295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130116",
+          "name": {
+            "fr": "7 UP (Can)",
+            "en": "7 UP (Can)"
+          },
+          "priceCents": 295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        },
+        {
+          "id": "130119",
+          "name": {
+            "fr": "Crush Orange (Can)",
+            "en": "Crush Orange (Can)"
+          },
+          "priceCents": 295,
+          "priceIsFrom": false,
+          "options": [],
+          "tags": [],
+          "flags": []
+        }
+      ]
+    }
+  ]
+}

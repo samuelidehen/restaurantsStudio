@@ -48,8 +48,30 @@
   "payment": [
     "Cash"
   ],
-  "offers": [],
-  "cuisine": [],
+  "offers": [
+    {
+      "id": "offer-1",
+      "title": {
+        "fr": "10% de réduction sur votre commande en ligne!",
+        "en": "10% OFF on your online order!"
+      },
+      "description": {
+        "fr": "10% de réduction sur vos commandes en ligne!",
+        "en": "10% OFF on your online orders!"
+      },
+      "percentOff": 10,
+      "validThrough": "2029-09-24T04:00:00-04:00"
+    }
+  ],
+  "cuisine": [
+    "pizza",
+    "greek",
+    "burgers",
+    "wings",
+    "pasta",
+    "poutine",
+    "subs"
+  ],
   "features": {
     "freeDelivery": true,
     "cash": false,
@@ -57,5 +79,10 @@
   },
   "sourceUrl": "https://order.restomenu.com/en/pizza-ville-emard/menu",
   "type": "standalone",
-  "importedAt": "2026-11-18T19:34:03.522Z"
+  "importedAt": "2026-11-18T19:34:03.522Z",
+  "enrichedAt": "2026-11-18T19:46:29.447Z",
+  "deliveryArea": {
+    "kind": "circle",
+    "radiusKm": 3
+  }
 }
