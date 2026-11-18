@@ -247,7 +247,7 @@ export default function Checkout(props: Props) {
       }}
       class="grid gap-6 md:grid-cols-[1fr_22rem] md:items-start"
     >
-      <div class="space-y-6">
+      <div class="min-w-0 space-y-6">
         <div
           ref={errorSummary}
           tabIndex={-1}

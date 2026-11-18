@@ -12,15 +12,15 @@
 |---|---|---|---|
 | 0 Setup & context | ✅ done | 6/6 | Gate 2 approved |
 | 1 Data pipeline | ✅ done | 8/8 | Gate 3 ✅ |
-| 2 Site core | 🚦 Gate 4 | 10/10 | T020–T029 done; awaiting owner phone review |
-| 3 Sales & SEO | not started | 0/8 | |
+| 2 Site core | done ✅ | 10/10 | Gate 4 approved (ADR-024) |
+| 3 Sales & SEO | in progress | 1/8 | T030 |
 | 4 Templates | not started | 0/5 | |
 | 5 Pitch kit | not started | 0/5 | |
 | 6 Batch & deploy | not started | 0/3 | |
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-🚦 Gate 4: owner reviews the ozias-pizza demo on a real phone
+T031 offer at checkout
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)

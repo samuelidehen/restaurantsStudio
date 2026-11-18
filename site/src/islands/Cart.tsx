@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
-import { computeTotals, lineCents, unitCents } from '../lib/cart';
+import { buildLine, computeTotals, lineCents, unitCents, type SheetItem } from '../lib/cart';
 import { formatCents } from '../lib/money';
 import type { Pricing } from '../lib/pricing';
 import TotalsList, { type TotalsMessages } from './TotalsList';
 import type { Lang } from '../i18n/i18n';
-import { cart, setFulfilment, updateQty } from './cart-store';
+import { add, cart, setFulfilment, updateQty } from './cart-store';
 
 export interface CartMessages {
   empty: string;
@@ -22,6 +22,9 @@ export interface CartMessages {
   checkout: string;
   continue: string;
   items: string;
+  upsellTitle: string;
+  upsellAdd: string;
+  added: string;
 }
 
 interface Props {
@@ -32,6 +35,8 @@ interface Props {
   pricing: Pricing;
   menuHref: string;
   checkoutHref: string;
+  /** "Complete your meal" candidates (T030), best first. */
+  upsell: SheetItem[];
 }
 
 const fill = (tpl: string, params: Record<string, string | number>): string =>
@@ -45,15 +50,19 @@ export default function Cart({
   pricing,
   menuHref,
   checkoutHref,
+  upsell,
 }: Props) {
   // The build renders a same-sized placeholder; the stored cart only exists in the browser.
   const [ready, setReady] = useState(false);
+  const [announce, setAnnounce] = useState('');
   useEffect(() => {
     setReady(true);
   }, []);
   const { lines, fulfilment } = cart.value;
   const money = (cents: number) => formatCents(cents, lang, currency);
   const totals = computeTotals({ lines, fulfilment, ...pricing });
+  const inCart = new Set(lines.map((l) => l.itemId));
+  const suggestions = upsell.filter((i) => !inCart.has(i.id)).slice(0, 4);
 
   if (!ready) {
     return (
@@ -83,7 +92,7 @@ export default function Cart({
 
   return (
     <div class="grid gap-6 md:grid-cols-[1fr_22rem] md:items-start">
-      <div class="space-y-4">
+      <div class="min-w-0 space-y-4">
         <fieldset class="rounded-2xl bg-[var(--color-surface)] p-2 shadow-sm ring-1 ring-black/5">
           <legend class="sr-only">{m.fulfilment}</legend>
           <div class="grid grid-cols-2 gap-2">
@@ -181,6 +190,53 @@ export default function Cart({
             })}
           </ul>
         </section>
+        {suggestions.length > 0 && (
+          <section aria-labelledby="upsell-title" data-testid="upsell">
+            <h2 id="upsell-title" class="font-display text-xl font-bold">
+              {m.upsellTitle}
+            </h2>
+            <ul class="-mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-2">
+              {suggestions.map((item) => (
+                <li
+                  key={item.id}
+                  class="flex w-44 shrink-0 snap-start flex-col justify-between gap-3 rounded-2xl bg-[var(--color-surface)] p-4 shadow-sm ring-1 ring-black/5"
+                >
+                  <p class="font-semibold">{item.name[lang]}</p>
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm">{money(item.priceCents)}</span>
+                    <button
+                      type="button"
+                      aria-label={fill(m.upsellAdd, {
+                        item: item.name[lang],
+                        price: money(item.priceCents),
+                      })}
+                      onClick={() => {
+                        add(buildLine(item, {}, 1, ''));
+                        setAnnounce(fill(m.added, { item: item.name[lang] }));
+                      }}
+                      class="grid size-11 place-items-center rounded-full bg-primary text-white"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        class="size-6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                      >
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <p role="status" class="sr-only">
+          {announce}
+        </p>
         <a
           href={menuHref}
           class="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4"

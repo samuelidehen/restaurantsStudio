@@ -53,7 +53,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - 🚦 **GATE 4:** demo of `ozias-pizza` reviewed on a real phone by the owner.
 
 ## Phase 3 — Sales features & SEO
-- [ ] **T030** Upsell "Complete your meal" in the cart.
+- [x] **T030** Upsell "Complete your meal" in the cart.
 - [ ] **T031** [P] Deal strip + offer applied at checkout (from `makesOffer`).
 - [ ] **T032** [P] Free-delivery progress bar.
 - [ ] **T033** [P] "Reorder last order" (local only).

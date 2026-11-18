@@ -191,3 +191,8 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
   - **Submit.** `DemoSubmitter` validates the `OrderPayload` (packages/schema) and returns a `D-####` number after a short delay. No request is made.
   - **Confirmation.** Checkout writes a confirmation record with no customer fields (number, time, lines, totals, payment) to `sessionStorage`, empties the cart and navigates to `/<lang>/confirmation/`. Name, phone, email and address only ever live in memory (ADR-016).
 - Consequences: Prep times become `brand.json` settings if a pilot needs different ones. The e2e suite asserts no non-GET request during checkout (T027, again in T029).
+
+## ADR-024: Gate 4 outcomes: demo approved with the suggested defaults
+- Date: 2026-11-18 · Status: accepted (owner, Gate 4)
+- Decision: The ozias-pizza demo is approved. The defaults stay for now and the owner will update them if needed: assumed pizza sizes (+3/+6/+9 $) and extras (1,50–2,00 $) until real prices go into `menu-overrides.json`; prep times of 20 min (pickup) and 45 min (delivery); the privacy and terms templates, which need review before any site takes real orders (spec 002).
+- Consequences: Phase 3 starts (T030).

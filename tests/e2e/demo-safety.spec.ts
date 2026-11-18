@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { DEMO } from './demo.ts';
+import { DEMO, horizontalOverflow } from './demo.ts';
 
 // Demo safety (constitution §2.1) on every page of the pilot demo.
 const PAGES = [
@@ -32,6 +32,8 @@ test.describe('demo safety', () => {
       expect(response?.headers()['x-robots-tag']).toBe('noindex, nofollow');
       await expect(p.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
       await expect(p.getByTestId('demo-banner')).toContainText('Haven Studios');
+      // Mobile-first (constitution §3): nothing scrolls sideways on a phone.
+      expect(await horizontalOverflow(p)).toBeLessThanOrEqual(0);
     });
   }
 
