@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Menu } from '@rdsf/schema';
-import { cuisineList, groupSections } from './copy.ts';
+import { cuisineList, groupSections, homeTitle } from './copy.ts';
 
 describe('cuisineList', () => {
   it('names the top 3 known cuisines', () => {
@@ -25,5 +25,20 @@ describe('groupSections', () => {
       ],
     } as unknown as Menu;
     expect(groupSections(menu).map((x) => x.id)).toEqual(['fam', 'combo', 'plat']);
+  });
+});
+
+describe('homeTitle (US-6 AC2)', () => {
+  const r = {
+    name: 'Ozias Pizza',
+    cuisine: ['pizza', 'greek'],
+    address: { city: 'Otterburn Park' },
+  } as Parameters<typeof homeTitle>[0];
+  it('leads with the main cuisine and the city', () => {
+    expect(homeTitle(r, 'fr')).toBe('Pizza livraison Otterburn Park | Ozias Pizza');
+    expect(homeTitle(r, 'en')).toBe('Pizza delivery in Otterburn Park | Ozias Pizza');
+    expect(homeTitle({ ...r, cuisine: [] }, 'fr')).toBe(
+      'Commande en ligne à Otterburn Park | Ozias Pizza',
+    );
   });
 });

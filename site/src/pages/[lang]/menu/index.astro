@@ -8,13 +8,15 @@ import { capitalize, searchKey, sentenceCase, telHref } from '../../../lib/forma
 import { activeOffers } from '../../../lib/home';
 import { formatCents } from '../../../lib/money';
 import { getSite } from '../../../lib/site';
+import { cuisineNames } from '../../../lib/copy';
+import { restaurantJsonLd } from '../../../lib/jsonld';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
 
 const lang = Astro.params.lang as Lang;
-const { restaurant, menu } = getSite();
+const { restaurant, menu, config } = getSite();
 const money = (cents: number) => formatCents(cents, lang, menu.currency);
 const count = menu.sections.reduce((n, s) => n + s.items.length, 0);
 const deal = activeOffers(restaurant, new Date())[0];
@@ -58,11 +60,22 @@ const searchMessages = {
   results: t(lang, 'menu.results', { count: '{count}' }),
   none: t(lang, 'menu.noResults', { query: '{query}' }),
 };
+const base = import.meta.env.BASE_URL;
+const url = (page = '') => (config.siteUrl ? new URL(pageHref(base, lang, page), config.siteUrl).href : undefined);
+// The full menu as schema.org data (US-6 AC1).
+const jsonLd = restaurantJsonLd(restaurant, menu, {
+  lang,
+  cuisines: cuisineNames(restaurant, lang),
+  now: new Date(),
+  homeUrl: url(),
+  menuUrl: url('menu'),
+});
 ---
 
 <Base
   lang={lang}
-  title={t(lang, 'menu.title', { restaurant: restaurant.name })}
+  title={t(lang, 'menu.title', { restaurant: restaurant.name, city: restaurant.address.city })}
+  jsonLd={jsonLd}
   description={t(lang, 'menu.description', { restaurant: restaurant.name, city: restaurant.address.city, count })}
 >
   <div class="mx-auto max-w-6xl px-4 pt-8">

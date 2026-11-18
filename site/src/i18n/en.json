@@ -6,7 +6,7 @@
   "nav.menu": "Menu",
   "cta.order": "Order",
   "cta.call": "Call",
-  "home.title": "{restaurant} | Order online",
+  "home.title": "{cuisine} delivery in {city} | {restaurant}",
   "a11y.skip": "Skip to content",
   "nav.label": "Main navigation",
   "nav.about": "About",
@@ -76,7 +76,7 @@
   "cuisine.chinese": "Chinese food",
   "cuisine.thai": "Thai food",
   "cuisine.vietnamese": "Vietnamese food",
-  "menu.title": "Menu · {restaurant}",
+  "menu.title": "Menu · {restaurant}, {city}",
   "menu.description": "The full {restaurant} menu in {city}: {count} choices; order online for delivery or pickup.",
   "menu.heading": "Menu",
   "menu.categories": "Categories",
@@ -289,5 +289,6 @@
   "compare.deliveryDirect": "{fee}, free over {threshold}",
   "compare.stays": "Stays with the restaurant",
   "compare.commission": "A commission is taken",
-  "compare.note": "App terms vary; this table compares our terms with common practice."
+  "compare.note": "App terms vary; this table compares our terms with common practice.",
+  "home.titlePlain": "Order online in {city} | {restaurant}"
 }

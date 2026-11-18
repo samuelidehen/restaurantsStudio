@@ -18,5 +18,11 @@ export interface BuildConfig {
 export function readBuildConfig(env: Record<string, string | undefined>): BuildConfig {
   const slug = env['SLUG'];
   if (!slug) throw new Error('SLUG is not set. Build with: pnpm demo:build <slug>');
-  return { slug, mode: parseSiteMode(env['SITE_MODE']), siteUrl: env['SITE_URL'] || undefined };
+  const mode = parseSiteMode(env['SITE_MODE']);
+  const siteUrl = env['SITE_URL'] || undefined;
+  // Going live means a real domain: canonical URLs and JSON-LD need it (US-6 AC4).
+  if (mode === 'production' && !siteUrl?.startsWith('https://')) {
+    throw new Error('SITE_MODE=production needs SITE_URL=https://<client domain>');
+  }
+  return { slug, mode, siteUrl: mode === 'production' ? siteUrl : undefined };
 }

@@ -59,3 +59,16 @@ test.describe('menu page (T024)', () => {
     await expect(page.locator('#item-127273')).toBeInViewport();
   });
 });
+
+test('menu carries schema.org Restaurant + Menu JSON-LD and a local-SEO title (T036)', async ({
+  page,
+}) => {
+  await page.goto(`${DEMO}fr/menu/`);
+  await expect(page).toHaveTitle('Menu · Ozias Pizza, Otterburn Park');
+  const raw = await page.locator('script[type="application/ld+json"]').textContent();
+  const ld = JSON.parse(raw ?? '{}') as { '@type': string; hasMenu: { hasMenuSection: unknown[] } };
+  expect(ld['@type']).toBe('Restaurant');
+  expect(ld.hasMenu.hasMenuSection.length).toBeGreaterThan(10);
+  await page.goto(`${DEMO}en/`);
+  await expect(page).toHaveTitle('Pizza delivery in Otterburn Park | Ozias Pizza');
+});

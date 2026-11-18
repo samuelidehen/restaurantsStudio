@@ -6,7 +6,7 @@
   "nav.menu": "Menu",
   "cta.order": "Commander",
   "cta.call": "Appeler",
-  "home.title": "{restaurant} | Commande en ligne",
+  "home.title": "{cuisine} livraison {city} | {restaurant}",
   "a11y.skip": "Aller au contenu",
   "nav.label": "Navigation principale",
   "nav.about": "À propos",
@@ -76,7 +76,7 @@
   "cuisine.chinese": "cuisine chinoise",
   "cuisine.thai": "cuisine thaïe",
   "cuisine.vietnamese": "cuisine vietnamienne",
-  "menu.title": "Menu · {restaurant}",
+  "menu.title": "Menu · {restaurant}, {city}",
   "menu.description": "Le menu complet de {restaurant} à {city} : {count} choix, commandez en ligne pour la livraison ou la cueillette.",
   "menu.heading": "Menu",
   "menu.categories": "Catégories",
@@ -289,5 +289,6 @@
   "compare.deliveryDirect": "{fee}, gratuite dès {threshold}",
   "compare.stays": "Reste au restaurant",
   "compare.commission": "Une commission est prélevée",
-  "compare.note": "Les conditions des applications varient; ce tableau compare nos conditions à des pratiques courantes."
+  "compare.note": "Les conditions des applications varient; ce tableau compare nos conditions à des pratiques courantes.",
+  "home.titlePlain": "Commande en ligne à {city} | {restaurant}"
 }

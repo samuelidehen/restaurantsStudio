@@ -15,6 +15,7 @@
     "typecheck": "tsc -p tsconfig.json && pnpm --filter @rdsf/site exec astro sync >/dev/null && tsc -p site/tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:modes": "tsx scripts/check-site-modes.ts",
     "demo:build": "tsx scripts/build-demo.ts",
     "dev": "tsx scripts/dev-demo.ts",
     "fixtures:scrub": "tsx scripts/scrub-fixtures.ts",

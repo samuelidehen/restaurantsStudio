@@ -28,6 +28,7 @@ pnpm install           # also installs the pre-commit hook (lint-staged)
 pnpm lint              # eslint (strict type-checked)
 pnpm typecheck         # tsc --noEmit, strict
 pnpm test              # vitest (unit)
+pnpm test:modes        # builds demo + production, checks banner/noindex/canonical/JSON-LD differ (US-6 AC4)
 pnpm format            # prettier --write
 pnpm demo:build <slug…> # build demo(s) → dist/<slug>-<token>/ (+ dist/_headers, robots.txt in demo mode)
 pnpm dev <slug>        # Astro dev server for one restaurant

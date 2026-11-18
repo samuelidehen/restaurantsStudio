@@ -9,6 +9,7 @@ import type { ImageMetadata } from 'astro';
 import { LOCALES, switchLangPath, t, type Lang } from '../i18n/i18n';
 import { STUDIO_NAME } from '../lib/config';
 import { getSite } from '../lib/site';
+import { serializeJsonLd } from '../lib/jsonld';
 
 interface Props {
   lang: Lang;
@@ -16,14 +17,16 @@ interface Props {
   description: string;
   /** The sticky Order/Call bar on phones; off on cart and checkout, which have their own action. */
   bottomBar?: boolean;
+  /** schema.org data for this page (US-6 AC1). */
+  jsonLd?: Record<string, unknown> | undefined;
 }
 
-const { lang, title, description, bottomBar = true } = Astro.props;
+const { lang, title, description, bottomBar = true, jsonLd } = Astro.props;
 const { restaurant, config } = getSite();
 const demo = config.mode === 'demo';
 const base = import.meta.env.BASE_URL;
 
-// Canonical and hreflang need absolute URLs, so they exist only once the site has a real domain.
+// Canonical and hreflang need absolute URLs: production only, on the client's domain (US-6 AC4).
 const absolute = (path: string) => (config.siteUrl ? new URL(path, config.siteUrl).href : undefined);
 const canonical = absolute(Astro.url.pathname);
 
@@ -52,6 +55,7 @@ const favicon = logo ? await getImage({ src: logo, width: 64, height: 64, fit: '
     }
     {favicon ? <link rel="icon" href={favicon.src} type="image/png" /> : <link rel="icon" href="data:," />}
     <meta name="theme-color" content="#b3261e" />
+    {jsonLd && <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />}
   </head>
   <body class="min-h-dvh bg-[var(--color-bg)] font-sans text-[var(--color-text)] antialiased">
     <a

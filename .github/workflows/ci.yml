@@ -32,6 +32,8 @@ jobs:
         run: pnpm typecheck
       - name: Unit tests
         run: pnpm test
+      - name: Demo vs. production builds (SITE_MODE)
+        run: pnpm test:modes
       - name: Build pilot demo
         run: pnpm demo:build ozias-pizza
       - name: Install Playwright Chromium

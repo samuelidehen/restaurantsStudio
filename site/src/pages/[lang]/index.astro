@@ -5,7 +5,8 @@ import Logo from '../../components/Logo.astro';
 import OpenStatus from '../../components/OpenStatus.astro';
 import { LOCALES, pageHref, t, type Lang } from '../../i18n/i18n';
 import { comparisonRows } from '../../lib/compare';
-import { cuisineList } from '../../lib/copy';
+import { cuisineList, cuisineNames, homeTitle } from '../../lib/copy';
+import { restaurantJsonLd } from '../../lib/jsonld';
 import { capitalize, formatDate, telHref, weeklyHours } from '../../lib/format';
 import { deliveryZone } from '../../lib/geo';
 import {
@@ -25,7 +26,7 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-const { restaurant, menu, brand } = getSite();
+const { restaurant, menu, brand, config } = getSite();
 const base = import.meta.env.BASE_URL;
 const menuHref = pageHref(base, lang, 'menu');
 const money = (cents: number) => formatCents(cents, lang, menu.currency);
@@ -58,11 +59,20 @@ const why = [
   },
   { title: t(lang, 'home.why3Title'), text: t(lang, 'home.why3', { restaurant: restaurant.name }) },
 ];
+const url = (page = '') => (config.siteUrl ? new URL(pageHref(base, lang, page), config.siteUrl).href : undefined);
+const jsonLd = restaurantJsonLd(restaurant, undefined, {
+  lang,
+  cuisines: cuisineNames(restaurant, lang),
+  now: new Date(),
+  homeUrl: url(),
+  menuUrl: url('menu'),
+});
 ---
 
 <Base
   lang={lang}
-  title={t(lang, 'home.title', { restaurant: restaurant.name })}
+  title={homeTitle(restaurant, lang)}
+  jsonLd={jsonLd}
   description={t(lang, 'home.description', { restaurant: restaurant.name, city: restaurant.address.city })}
 >
   <!-- Hero -->

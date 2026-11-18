@@ -18,4 +18,18 @@ describe('SITE_MODE (ADR-012)', () => {
       siteUrl: undefined,
     });
   });
+
+  it('production needs an https domain; demos ignore SITE_URL', () => {
+    expect(() => readBuildConfig({ SLUG: 'x', SITE_MODE: 'production' })).toThrow(/needs SITE_URL/);
+    expect(() =>
+      readBuildConfig({ SLUG: 'x', SITE_MODE: 'production', SITE_URL: 'http://a.ca' }),
+    ).toThrow();
+    expect(
+      readBuildConfig({ SLUG: 'x', SITE_MODE: 'production', SITE_URL: 'https://oziaspizza.ca' })
+        .siteUrl,
+    ).toBe('https://oziaspizza.ca');
+    expect(
+      readBuildConfig({ SLUG: 'x', SITE_URL: 'https://oziaspizza.ca' }).siteUrl,
+    ).toBeUndefined();
+  });
 });
