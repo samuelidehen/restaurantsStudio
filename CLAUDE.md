@@ -42,7 +42,7 @@ pnpm status            # progress + leads summary
 - Hosting: Cloudflare Pages (ADR-007)
 
 ## Key paths
-- Restaurant list: `restomenu_restaurants.csv` (moves to `data/raw/` in T002)
+- Restaurant list: `data/raw/restomenu_restaurants.csv`; pitch tracker: `data/leads.csv`
 - Per-restaurant data: `content/restaurants/<slug>/` (`brand.json` is **manual: never overwrite it**)
 - Schemas: `packages/schema` (single source of truth for types)
 - Site: `site/` (Astro). Templates in `site/src/templates/`, islands in `site/src/islands/`

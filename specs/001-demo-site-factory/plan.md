@@ -6,7 +6,7 @@
 ## 1. Architecture overview
 
 ```
-restomenu_restaurants.csv ──► [import] ──► content/restaurants/<slug>/restaurant.json
+data/raw/restomenu_restaurants.csv ──► [import] ──► content/restaurants/<slug>/restaurant.json
                                               │
 order.restomenu.com/{fr,en}/<slug>/menu ──► [fetch] ──► .cache/html/<slug>.<lang>.html
                                               │

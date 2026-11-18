@@ -14,4 +14,5 @@ Generates private, bilingual concept ordering websites for standalone restaurant
 | `docs/status/decisions.md` | ADR log |
 | `docs/status/session-log.md` | One entry per working session |
 | `.claude/commands/` | `/status`, `/next-task`, `/new-spec`, `/demo` |
-| `restomenu_restaurants.csv` | 453 restaurants (338 tagged standalone) |
+| `data/raw/restomenu_restaurants.csv` | 453 restaurants (338 tagged standalone, 308 of them in Québec) |
+| `data/leads.csv` | Pitch tracker (one row per slug) |

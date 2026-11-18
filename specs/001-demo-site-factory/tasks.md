@@ -10,7 +10,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T001** Initialize git, pnpm workspace, `.gitignore` (`.cache/`, `dist/`, `node_modules/`, `.env`), `.editorconfig`, `.nvmrc` (Node LTS).
   Remote: `origin = https://github.com/samuelidehen/restaurantsStudio.git`. **Before the first push, confirm the repo is private.** An anonymous `curl -s -o /dev/null -w '%{http_code}' https://github.com/samuelidehen/restaurantsStudio` must return 404; if it returns 200, stop and ask the owner.
   *Done when:* `pnpm install` succeeds; first commit made and pushed to the private repo.
-- [ ] **T002** Move `restomenu_restaurants.csv` → `data/raw/`; create `data/leads.csv` with headers.
+- [x] **T002** Move `restomenu_restaurants.csv` → `data/raw/`; create `data/leads.csv` with headers.
   *Done when:* files exist at the new paths and the docs reference the new paths.
 - [~] **T003** Resolve every `[NEEDS CLARIFICATION]` in spec.md with the owner; record the answers as ADRs.
   *Progress 2026-11-18:* studio name, production path, names and logos, and the employer conflict are resolved (ADR-003 to ADR-006). Still open: hosting (ADR-007), food photos (ADR-008), studio contact details, pilot list, delivery defaults.

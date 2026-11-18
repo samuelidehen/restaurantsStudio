@@ -15,7 +15,7 @@ Read these in full, in this order, and do not skip any:
 4. `specs/001-demo-site-factory/plan.md`: architecture, stack, data model, **verified HTML parsing notes (§5)**
 5. `specs/001-demo-site-factory/tasks.md`: the ordered checklist with gates
 6. `docs/status/progress.md`, `docs/status/decisions.md`, `docs/status/session-log.md`
-7. Skim `restomenu_restaurants.csv`: 453 restaurants (columns: type, name, phone, street, city, province, postal, country, lat, lng, hours, payment, menu_categories, order_url, locations_on_platform, brand_key, slug). Focus on `type=standalone`.
+7. Skim `data/raw/restomenu_restaurants.csv`: 453 restaurants (columns: type, name, phone, street, city, province, postal, country, lat, lng, hours, payment, menu_categories, order_url, locations_on_platform, brand_key, slug). Focus on `type=standalone`.
 
 Then reply with:
 - a 10-line summary of what we're building, to prove you understood it;
