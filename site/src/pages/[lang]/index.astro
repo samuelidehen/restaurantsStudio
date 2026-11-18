@@ -4,12 +4,14 @@ import ClubSignup from '../../components/ClubSignup.astro';
 import Logo from '../../components/Logo.astro';
 import OpenStatus from '../../components/OpenStatus.astro';
 import { LOCALES, pageHref, t, type Lang } from '../../i18n/i18n';
+import { comparisonRows } from '../../lib/compare';
 import { cuisineList } from '../../lib/copy';
 import { capitalize, formatDate, telHref, weeklyHours } from '../../lib/format';
 import { deliveryZone } from '../../lib/geo';
 import {
   activeOffers,
   bestSellers,
+  checkoutOffer,
   deliveryTerms,
   directionsHref,
   reviewsHref,
@@ -35,13 +37,17 @@ const lead = brand.tagline?.[lang] ??
     : t(lang, 'home.heroLeadPlain', { city: restaurant.address.city }));
 
 const offers = activeOffers(restaurant, new Date());
+const offer = checkoutOffer(restaurant, new Date());
 const featured = bestSellers(menu, brand);
 const sections = teaserSections(menu);
 const terms = deliveryTerms(brand);
 const zone = deliveryZone(restaurant, brand);
 const km = zone.kind === 'circle' ? zone.radiusKm : undefined;
 const why = [
-  { title: t(lang, 'home.why1Title'), text: t(lang, 'home.why1') },
+  {
+    title: t(lang, 'home.why1Title'),
+    text: brand.showAppComparison ? t(lang, 'home.why1') : t(lang, 'home.why1Plain'),
+  },
   {
     title: t(lang, 'home.why2Title'),
     text: t(lang, 'home.why2', {
@@ -168,6 +174,41 @@ const why = [
       }
     </ol>
   </section>
+
+  {
+    brand.showAppComparison && (
+      <section class="mx-auto max-w-6xl px-4 pt-8" data-testid="compare">
+        <div class="overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-sm ring-1 ring-black/5">
+          <table class="w-full text-left text-sm sm:text-base">
+            <caption class="px-4 pt-4 text-left font-display text-xl font-bold sm:px-6">{t(lang, 'compare.caption')}</caption>
+            <thead>
+              <tr class="border-b border-black/10">
+                <th scope="col" class="p-3 sm:px-6">
+                  <span class="sr-only">{t(lang, 'compare.feature')}</span>
+                </th>
+                <th scope="col" class="p-3 font-semibold text-primary">{t(lang, 'compare.direct')}</th>
+                <th scope="col" class="p-3 font-semibold text-[var(--color-muted)]">{t(lang, 'compare.apps')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparisonRows(lang, {
+                percentOff: offer?.percentOff,
+                deliveryFee: money(terms.feeCents),
+                freeOver: money(terms.freeOverCents),
+              }).map((row) => (
+                <tr class="border-b border-black/5 last:border-0">
+                  <th scope="row" class="p-3 font-medium sm:px-6">{row.label}</th>
+                  <td class="p-3 font-semibold">{row.direct}</td>
+                  <td class="p-3 text-[var(--color-muted)]">{row.apps}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="px-4 pb-4 text-xs text-[var(--color-muted)] sm:px-6">{t(lang, 'compare.note')}</p>
+        </div>
+      </section>
+    )
+  }
 
   <!-- Menu teaser -->
   <section aria-labelledby="menu-teaser" class="mx-auto max-w-6xl px-4 pt-14">

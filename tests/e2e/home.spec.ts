@@ -66,4 +66,43 @@ test.describe('home page (T023)', () => {
     );
     expect(stored).not.toContain('marie');
   });
+
+  test('order-direct comparison: our terms vs. apps, no app named (T035)', async ({ page }) => {
+    await page.goto(`${DEMO}en/`);
+    const table = page
+      .getByTestId('compare')
+      .getByRole('table', { name: 'Ordering direct vs. through a delivery app' });
+    await expect(table.getByRole('rowheader')).toHaveText([
+      '10% online discount',
+      'Service fees',
+      'Delivery fee',
+      "Your order's money",
+    ]);
+    await expect(table.getByRole('row', { name: /Delivery fee/ })).toContainText(
+      '$3.99, free over $35.00',
+    );
+  });
+});
+
+test('no page names a delivery app or the menu platform (constitution: no implied affiliation)', async ({
+  page,
+}) => {
+  for (const lang of ['fr', 'en']) {
+    for (const p of [
+      '',
+      'menu/',
+      'cart/',
+      'checkout/',
+      'about/',
+      'catering/',
+      'privacy/',
+      'terms/',
+    ]) {
+      await page.goto(`${DEMO}${lang}/${p}`);
+      const html = await page.content();
+      expect(html, `${lang}/${p}`).not.toMatch(
+        /uber\s*eats|doordash|skip\s*the\s*dishes|restomenu|solution\s*prints/i,
+      );
+    }
+  }
 });

@@ -58,7 +58,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T032** [P] Free-delivery progress bar.
 - [x] **T033** [P] "Reorder last order" (local only).
 - [x] **T034** [P] Loyalty/club signup UI with Law 25 / CASL consent (no submit in demo).
-- [ ] **T035** [P] "Order direct & save" comparison block (toggle in `brand.json`).
+- [x] **T035** [P] "Order direct & save" comparison block (toggle in `brand.json`).
 - [ ] **T036** JSON-LD (Restaurant, Menu, Offer, hours) validated in tests; local-SEO titles/meta FR/EN; `SITE_MODE` switch (ADR-012) with a test that the banner and noindex are present when it is off.
 - [ ] **T037** OG image generation per restaurant.
 
