@@ -44,6 +44,17 @@
   color-scheme: dark;
 }
 
+[data-template='fresh'] {
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+[data-template='fresh'] .font-display {
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+
 [data-template='modern'] .font-display {
   font-weight: 800;
   letter-spacing: -0.025em;

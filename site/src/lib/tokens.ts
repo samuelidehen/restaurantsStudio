@@ -74,7 +74,8 @@ export interface Palette {
 
 export type TemplateName = Brand['template'];
 
-/** Token defaults per template (plan §7, US-4 AC1). Classic: warm, family. Modern Bold: dark, high contrast. Fresh: T042. */
+/** Token defaults per template (plan §7, US-4 AC1). Classic: warm, family. Modern Bold: dark, high contrast.
+ * Fresh Market: light, airy greens (Greek, Indian, sushi). */
 export const TEMPLATE_DEFAULTS: Record<TemplateName, Palette> = {
   classic: {
     primary: '#b3261e',
@@ -107,19 +108,19 @@ export const TEMPLATE_DEFAULTS: Record<TemplateName, Palette> = {
     onAccent: '#0e0e10',
   },
   fresh: {
-    primary: '#b3261e',
-    accent: '#f2b705',
-    bg: '#fffaf3',
+    primary: '#1f7a4d',
+    accent: '#f4a259',
+    bg: '#f5faf6',
     surface: '#ffffff',
-    text: '#1f1a17',
-    muted: '#5c534d',
+    text: '#13261b',
+    muted: '#4a5d51',
     open: '#1e7b34',
-    bannerBg: '#1f1a17',
-    bannerText: '#fffaf3',
-    link: '#b3261e',
+    bannerBg: '#13261b',
+    bannerText: '#f5faf6',
+    link: '#1f7a4d',
     field: '#ffffff',
-    ink: '#1f1a17',
-    onAccent: '#1f1a17',
+    ink: '#13261b',
+    onAccent: '#13261b',
   },
 };
 

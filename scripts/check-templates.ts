@@ -105,6 +105,7 @@ try {
           `theme not applied: body is ${actual.join(' on ')}, expected ${expected.text} on ${expected.bg}`,
         );
       await audit(page, 'fr/', failures);
+      await page.screenshot({ path: join(shots, 'first-screen.png') });
       await shot('home');
 
       await page.goto(`${DEMO}fr/menu/`);
