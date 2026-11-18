@@ -8,7 +8,7 @@ import { cuisineNames } from '../../lib/copy';
 import { capitalize } from '../../lib/format';
 import { activeOffers, checkoutOffer } from '../../lib/home';
 import { LOGO_BOX, OG_SIZE, ogSvg } from '../../lib/og';
-import { resolvePalette } from '../../lib/tokens';
+import { sitePalette } from '../../lib/palette';
 import { logoPath } from '../../lib/data';
 import { getSite } from '../../lib/site';
 
@@ -17,7 +17,7 @@ export const getStaticPaths = (() =>
 
 export const GET: APIRoute = async ({ params }) => {
   const lang = params['lang'] as Lang;
-  const { restaurant, brand, config } = getSite();
+  const { restaurant, config } = getSite();
   const [cuisine] = cuisineNames(restaurant, lang, 1);
   const city = restaurant.address.city;
   const file = logoPath(restaurant.slug);
@@ -45,7 +45,7 @@ export const GET: APIRoute = async ({ params }) => {
     cta: t(lang, 'og.cta'),
     offer: offerLine(),
     footnote: config.mode === 'demo' ? t(lang, 'og.demo', { studio: STUDIO_NAME }) : undefined,
-    colors: resolvePalette(brand),
+    colors: await sitePalette(),
     logo: logo ? `data:image/png;base64,${logo.toString('base64')}` : undefined,
   });
   const png = await sharp(Buffer.from(svg)).resize(OG_SIZE.width, OG_SIZE.height).png().toBuffer();

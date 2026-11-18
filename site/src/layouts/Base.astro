@@ -10,7 +10,8 @@ import { LOCALES, switchLangPath, t, type Lang } from '../i18n/i18n';
 import { STUDIO_NAME } from '../lib/config';
 import { getSite } from '../lib/site';
 import { serializeJsonLd } from '../lib/jsonld';
-import { paletteCss, resolvePalette } from '../lib/tokens';
+import { sitePalette } from '../lib/palette';
+import { paletteCss } from '../lib/tokens';
 
 interface Props {
   lang: Lang;
@@ -24,8 +25,7 @@ interface Props {
 
 const { lang, title, description, bottomBar = true, jsonLd } = Astro.props;
 const { restaurant, brand, config } = getSite();
-// Brand colours over template defaults, AA-guarded (T040).
-const palette = resolvePalette(brand);
+const palette = await sitePalette();
 const demo = config.mode === 'demo';
 const base = import.meta.env.BASE_URL;
 
