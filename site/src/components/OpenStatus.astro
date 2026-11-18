@@ -1,0 +1,81 @@
+---
+// Live "Open · closes at 22 h" in Montréal time (spec US-3 AC4). Rendered empty at build time and
+// filled in the browser, because the build doesn't know when the page will be viewed.
+import { t, type Lang } from '../i18n/i18n';
+import { getSite } from '../lib/site';
+import { WEEKDAYS } from '../lib/format';
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+const { restaurant } = getSite();
+const messages = {
+  open: t(lang, 'status.open', { time: '{time}' }),
+  today: t(lang, 'status.opensToday', { time: '{time}' }),
+  tomorrow: t(lang, 'status.opensTomorrow', { time: '{time}' }),
+  on: t(lang, 'status.opensOn', { day: '{day}', time: '{time}' }),
+  closed: t(lang, 'status.closed'),
+  days: Object.fromEntries(WEEKDAYS.map((d) => [d, t(lang, `day.${d}`)])),
+};
+---
+
+<p
+  class:list={['open-status inline-flex min-h-6 items-center gap-2 text-sm font-semibold', className]}
+  data-open-status
+  data-lang={lang}
+  data-hours={JSON.stringify(restaurant.hours)}
+  data-messages={JSON.stringify(messages)}
+  aria-live="polite"
+>
+  <span class="size-2.5 rounded-full bg-current opacity-80" aria-hidden="true"></span>
+  <span data-text></span>
+</p>
+
+<script>
+  import type { HoursInterval } from '@rdsf/schema';
+  import { openStatus } from '../lib/hours';
+  import { formatTime } from '../lib/format';
+  import type { Lang } from '../i18n/i18n';
+
+  interface Messages {
+    open: string;
+    today: string;
+    tomorrow: string;
+    on: string;
+    closed: string;
+    days: Record<string, string>;
+  }
+
+  function render(el: HTMLElement): void {
+    const lang = el.dataset['lang'] as Lang;
+    const hours = JSON.parse(el.dataset['hours'] ?? '[]') as HoursInterval[];
+    const m = JSON.parse(el.dataset['messages'] ?? '{}') as Messages;
+    const s = openStatus(hours, new Date());
+    let text = m.closed;
+    if (s.open) text = m.open.replace('{time}', formatTime(s.closesAt, lang));
+    else if (s.next) {
+      const time = formatTime(s.next.opensAt, lang);
+      const tpl = s.next.inDays === 0 ? m.today : s.next.inDays === 1 ? m.tomorrow : m.on;
+      text = tpl.replace('{time}', time).replace('{day}', m.days[s.next.weekday] ?? '');
+    }
+    el.dataset['state'] = s.open ? 'open' : 'closed';
+    const target = el.querySelector('[data-text]');
+    if (target) target.textContent = text;
+  }
+
+  const all = () => document.querySelectorAll<HTMLElement>('[data-open-status]').forEach(render);
+  all();
+  setInterval(all, 60_000);
+</script>
+
+<style>
+  .open-status[data-state='open'] {
+    color: var(--color-open, #1e7b34);
+  }
+  .open-status[data-state='closed'] {
+    color: var(--color-muted);
+  }
+</style>

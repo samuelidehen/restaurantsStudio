@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import { formatTime, telHref, weeklyHours } from './format.ts';
+
+describe('formatTime', () => {
+  it('uses Québec French and English conventions', () => {
+    expect(formatTime('22:00', 'fr')).toBe('22 h');
+    expect(formatTime('11:30', 'fr')).toBe('11 h 30');
+    expect(formatTime('22:00', 'en')).toBe('10 PM');
+    expect(formatTime('11:30', 'en')).toBe('11:30 AM');
+    expect(formatTime('00:00', 'en')).toBe('12 AM');
+    expect(formatTime('24:00', 'fr')).toBe('0 h');
+    expect(formatTime('12:00', 'en')).toBe('12 PM');
+  });
+});
+
+describe('weeklyHours', () => {
+  it('lists every weekday, with split shifts and closed days', () => {
+    const week = weeklyHours(
+      [
+        { day: 'Tue', opens: '16:00', closes: '20:00' },
+        { day: 'Tue', opens: '11:00', closes: '14:00' },
+        { day: 'Fri', opens: '11:00', closes: '01:00' },
+      ],
+      'fr',
+    );
+    expect(week).toHaveLength(7);
+    expect(week.find((d) => d.day === 'Mon')?.ranges).toEqual([]);
+    expect(week.find((d) => d.day === 'Tue')?.ranges).toEqual(['11 h – 14 h', '16 h – 20 h']);
+    expect(week.find((d) => d.day === 'Fri')?.ranges).toEqual(['11 h – 1 h']);
+  });
+});
+
+describe('telHref', () => {
+  it('builds an E.164 tel: link', () => {
+    expect(telHref('(450) 446-0909')).toBe('tel:+14504460909');
+  });
+});

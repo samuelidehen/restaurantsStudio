@@ -74,3 +74,8 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Findings: 25 of 118 candidate listings have no menu ("not accepting online orders"); merged 24:00/00:00 late-close splits; `servesCuisine` is always "mixed"
 - Blockers / questions for owner: Gate 3, i.e. confirm the pilot list, ADR-020, and menu overrides
 - Next: after Gate 3, finish T016 (logos for the confirmed pilots) → T020
+
+## 2026-11-18: T020–T022
+- T020: Astro scaffold, FR/EN routing, `demo:build` with stable tokens; CI, e2e and Lighthouse now run on the real ozias-pizza build. First CI run failed Lighthouse (favicon 404 → BP 0.96; SEO 0.71 from the placeholder page) — fixed in T022.
+- T021: money/tax/hours/geo with tests (DST, past-midnight, polygons).
+- T022: layout (header, language switch, sticky Order/Call bar, footer with address/hours/payment, live open status in Montréal time, demo banner). Logo at 1x/2x/3x densities. Local Lighthouse 100/100/100/100; 11 e2e and 130 unit tests pass.

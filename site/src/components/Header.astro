@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+import { otherLang, pageHref, switchLangPath, t, type Lang } from '../i18n/i18n';
+import { telHref } from '../lib/format';
+import { getSite } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { restaurant } = getSite();
+const base = import.meta.env.BASE_URL;
+const alt = otherLang(lang);
+const links = [
+  { href: pageHref(base, lang, 'menu'), label: t(lang, 'nav.menu') },
+  { href: pageHref(base, lang, 'about'), label: t(lang, 'nav.about') },
+  { href: pageHref(base, lang, 'catering'), label: t(lang, 'nav.catering') },
+];
+---
+
+<header class="sticky top-0 z-30 border-b border-black/5 bg-[var(--color-bg)]/95 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+    <a href={pageHref(base, lang)} class="flex min-w-0 items-center gap-3">
+      <Logo lang={lang} size={44} class="h-11 w-auto" />
+      <span class="truncate font-display text-lg font-semibold">{restaurant.name}</span>
+    </a>
+    <nav aria-label={t(lang, 'nav.label')} class="ml-auto hidden items-center gap-6 text-sm font-medium md:flex">
+      {links.map((l) => <a class="hover:text-primary" href={l.href}>{l.label}</a>)}
+    </nav>
+    <a
+      class="ml-auto inline-flex min-h-11 items-center px-2 text-sm font-semibold underline-offset-4 hover:underline md:ml-0"
+      href={switchLangPath(Astro.url.pathname, base, alt)}
+      hreflang={alt}
+      lang={alt}
+    >
+      {t(lang, 'lang.switch')}
+    </a>
+    <a
+      class="hidden min-h-11 items-center rounded-full border border-current px-4 text-sm font-semibold md:inline-flex"
+      href={telHref(restaurant.phone)}
+      aria-label={t(lang, 'cta.callNumber', { phone: restaurant.phone })}
+    >
+      {restaurant.phone}
+    </a>
+    <a
+      class="hidden min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-white shadow-sm hover:brightness-110 md:inline-flex"
+      href={pageHref(base, lang, 'menu')}
+    >
+      {t(lang, 'cta.order')}
+    </a>
+  </div>
+</header>

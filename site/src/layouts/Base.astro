@@ -1,44 +1,79 @@
 ---
+import '@fontsource-variable/fraunces/wght.css';
 import '../styles/global.css';
-import { STUDIO_NAME, readBuildConfig } from '../lib/config';
-import { switchLangPath, otherLang, t, type Lang } from '../i18n/i18n';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { LOCALES, switchLangPath, t, type Lang } from '../i18n/i18n';
+import { STUDIO_NAME } from '../lib/config';
+import { getSite } from '../lib/site';
 
 interface Props {
   lang: Lang;
   title: string;
-  description?: string;
-  restaurantName: string;
+  description: string;
 }
 
-const { lang, title, description, restaurantName } = Astro.props;
-const config = readBuildConfig(process.env);
+const { lang, title, description } = Astro.props;
+const { restaurant, config } = getSite();
 const demo = config.mode === 'demo';
 const base = import.meta.env.BASE_URL;
-const alt = otherLang(lang);
+
+// Canonical and hreflang need absolute URLs, so they exist only once the site has a real domain.
+const absolute = (path: string) => (config.siteUrl ? new URL(path, config.siteUrl).href : undefined);
+const canonical = absolute(Astro.url.pathname);
+
+const logos = import.meta.glob<{ default: ImageMetadata }>(
+  '../../../content/restaurants/*/assets/logo.{png,jpg,jpeg,webp}',
+);
+const logoKey = Object.keys(logos).find((k) => k.includes(`/restaurants/${restaurant.slug}/assets/logo.`));
+const logo = logoKey ? (await logos[logoKey]?.())?.default : undefined;
+const favicon = logo ? await getImage({ src: logo, width: 64, height: 64, fit: 'contain', format: 'png' }) : undefined;
 ---
 
 <!doctype html>
 <html lang={lang === 'fr' ? 'fr-CA' : 'en-CA'}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <meta name="description" content={description} />
     {demo && <meta name="robots" content="noindex,nofollow" />}
-    <link rel="alternate" hreflang={alt} href={switchLangPath(Astro.url.pathname, base, alt)} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      canonical &&
+        LOCALES.map((l) => (
+          <link rel="alternate" hreflang={l === 'fr' ? 'fr-CA' : 'en-CA'} href={absolute(switchLangPath(Astro.url.pathname, base, l))} />
+        ))
+    }
+    {favicon ? <link rel="icon" href={favicon.src} type="image/png" /> : <link rel="icon" href="data:," />}
+    <meta name="theme-color" content="#b3261e" />
   </head>
-  <body class="min-h-dvh font-sans antialiased">
+  <body class="min-h-dvh bg-[var(--color-bg)] font-sans text-[var(--color-text)] antialiased">
+    <a
+      href="#main"
+      class="sr-only z-50 rounded bg-white px-4 py-2 font-semibold text-black focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+    >
+      {t(lang, 'a11y.skip')}
+    </a>
     {
       demo && (
         <div
           role="note"
           data-testid="demo-banner"
-          class="bg-[var(--color-banner-bg)] px-4 py-1.5 text-center text-sm text-[var(--color-banner-text)]"
+          class="bg-[var(--color-banner-bg)] px-4 py-1.5 text-center text-xs leading-5 text-[var(--color-banner-text)] sm:text-sm"
         >
-          {t(lang, 'demo.banner', { restaurant: restaurantName, studio: STUDIO_NAME })}
+          {t(lang, 'demo.banner', { restaurant: restaurant.name, studio: STUDIO_NAME })}
         </div>
       )
     }
-    <slot />
+    <Header lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <MobileBar lang={lang} />
   </body>
 </html>

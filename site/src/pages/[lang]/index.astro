@@ -1,23 +1,30 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { LOCALES, otherLang, switchLangPath, t, type Lang } from '../../i18n/i18n';
-import { readBuildConfig } from '../../lib/config';
-import { loadSiteData } from '../../lib/data';
+import OpenStatus from '../../components/OpenStatus.astro';
+import { LOCALES, pageHref, t, type Lang } from '../../i18n/i18n';
+import { getSite } from '../../lib/site';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
 
 const lang = Astro.params.lang as Lang;
-const { restaurant } = loadSiteData(readBuildConfig(process.env).slug);
-const alt = otherLang(lang);
+const { restaurant } = getSite();
 ---
 
-<Base lang={lang} title={t(lang, 'home.title', { restaurant: restaurant.name })} restaurantName={restaurant.name}>
-  <main class="mx-auto max-w-3xl px-4 py-10">
-    <h1 class="text-4xl font-bold">{restaurant.name}</h1>
-    <a class="underline" href={switchLangPath(Astro.url.pathname, import.meta.env.BASE_URL, alt)} lang={alt}>
-      {t(lang, 'lang.switch')}
+<Base
+  lang={lang}
+  title={t(lang, 'home.title', { restaurant: restaurant.name })}
+  description={t(lang, 'home.description', { restaurant: restaurant.name, city: restaurant.address.city })}
+>
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <OpenStatus lang={lang} />
+    <h1 class="mt-3 font-display text-4xl font-bold sm:text-6xl">{restaurant.name}</h1>
+    <a
+      class="mt-6 inline-flex min-h-12 items-center rounded-full bg-primary px-6 font-semibold text-white"
+      href={pageHref(import.meta.env.BASE_URL, lang, 'menu')}
+    >
+      {t(lang, 'cta.order')}
     </a>
-  </main>
+  </section>
 </Base>
