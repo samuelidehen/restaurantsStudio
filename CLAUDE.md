@@ -29,6 +29,9 @@ pnpm lint              # eslint (strict type-checked)
 pnpm typecheck         # tsc --noEmit, strict
 pnpm test              # vitest (unit)
 pnpm format            # prettier --write
+pnpm build:fixture     # CI "empty demo" → dist/empty-demo/ (until T020)
+pnpm e2e               # playwright (serves dist/ with _headers applied)
+pnpm lhci              # Lighthouse CI budgets (constitution §5)
 ```
 Planned (Phase 1–6; see plan §9):
 ```
@@ -37,7 +40,6 @@ pnpm fetch <slug>      # polite fetch of FR+EN menu HTML into .cache/
 pnpm parse <slug>      # → menu.json + review.md
 pnpm demo <slug>       # full pipeline + build one demo
 pnpm dev <slug>        # dev server for one restaurant
-pnpm e2e               # playwright
 pnpm qa <slug>         # lighthouse + axe + e2e against a built demo
 pnpm status            # progress + leads summary
 ```

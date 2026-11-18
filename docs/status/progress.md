@@ -3,14 +3,14 @@
 > Updated by the agent at the end of every task and session. The owner reads this first.
 
 **Active spec:** 001-demo-site-factory
-**Current phase:** 0 — Setup & context
-**Next gate:** 🚦 Gate 2 (spec + plan approval, after T006 per ADR-015)
-**Last updated:** 2026-11-18 (T001–T003 done; repo pushed; ADR-008 to ADR-016 recorded)
+**Current phase:** 0 — Setup & context (complete) → awaiting 🚦 Gate 2
+**Next gate:** 🚦 **Gate 2 — waiting for owner approval** (spec + plan; ADR-017 proposed)
+**Last updated:** 2026-11-18 (Phase 0 done; CI green: https://github.com/samuelidehen/restaurantsStudio/actions/runs/44368881676)
 
 ## Snapshot
 | Phase | Status | Tasks done | Notes |
 |---|---|---|---|
-| 0 Setup & context | in progress | 5/6 | T001–T005 done |
+| 0 Setup & context | ✅ done | 6/6 | CI green; at Gate 2 |
 | 1 Data pipeline | not started | 0/7 | incl. T016 pilot list + logos |
 | 2 Site core | not started | 0/10 | |
 | 3 Sales & SEO | not started | 0/8 | |
@@ -20,7 +20,7 @@
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-Phase 0: T004–T006, then 🚦 Gate 2.
+_none: stopped at 🚦 Gate 2._
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)
@@ -47,7 +47,7 @@ No hard blockers.
 ## Quality metrics (latest `pnpm qa`)
 | Demo | Perf | A11y | BP | SEO | LCP | JS (menu) | e2e |
 |---|---|---|---|---|---|---|---|
-| _none yet_ | | | | | | | |
+| empty-demo (CI fixture) | 100 | 100 | 100 | 100 | < 2 s | — | 4/4 |
 
 ## Demos & leads
 | Built | Deployed | Pitched | Won | Lost |

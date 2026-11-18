@@ -43,3 +43,11 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Update: repo confirmed private (HTTP 404). Git has no GitHub credentials yet → install `gh`, then run `gh auth login`.
 - Update: gh 2.105.0 (arm64) installed; logged in as samuelidehen; repo PRIVATE + empty; git access OK. All hard blockers cleared.
 - Next: `claude` in this folder → paste the PROMPT.md kickoff → answer the remaining questions → T001
+
+## 2026-11-18 — Phase 0 complete (T001–T006)
+- Tasks: T001 [x], T002 [x], T003 [x], T004 [x], T005 [x], T006 [x]
+- Changed: git repo + pnpm workspace; CSV → `data/raw/`; `data/leads.csv`; ADR-008 accepted, ADR-009 to ADR-016 accepted, ADR-017 proposed; constitution §2 renumbered + `SITE_MODE`; spec §7 closed (2 items deferred to owner); plan §2.1 pinned versions + §12 CI; tasks (Gate 2 after T006, T003b → T016, pilot = 10); tooling (TS 6.0.3 strict, ESLint 10, Prettier, Vitest 5.1.0, Playwright 1.65.1, axe, LHCI 0.16.1, pre-commit hook); `.github/workflows/ci.yml` (actions pinned by SHA)
+- Verified: lint, typecheck, unit 2/2, e2e 4/4 (banner, meta + header noindex, robots Disallow, zero POSTs, axe clean), Lighthouse budgets all pass locally and in CI run 44368881676
+- Decisions: ADR-008 to ADR-017
+- Blockers / questions for owner: approve Gate 2 (spec, plan, ADR-017); deferred: studio domain + contact details; optional `sudo chown -R 501:20 ~/.npm`
+- Next: after Gate 2 approval → T010 (`packages/schema`)
