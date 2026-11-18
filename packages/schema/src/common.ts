@@ -1,7 +1,10 @@
 import { z } from 'zod';
 
-/** kebab-case restaurant slug as used in the source URL, e.g. `ozias-pizza`. */
-export const Slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'must be a kebab-case slug');
+/**
+ * Restaurant slug exactly as in the source URL, e.g. `ozias-pizza`. A few real slugs use capitals
+ * or underscores (`Pizza-St-Michel`, `baran_pizza`), so those are allowed; separators can't repeat.
+ */
+export const Slug = z.string().regex(/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/, 'must be a URL slug');
 
 /** Non-negative money amount in integer cents (constitution §4.3). */
 export const Cents = z.number().int().nonnegative();

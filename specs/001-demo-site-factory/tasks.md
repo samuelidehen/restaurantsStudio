@@ -24,10 +24,11 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 ## Phase 1 — Data pipeline
 - [x] **T010** `packages/schema`: Zod schemas from plan §4, with inferred types exported.
 - [x] **T011** [P] Save fixtures: `ozias-pizza` (pizza), one Indian and one sushi restaurant, FR + EN HTML → `tests/fixtures/`.
-- [ ] **T012** `pnpm import`: CSV → `content/restaurants/<slug>/restaurant.json`. Idempotent; never touches `brand.json`; prints a validation report.
+- [x] **T012** `pnpm data:import` (ADR-018): CSV → `content/restaurants/<slug>/restaurant.json`. Idempotent; never touches `brand.json`; prints a validation report.
   *Done when:* 308 Québec standalone restaurants are imported (ADR-011); the report lists any invalid rows; `✓` flags are split out of `menu_categories`.
-- [ ] **T013** `pnpm fetch`: polite fetcher (1 req/s, retries with backoff, cache, generic UA, robots check).
-- [ ] **T014** `pnpm parse`: cache → `menu.json`. Pair FR/EN by `data-item`; prices to cents; detect "from" prices; seed assumed pizza size/topping options; write `review.md` listing the flagged items.
+  *Done 2026-11-18:* 308 imported, 0 invalid, 3 hour warnings (`data/import-report.md`); re-run = 308 unchanged.
+- [ ] **T013** `pnpm data:fetch`: polite fetcher (1 req/s, retries with backoff, cache, generic UA, robots check).
+- [ ] **T014** `pnpm data:parse`: cache → `menu.json`. Pair FR/EN by `data-item`; prices to cents; detect "from" prices; seed assumed pizza size/topping options; write `review.md` listing the flagged items.
   *Done when:* unit tests pass on all 3 fixtures; ozias-pizza has about 170 items with correct prices.
 - [ ] **T015** Extract offers, cuisine and hours from the JSON-LD into `restaurant.json`.
 - [ ] **T016** Propose the 10 pilot restaurants (ADR-009). Once the owner confirms them, download each pilot's logo once through the polite fetcher into `content/restaurants/<slug>/assets/`, with an `assets.json` provenance entry (ADR-006). Check that the JSON-LD `image` field is really a logo before using it. (Formerly T003b, moved by ADR-015.)
@@ -74,7 +75,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 ## Phase 6 — Batch & deploy
 - [ ] **T060** `pnpm demo:batch` with filters (city, cuisine, type, limit); parallel builds; summary table.
 - [ ] **T061** Cloudflare Pages deploy (ADR-007):
-  - `pnpm deploy` runs `wrangler pages deploy dist`, plus a GitHub Actions job on `main`;
+  - `pnpm demos:deploy` runs `wrangler pages deploy dist`, plus a GitHub Actions job on `main`;
   - `_headers` sets noindex on `/*`;
   - document the Zero Trust Access setup for `/gallery*` in `docs/deploy.md`;
   - add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` to `.env.example`.

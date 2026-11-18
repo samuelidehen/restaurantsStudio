@@ -5,13 +5,13 @@
 **Active spec:** 001-demo-site-factory
 **Current phase:** 1 — Data pipeline
 **Next gate:** 🚦 Gate 3 (parsed menus for 3 restaurants + review report + pilot list). Gate 2 ✅ approved 2026-11-18.
-**Last updated:** 2026-11-18 (T011 done: 6 scrubbed menu fixtures)
+**Last updated:** 2026-11-18 (T012 done: 308 restaurants imported; ADR-018 to ADR-020)
 
 ## Snapshot
 | Phase | Status | Tasks done | Notes |
 |---|---|---|---|
 | 0 Setup & context | ✅ done | 6/6 | Gate 2 approved |
-| 1 Data pipeline | in progress | 2/7 | T010–T011 done |
+| 1 Data pipeline | in progress | 3/7 | T010–T012 done; 308 restaurants imported |
 | 2 Site core | not started | 0/10 | |
 | 3 Sales & SEO | not started | 0/8 | |
 | 4 Templates | not started | 0/5 | |
@@ -20,7 +20,7 @@
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-_none: next is T012 (`pnpm import`)_
+_none: next is T013 (`pnpm data:fetch`)_
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)
@@ -41,6 +41,8 @@ No hard blockers.
 1. Haven Studios domain for `demos.<domain>` (only for the custom subdomain in T061; `*.pages.dev` until then).
 2. Haven Studios contact details (email, phone, website, logo file), needed before pitch-kit output is used (Phase 5).
 3. A free Cloudflare account, needed by T061.
+
+**To confirm at Gate 3:** ADR-020, the CSV "Free Delivery" flag is on every row, so it's ignored and the $3.99 default applies.
 
 **Housekeeping (owner, optional):** `~/.npm` contains root-owned files, so plain `npm` commands fail with EACCES. pnpm is unaffected. To fix it, run `sudo chown -R 501:20 ~/.npm`.
 

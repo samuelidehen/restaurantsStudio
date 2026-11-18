@@ -31,14 +31,15 @@ pnpm test              # vitest (unit)
 pnpm format            # prettier --write
 pnpm build:fixture     # CI "empty demo" → dist/empty-demo/ (until T020)
 pnpm fixtures:scrub    # redact keys/tokens from tests/fixtures/menus/*.html before committing
+pnpm data:import       # CSV → content/restaurants/*/restaurant.json + data/import-report.md
+                       #   (--province QC|all|QC,ON, --include-chains; ADR-011/018; never touches brand.json)
 pnpm e2e               # playwright (serves dist/ with _headers applied)
 pnpm lhci              # Lighthouse CI budgets (constitution §5)
 ```
 Planned (Phase 1–6; see plan §9):
 ```
-pnpm import            # CSV → content/restaurants/*/restaurant.json
-pnpm fetch <slug>      # polite fetch of FR+EN menu HTML into .cache/
-pnpm parse <slug>      # → menu.json + review.md
+pnpm data:fetch <slug> # polite fetch of FR+EN menu HTML into .cache/
+pnpm data:parse <slug> # → menu.json + review.md
 pnpm demo <slug>       # full pipeline + build one demo
 pnpm dev <slug>        # dev server for one restaurant
 pnpm qa <slug>         # lighthouse + axe + e2e against a built demo

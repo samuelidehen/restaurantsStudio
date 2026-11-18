@@ -116,6 +116,15 @@ describe('Restaurant', () => {
     );
   });
 
+  it('accepts real source slugs but not paths or spaces', () => {
+    for (const slug of ['ozias-pizza', 'Pizza-St-Michel', 'baran_pizza']) {
+      expect(Restaurant.safeParse({ ...restaurant(), slug }).success, slug).toBe(true);
+    }
+    for (const slug of ['', 'a--b', '../etc', 'pizza st michel', '-pizza']) {
+      expect(Restaurant.safeParse({ ...restaurant(), slug }).success, slug).toBe(false);
+    }
+  });
+
   it('accepts 24:00 as a closing time only in HH:MM form', () => {
     const r = restaurant();
     r.hours = [{ day: 'Mon', opens: '11:00', closes: '24:00' }];

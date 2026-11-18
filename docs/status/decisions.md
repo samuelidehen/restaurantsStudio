@@ -149,3 +149,21 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
   - Until T020, CI runs e2e and Lighthouse against a static "empty demo" fixture (plan §12).
 - Alternatives: TypeScript 7 without type-aware lint rules (weaker linting); keeping `p-limit` (doesn't enforce a rate).
 - Consequences: Fewer dependencies. A TypeScript 7 upgrade will be its own task later.
+
+## ADR-018: Data commands use a `data:` prefix
+- Date: 2026-11-18 · Status: accepted (agent; no product impact)
+- Context: `pnpm import`, `pnpm fetch` and `pnpm deploy` are pnpm built-ins, so a package script with those names never runs.
+- Decision: The commands are `pnpm data:import`, `pnpm data:fetch`, `pnpm data:parse` and `pnpm demos:deploy`. Other names stay as in plan §9.
+- Consequences: Plan §9, tasks and CLAUDE.md use the new names.
+
+## ADR-019: Field ownership in `restaurant.json`
+- Date: 2026-11-18 · Status: accepted (agent)
+- Context: `data:import` (CSV, T012) and JSON-LD enrichment (T015) both write `restaurant.json`. Re-running the import must be idempotent (US-1 AC3) and must not erase enrichment.
+- Decision: The import owns the CSV fields. Enrichment owns `offers`, `cuisine` and `deliveryArea`, plus `hours` once it sets `enrichedAt`. On re-import, enrichment-owned fields are kept. A file whose content is unchanged is not rewritten, so `importedAt` and git stay quiet.
+- Consequences: The schema gains `enrichedAt?` and `deliveryArea?` (T015).
+
+## ADR-020: Ignore the CSV "✓ Free Delivery" flag for delivery fees
+- Date: 2026-11-18 · Status: accepted (agent), **owner to confirm at Gate 3**; supersedes the free-delivery clause of ADR-010
+- Context: All 453 rows carry "✓ Free Delivery", and the phrase appears nowhere in the menu pages' visible text. It's a listing label, not a per-restaurant fact. Under ADR-010 every demo would show a $0 fee, and the free-delivery progress bar (US-5 AC3) would never appear.
+- Decision: `features.freeDelivery` is still parsed and stored, but the delivery fee default is $3.99 for everyone (free over $35, ADR-010). A restaurant that really delivers free gets `"deliveryFeeCents": 0` in `brand.json`.
+- Consequences: The pitch review should confirm each pilot's real delivery fee.

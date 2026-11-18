@@ -111,14 +111,17 @@ Each package is added in the task that first needs it, at the version above. If 
 Implemented in T010 as `@rdsf/schema`. The code is authoritative; this is a summary. Every object is strict (unknown keys fail), text is `Localized` (`{fr, en}`, both non-empty), and asset paths must be local (ADR-006).
 ```ts
 Restaurant {
-  slug: string; name: string; phone: string;
+  slug: string;   // exactly as in the source URL; a few use capitals/underscores (`Pizza-St-Michel`)
+  name: string; phone: string;   // normalised to `(819) 825-0825`
   address: { street; city; province; postal; country };
   geo: { lat: number; lng: number };
   hours: { day: 'Mon'|…|'Sun'; opens: 'HH:MM'; closes: 'HH:MM' }[];
-    // closes may pass midnight (66 rows); a day may repeat (split shifts);
-    // a missing day = closed; suspicious values (e.g. opens 03:00) are flagged
+    // closes may pass midnight; a day may repeat (split shifts); a missing day = closed.
+    // The source writes late closes as `Thu 11:00-24:00; Fri 00:00-01:00`; import merges them
+    // into `Thu 11:00-01:00`. Suspicious values (opens 03:00, 00:00-00:00, > 20 h) go to the import report.
   payment: string[]; offers: Offer[]; cuisine: string[];
-  features: { freeDelivery: boolean; cash: boolean; paypal: boolean };  // parsed from the CSV's "✓ …" flags (ADR-010)
+  features: { freeDelivery: boolean; cash: boolean; paypal: boolean };  // parsed from the CSV's "✓ …" flags; freeDelivery is unreliable (ADR-020)
+  enrichedAt?: string;                         // set by T015; see field ownership, ADR-019
   sourceUrl: string; type: 'standalone'|'multi-location'; importedAt: string;
 }
 Menu {
@@ -140,7 +143,7 @@ Brand { template:'classic'|'modern'|'fresh' = 'classic'; colors?:{primary?;accen
         deliveryFeeCents?; freeDeliveryOverCents?; deliveryRadiusKm?;
         bestSellers?: itemId[]; upsellSections?: sectionId[]; showAppComparison = true;
         currentSite?: url }                    // brand.json: all optional, `{}` is valid
-        // unset delivery fields fall back to DELIVERY_DEFAULTS (ADR-010): 399 / 3500 / 10, fee 0 when features.freeDelivery
+        // unset delivery fields fall back to DELIVERY_DEFAULTS (ADR-010): 399 / 3500 / 10 (free-delivery flag ignored, ADR-020)
 Deploy { token: string }                       // deploy.json, generated once (ADR-013)
 Lead { slug; status: 'not-contacted'|'demo-built'|'pitched'|'follow-up'|'won'|'lost'; contact?; lastTouch?: YYYY-MM-DD; notes? }
 
@@ -187,17 +190,18 @@ Lead { slug; status: 'not-contacted'|'demo-built'|'pitched'|'follow-up'|'won'|'l
 - Tokens: `dist/<slug>-<8-char base32 token>`; the token is stored in the generated `content/restaurants/<slug>/deploy.json`, never in `brand.json`, so the URL stays stable (ADR-013).
 
 ## 9. CLI commands (pnpm)
+`import`, `fetch` and `deploy` are pnpm built-ins, hence the `data:` / `demos:` prefixes (ADR-018).
 | Command | Does |
 |---|---|
-| `pnpm import [--province <QC\|all>] [--include-chains]` | CSV → `restaurant.json` (default: Québec standalone, ADR-011) |
-| `pnpm fetch <slug…> \| --batch <filter>` | Download FR+EN menu HTML into the cache |
-| `pnpm parse <slug…>` | Cache → `menu.json` (+ review report) |
+| `pnpm data:import [--province <QC\|all>] [--include-chains]` | CSV → `restaurant.json` (default: Québec standalone, ADR-011) |
+| `pnpm data:fetch <slug…> \| --batch <filter>` | Download FR+EN menu HTML into the cache |
+| `pnpm data:parse <slug…>` | Cache → `menu.json` (+ review report) |
 | `pnpm demo <slug>` | Import (if needed) + fetch + parse + build one demo, then print its URL |
 | `pnpm demo:batch --city Montréal --type standalone --cuisine pizza --limit 25` | Same, for a batch |
 | `pnpm dev <slug>` | Dev server for one restaurant |
 | `pnpm pitch <slug>` | Screenshots + audit + before/after PDF + QR flyer |
 | `pnpm qa <slug>` | Lighthouse CI + axe + e2e against the built demo |
-| `pnpm deploy` | Upload `dist/` to the host |
+| `pnpm demos:deploy` | Upload `dist/` to the host |
 | `pnpm status` | Print the progress board + lead counts |
 
 ## 10. Phases (each ends at a gate; see tasks.md)

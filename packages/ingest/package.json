@@ -1,0 +1,13 @@
+{
+  "name": "@rdsf/ingest",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Import, fetch and parse restaurant data into content/restaurants/<slug>/.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@rdsf/schema": "workspace:*"
+  }
+}

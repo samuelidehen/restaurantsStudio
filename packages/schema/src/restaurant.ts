@@ -36,6 +36,8 @@ export const Restaurant = z.strictObject({
   sourceUrl: z.url({ protocol: /^https$/ }),
   type: z.enum(['standalone', 'multi-location']),
   importedAt: IsoDateTime,
+  // Set by JSON-LD enrichment (T015); the import then keeps enrichment-owned fields (ADR-019).
+  enrichedAt: IsoDateTime.optional(),
 });
 
 export type HoursInterval = z.infer<typeof HoursInterval>;
