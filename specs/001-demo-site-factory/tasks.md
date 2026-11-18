@@ -27,7 +27,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T012** `pnpm data:import` (ADR-018): CSV → `content/restaurants/<slug>/restaurant.json`. Idempotent; never touches `brand.json`; prints a validation report.
   *Done when:* 308 Québec standalone restaurants are imported (ADR-011); the report lists any invalid rows; `✓` flags are split out of `menu_categories`.
   *Done 2026-11-18:* 308 imported, 0 invalid, 3 hour warnings (`data/import-report.md`); re-run = 308 unchanged.
-- [ ] **T013** `pnpm data:fetch`: polite fetcher (1 req/s, retries with backoff, cache, generic UA, robots check).
+- [x] **T013** `pnpm data:fetch`: polite fetcher (1 req/s, retries with backoff, cache, generic UA, robots check).
 - [ ] **T014** `pnpm data:parse`: cache → `menu.json`. Pair FR/EN by `data-item`; prices to cents; detect "from" prices; seed assumed pizza size/topping options; write `review.md` listing the flagged items.
   *Done when:* unit tests pass on all 3 fixtures; ozias-pizza has about 170 items with correct prices.
 - [ ] **T015** Extract offers, cuisine and hours from the JSON-LD into `restaurant.json`.
