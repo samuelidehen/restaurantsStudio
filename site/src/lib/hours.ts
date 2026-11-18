@@ -3,11 +3,11 @@ import type { HoursInterval } from '@rdsf/schema';
 /** Restaurants are in Québec; every status is computed on Montréal wall-clock time (constitution §4). */
 export const TIMEZONE = 'America/Toronto';
 
-const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
-type Weekday = (typeof WEEKDAYS)[number];
+export const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
+export type Weekday = (typeof WEEKDAYS)[number];
 
 const toMinutes = (t: string): number => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
-const toTime = (m: number): string =>
+export const toTime = (m: number): string =>
   `${String(Math.floor((m % 1440) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
 export interface LocalNow {
@@ -40,14 +40,14 @@ export function localNow(now: Date, timeZone = TIMEZONE): LocalNow {
   };
 }
 
-const addDays = (date: string, days: number): string => {
+export const addDays = (date: string, days: number): string => {
   const d = new Date(`${date}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 };
 
 /** Minutes from the start of `day`; the end may pass 1440 when it closes after midnight. */
-function spans(hours: HoursInterval[], day: Weekday): [number, number][] {
+export function spans(hours: HoursInterval[], day: Weekday): [number, number][] {
   return hours
     .filter((h) => h.day === day)
     .map((h) => {

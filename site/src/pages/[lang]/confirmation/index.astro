@@ -1,0 +1,51 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Confirmation, { type ConfirmationMessages } from '../../../islands/Confirmation';
+import { LOCALES, pageHref, t, templates, type Lang } from '../../../i18n/i18n';
+import { getSite } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const { restaurant, menu } = getSite();
+const messages: ConfirmationMessages = {
+  ...templates(lang, 'confirm.', [
+    'heading',
+    'number',
+    'whenAsap',
+    'whenAt',
+    'demo',
+    'none',
+    'home',
+    'payOnline',
+    'payInPerson.delivery',
+    'payInPerson.pickup',
+  ] as const),
+  delivery: t(lang, 'cart.delivery'),
+  pickup: t(lang, 'cart.pickup'),
+  total: t(lang, 'cart.total'),
+  today: t(lang, 'checkout.today'),
+  tomorrow: t(lang, 'checkout.tomorrow'),
+};
+---
+
+<Base
+  lang={lang}
+  bottomBar={false}
+  title={t(lang, 'confirm.title', { restaurant: restaurant.name })}
+  description={t(lang, 'confirm.description', { restaurant: restaurant.name })}
+>
+  <div class="mx-auto max-w-2xl px-4 pt-8">
+    <h1 class="mb-6 font-display text-4xl font-bold">{t(lang, 'confirm.heading')}</h1>
+    <Confirmation
+      client:load
+      lang={lang}
+      slug={restaurant.slug}
+      currency={menu.currency}
+      messages={messages}
+      homeHref={pageHref(import.meta.env.BASE_URL, lang)}
+    />
+  </div>
+</Base>

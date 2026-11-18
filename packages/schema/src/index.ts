@@ -4,6 +4,7 @@ export * from './common.ts';
 export * from './deploy.ts';
 export * from './lead.ts';
 export * from './menu.ts';
+export * from './order.ts';
 export * from './overrides.ts';
 export * from './restaurant.ts';
 export * from './validate.ts';

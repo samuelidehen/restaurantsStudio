@@ -46,12 +46,12 @@ test.describe('cart (T026)', () => {
     await expect(totals).toContainText('Livraison3,99 $');
     await expect(totals).toContainText('TPS (5 %)1,17 $');
     await expect(totals).toContainText('TVQ (9,975 %)2,33 $');
-    await expect(page.getByTestId('cart-total')).toHaveText('26,83 $');
+    await expect(page.getByTestId('cart-totals-total')).toHaveText('26,83 $');
 
     await page.getByText('Cueillette', { exact: true }).click();
     await expect(totals).not.toContainText('Livraison');
     // 19,34 + TPS 0,97 + TVQ 1,93 = 22,24 $.
-    await expect(page.getByTestId('cart-total')).toHaveText('22,24 $');
+    await expect(page.getByTestId('cart-totals-total')).toHaveText('22,24 $');
   });
 
   test('delivery is free over $35 and quantities update totals', async ({ page }) => {

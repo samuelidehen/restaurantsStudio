@@ -1,11 +1,11 @@
 // Keeps the header cart link and the mobile Order button in sync with the stored cart, on every page,
 // without loading Preact. Elements opt in with data attributes set by Header.astro / MobileBar.astro.
-import { parseStoredCart } from '../lib/cart';
+import { countStoredItems } from '../lib/cart-count';
 
 function count(): number {
   try {
     const key = `rdsf-cart:${document.documentElement.dataset['slug'] ?? 'demo'}`;
-    return parseStoredCart(localStorage.getItem(key)).lines.reduce((n, l) => n + l.qty, 0);
+    return countStoredItems(localStorage.getItem(key));
   } catch {
     return 0;
   }

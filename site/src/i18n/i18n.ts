@@ -28,6 +28,24 @@ export function t(
 /** Narrows a computed key, e.g. `cuisine.${tag}`, to one the catalogs define. */
 export const isMessageKey = (key: string): key is MessageKey => Object.hasOwn(fr, key);
 
+/** The raw catalog string, placeholders intact, for islands that fill them in the browser. */
+export const template = (lang: Lang, key: MessageKey): string => catalogs[lang][key];
+
+/** Raw strings for a set of keys, e.g. `templates('fr', 'checkout.', ['name', 'phone'])`. */
+export function templates<K extends string>(
+  lang: Lang,
+  prefix: string,
+  keys: readonly K[],
+): Record<K, string> {
+  return Object.fromEntries(
+    keys.map((k) => {
+      const key = `${prefix}${k}`;
+      if (!isMessageKey(key)) throw new Error(`i18n: no key "${key}"`);
+      return [k, template(lang, key)];
+    }),
+  ) as Record<K, string>;
+}
+
 export const otherLang = (lang: Lang): Lang => (lang === 'fr' ? 'en' : 'fr');
 
 /** `/fr/menu/` → `/en/menu/`, keeping the site base (the demo's `/<slug>-<token>/`). */

@@ -177,7 +177,7 @@ Lead { slug; status: 'not-contacted'|'demo-built'|'pitched'|'follow-up'|'won'|'l
 - `money.ts`: cents ↔ locale strings; FR `15,49 $`, EN `$15.49`.
 - `tax.ts`: QC GST 5% + QST 9.975% on the subtotal after discount; table by province/state.
 - `hours.ts`: open/closed status, next opening, past-midnight closing, America/Toronto timezone, holiday override hook.
-- `geo.ts`: haversine distance and point-in-polygon → in delivery zone (circle or polygon, ADR-021)? Address geocoding in the demo uses a small mocked lookup (postal-code centroid) so no API key is needed.
+- `geo.ts`: haversine distance and point-in-polygon → in delivery zone (circle or polygon, ADR-021)? Address geocoding in the demo uses a small mocked lookup (postal-code centroid) so no API key is needed. The lookup is FSA centroids from our own listings (`pnpm data:fsa`); unknown FSAs are confirmed by phone, not refused (ADR-023).
 - `cart.ts`: add/remove/qty, option pricing, discount (offer %), delivery fee/threshold, tip, totals. Persisted per slug. Totals rules: the discount is a % of the food subtotal; the delivery fee is waived once the food subtotal *before* the discount reaches the threshold (what the diner sees); taxes apply to discounted food + delivery fee; the tip is a % of discounted food (or a fixed amount) and is not taxed. Storage holds menu lines and pickup/delivery only (ADR-016).
 - `upsell.ts`: choose 3 suggestions from configured sections that are not already in the cart.
 

@@ -1,0 +1,71 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Checkout, { CHECKOUT_KEYS, type CheckoutMessages } from '../../../islands/Checkout';
+import fsaCentroids from '../../../data/fsa-centroids.json';
+import { LOCALES, pageHref, t, templates, type Lang } from '../../../i18n/i18n';
+import { nearbyCentroids } from '../../../lib/delivery-check';
+import { WEEKDAYS } from '../../../lib/format';
+import { deliveryZone } from '../../../lib/geo';
+import { getSite } from '../../../lib/site';
+import { sitePricing, totalsMessages } from '../../../lib/site-pricing';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const { restaurant, menu, brand } = getSite();
+const base = import.meta.env.BASE_URL;
+const zone = deliveryZone(restaurant, brand);
+// Centroids far outside the zone can only ever answer "out", so a generous radius is enough.
+const reach = zone.kind === 'circle' ? zone.radiusKm + 25 : 60;
+const messages: CheckoutMessages = {
+  ...templates(lang, 'checkout.', CHECKOUT_KEYS),
+  modeDelivery: t(lang, 'cart.delivery'),
+  modePickup: t(lang, 'cart.pickup'),
+  days: Object.fromEntries(WEEKDAYS.map((d) => [d, t(lang, `day.${d}`)])),
+  fieldErrors: {
+    required: t(lang, 'error.required'),
+    phone: t(lang, 'error.invalid.phone'),
+    email: t(lang, 'error.invalid.email'),
+    postal: t(lang, 'error.invalid.postal'),
+    outOfZone: t(lang, 'error.outOfZone'),
+    when: t(lang, 'error.when'),
+  },
+  empty: t(lang, 'cart.empty'),
+  browse: t(lang, 'cart.browse'),
+};
+---
+
+<Base
+  lang={lang}
+  bottomBar={false}
+  title={t(lang, 'checkout.title', { restaurant: restaurant.name })}
+  description={t(lang, 'checkout.description', { restaurant: restaurant.name })}
+>
+  <div class="mx-auto max-w-5xl px-4 pt-8">
+    <h1 class="mb-6 font-display text-4xl font-bold">{t(lang, 'checkout.heading')}</h1>
+    <Checkout
+      client:load
+      lang={lang}
+      slug={restaurant.slug}
+      currency={menu.currency}
+      phone={restaurant.phone}
+      restaurant={restaurant.name}
+      messages={messages}
+      totalsMessages={totalsMessages(lang)}
+      pricing={sitePricing(lang)}
+      hours={restaurant.hours}
+      zone={zone}
+      origin={restaurant.geo}
+      centroids={nearbyCentroids(fsaCentroids, restaurant.geo, reach)}
+      links={{
+        menu: pageHref(base, lang, 'menu'),
+        cart: pageHref(base, lang, 'cart'),
+        confirmation: pageHref(base, lang, 'confirmation'),
+        terms: pageHref(base, lang, 'terms'),
+        privacy: pageHref(base, lang, 'privacy'),
+      }}
+    />
+  </div>
+</Base>

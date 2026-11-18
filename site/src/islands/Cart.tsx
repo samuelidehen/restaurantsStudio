@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { computeTotals, lineCents, unitCents } from '../lib/cart';
 import { formatCents } from '../lib/money';
+import type { Pricing } from '../lib/pricing';
+import TotalsList, { type TotalsMessages } from './TotalsList';
 import type { Lang } from '../i18n/i18n';
 import { cart, setFulfilment, updateQty } from './cart-store';
 
@@ -16,30 +18,17 @@ export interface CartMessages {
   qtyOf: string;
   notes: string;
   summary: string;
-  subtotal: string;
-  discount: string;
-  deliveryFee: string;
-  free: string;
-  total: string;
   tipNext: string;
   checkout: string;
   continue: string;
   items: string;
 }
 
-export interface Pricing {
-  percentOff?: number;
-  deliveryFeeCents: number;
-  freeDeliveryOverCents: number;
-  region: string;
-  /** Tax labels by id, e.g. { gst: 'TPS', qst: 'TVQ' }. */
-  taxLabels: Record<string, string>;
-}
-
 interface Props {
   lang: Lang;
   currency: 'CAD' | 'USD';
   messages: CartMessages;
+  totalsMessages: TotalsMessages;
   pricing: Pricing;
   menuHref: string;
   checkoutHref: string;
@@ -52,6 +41,7 @@ export default function Cart({
   lang,
   currency,
   messages: m,
+  totalsMessages,
   pricing,
   menuHref,
   checkoutHref,
@@ -206,36 +196,17 @@ export default function Cart({
         <h2 id="cart-summary" class="font-display text-xl font-bold">
           {m.summary}
         </h2>
-        <dl class="mt-4 space-y-2" data-testid="cart-totals">
-          <div class="flex justify-between">
-            <dt>{m.subtotal}</dt>
-            <dd>{money(totals.subtotalCents)}</dd>
-          </div>
-          {totals.discountCents > 0 && (
-            <div class="flex justify-between gap-4 text-[var(--color-open)]">
-              <dt>
-                {fill(m.discount, { percent: (pricing.percentOff ?? 0).toLocaleString(lang) })}
-              </dt>
-              <dd class="shrink-0">−{money(totals.discountCents)}</dd>
-            </div>
-          )}
-          {fulfilment === 'delivery' && (
-            <div class="flex justify-between">
-              <dt>{m.deliveryFee}</dt>
-              <dd>{totals.deliveryCents === 0 ? m.free : money(totals.deliveryCents)}</dd>
-            </div>
-          )}
-          {totals.taxes.map((tax) => (
-            <div key={tax.id} class="flex justify-between text-[var(--color-muted)]">
-              <dt>{pricing.taxLabels[tax.id] ?? tax.id}</dt>
-              <dd>{money(tax.cents)}</dd>
-            </div>
-          ))}
-          <div class="flex justify-between border-t border-black/10 pt-3 text-lg font-bold">
-            <dt>{m.total}</dt>
-            <dd data-testid="cart-total">{money(totals.totalCents)}</dd>
-          </div>
-        </dl>
+        <div class="mt-4">
+          <TotalsList
+            lang={lang}
+            currency={currency}
+            totals={totals}
+            fulfilment={fulfilment}
+            pricing={pricing}
+            messages={totalsMessages}
+            testId="cart-totals"
+          />
+        </div>
         <p class="mt-3 text-sm text-[var(--color-muted)]">{m.tipNext}</p>
         <a
           href={checkoutHref}

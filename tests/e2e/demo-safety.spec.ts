@@ -3,7 +3,18 @@ import { expect, test } from '@playwright/test';
 import { DEMO } from './demo.ts';
 
 // Demo safety (constitution §2.1) on every page of the pilot demo.
-const PAGES = ['fr/', 'en/', 'fr/menu/', 'en/menu/', 'fr/cart/', 'en/cart/'];
+const PAGES = [
+  'fr/',
+  'en/',
+  'fr/menu/',
+  'en/menu/',
+  'fr/cart/',
+  'en/cart/',
+  'fr/checkout/',
+  'en/checkout/',
+  'fr/confirmation/',
+  'en/confirmation/',
+];
 
 test.describe('demo safety', () => {
   for (const page of PAGES) {

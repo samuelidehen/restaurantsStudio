@@ -56,3 +56,14 @@ describe('isMessageKey', () => {
     expect(isMessageKey('toString')).toBe(false);
   });
 });
+
+describe('templates', () => {
+  it('returns raw strings and throws on unknown keys', async () => {
+    const { templates } = await import('./i18n.ts');
+    expect(templates('en', 'cart.', ['view', 'link'])).toEqual({
+      view: 'View cart · {count}',
+      link: 'Cart',
+    });
+    expect(() => templates('en', 'cart.', ['nope'])).toThrow(/no key "cart.nope"/);
+  });
+});

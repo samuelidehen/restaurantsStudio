@@ -181,3 +181,13 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
   - **Menu overrides:** an optional, hand-written `content/restaurants/<slug>/menu-overrides.json` is applied by `data:parse` after parsing. It can change an item's name, description, price or options, hide items or sections, and replace the assumed options for a whole section. Tooling never writes it, like `brand.json`. Spec US-2 AC5, task T017.
   - **The 25 listings with no menu** are deferred. They're not part of spec 001 and are tracked in `docs/pilot-proposal.md`.
 - Consequences: Corrections survive re-parsing; the assumed pizza sizes can be replaced per restaurant once the real ones are known.
+
+## ADR-023: Checkout in demo mode: postal-code zone check, default prep times, PII-free confirmation
+- Date: 2026-11-18 · Status: accepted (agent; within plan §6 and ADR-016)
+- Context: Checkout (T027) needs an address-in-zone check, pickup/delivery times and a confirmation page. Constitution §2.1 forbids network requests carrying form data and stored PII; the plan calls for "a small mocked lookup (postal-code centroid)" instead of a geocoding API.
+- Decision:
+  - **Zone check by FSA.** `pnpm data:fsa` derives forward-sortation-area centroids (mean lat/lng of the listings in each FSA) from `data/raw/restomenu_restaurants.csv` into `site/src/data/fsa-centroids.json` (169 FSAs). The checkout embeds only those near the restaurant and tests the centroid against the delivery zone (ADR-021). An FSA we have no data for is *unknown*: the order is allowed with "we'll confirm by phone", never refused. Out of zone blocks delivery and offers pickup. Coarse by design; spec 002 replaces it with real geocoding.
+  - **Times.** Slots every 15 min from the opening hours in Montréal time; prep time defaults to 20 min (pickup) and 45 min (delivery); ASAP only while the kitchen can still make the order before closing; when closed, the next two days with hours are offered.
+  - **Submit.** `DemoSubmitter` validates the `OrderPayload` (packages/schema) and returns a `D-####` number after a short delay. No request is made.
+  - **Confirmation.** Checkout writes a confirmation record with no customer fields (number, time, lines, totals, payment) to `sessionStorage`, empties the cart and navigates to `/<lang>/confirmation/`. Name, phone, email and address only ever live in memory (ADR-016).
+- Consequences: Prep times become `brand.json` settings if a pilot needs different ones. The e2e suite asserts no non-GET request during checkout (T027, again in T029).
