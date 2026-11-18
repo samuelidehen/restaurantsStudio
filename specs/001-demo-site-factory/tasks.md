@@ -16,7 +16,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
   *Done 2026-11-18:* ADR-003 to ADR-016. Domain and studio contact details are deferred with owner Samuel Haven (spec §7).
   *Done when:* spec.md has no open markers, or each is explicitly deferred with an owner.
 - [x] **T004** Refine plan.md (versions, any stack changes, with an ADR for each change).
-- [ ] **T005** Tooling: TypeScript strict, ESLint, Prettier, Vitest, Playwright, lint-staged + simple-git-hooks.
+- [x] **T005** Tooling: TypeScript strict, ESLint, Prettier, Vitest, Playwright, lint-staged + simple-git-hooks.
 - [ ] **T006** CI (GitHub Actions): install → lint → typecheck → unit → build fixture demo → e2e → Lighthouse CI budgets.
   *Done when:* CI is green on an empty demo.
 - 🚦 **GATE 2:** owner approves the spec and plan, with tooling and CI green (ADR-015). Do not start Phase 1 before approval.

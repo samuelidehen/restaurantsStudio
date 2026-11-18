@@ -22,15 +22,21 @@ A factory that turns public restaurant data (name, address, hours, menu) into fa
 - Keep this file current: if a command, path or convention changes, update it here.
 
 ## Commands
-_(Fill in as they are implemented in Phase 0–6; see plan §9.)_
+Working now (Phase 0):
 ```
-pnpm install
+pnpm install           # also installs the pre-commit hook (lint-staged)
+pnpm lint              # eslint (strict type-checked)
+pnpm typecheck         # tsc --noEmit, strict
+pnpm test              # vitest (unit)
+pnpm format            # prettier --write
+```
+Planned (Phase 1–6; see plan §9):
+```
 pnpm import            # CSV → content/restaurants/*/restaurant.json
 pnpm fetch <slug>      # polite fetch of FR+EN menu HTML into .cache/
 pnpm parse <slug>      # → menu.json + review.md
 pnpm demo <slug>       # full pipeline + build one demo
 pnpm dev <slug>        # dev server for one restaurant
-pnpm test              # vitest
 pnpm e2e               # playwright
 pnpm qa <slug>         # lighthouse + axe + e2e against a built demo
 pnpm status            # progress + leads summary
@@ -38,6 +44,8 @@ pnpm status            # progress + leads summary
 
 ## Environment
 - Node v26.13.1 (no corepack), npm 11.20.0, pnpm 12.21.0, all in `/usr/local/bin`
+- pnpm enforces a minimum release age: pin versions at least a day old instead of adding `minimumReleaseAgeExclude`. Build scripts are allow-listed in `pnpm-workspace.yaml` (`allowBuilds`).
+- `~/.npm` has root-owned files, so plain `npm` commands fail with EACCES; use `npm --cache <scratch dir>` for `npm view`, or ask the owner to run `sudo chown -R 501:20 ~/.npm`.
 - Git remote: `https://github.com/samuelidehen/restaurantsStudio` (must be **private**; check before any push). GitHub CLI `gh` 2.105.0 is signed in as `samuelidehen`; use it for repo and CI tasks.
 - Hosting: Cloudflare Pages (ADR-007); private gallery at `/gallery/` (ADR-014)
 

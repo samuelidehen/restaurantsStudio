@@ -56,7 +56,7 @@ Exact versions are pinned in `package.json` and locked in `pnpm-lock.yaml`. Upgr
 | TypeScript | **6.0.3** | Not 7.x: `typescript-eslint` 8.73 supports TypeScript < 6.1 only (ADR-017) |
 | ESLint / `@eslint/js` / `typescript-eslint` | 10.15.0 / 10.0.1 / 8.73.0 | |
 | Prettier / `eslint-config-prettier` | 3.10.1 / 10.1.8 | |
-| Vitest | 5.1.1 | |
+| Vitest | 5.1.0 | 5.1.1 was under a day old and failed pnpm's minimum-release-age policy |
 | Playwright (`@playwright/test`) | 1.65.1 | Chromium only in CI |
 | `@axe-core/playwright` | 4.14.0 | |
 | `@lhci/cli` | 0.16.1 | |

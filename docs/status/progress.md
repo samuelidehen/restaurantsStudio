@@ -10,7 +10,7 @@
 ## Snapshot
 | Phase | Status | Tasks done | Notes |
 |---|---|---|---|
-| 0 Setup & context | in progress | 4/6 | T001–T004 done |
+| 0 Setup & context | in progress | 5/6 | T001–T005 done |
 | 1 Data pipeline | not started | 0/7 | incl. T016 pilot list + logos |
 | 2 Site core | not started | 0/10 | |
 | 3 Sales & SEO | not started | 0/8 | |
