@@ -13,14 +13,14 @@
 | 0 Setup & context | ✅ done | 6/6 | Gate 2 approved |
 | 1 Data pipeline | ✅ done | 8/8 | Gate 3 ✅ |
 | 2 Site core | done ✅ | 10/10 | Gate 4 approved (ADR-024) |
-| 3 Sales & SEO | in progress | 4/8 | T030–T033 |
+| 3 Sales & SEO | in progress | 5/8 | T030–T034 |
 | 4 Templates | not started | 0/5 | |
 | 5 Pitch kit | not started | 0/5 | |
 | 6 Batch & deploy | not started | 0/3 | |
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T034 loyalty sign-up (Law 25 / CASL)
+T035 order-direct comparison block
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)

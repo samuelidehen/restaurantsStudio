@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ClubSignup from '../../components/ClubSignup.astro';
 import Logo from '../../components/Logo.astro';
 import OpenStatus from '../../components/OpenStatus.astro';
 import { LOCALES, pageHref, t, type Lang } from '../../i18n/i18n';
@@ -238,6 +239,9 @@ const why = [
       </div>
     </div>
   </section>
+
+  <!-- Club sign-up (T034) -->
+  <ClubSignup lang={lang} />
 
   <!-- Reviews call-out -->
   <section aria-labelledby="reviews" class="mx-auto max-w-6xl px-4 pt-14">

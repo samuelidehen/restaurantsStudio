@@ -1,0 +1,86 @@
+---
+// Loyalty/club sign-up (US-5 AC5) with Law 25 / CASL consent: express, unchecked, naming the sender
+// and the unsubscribe method. `method="dialog"` outside a dialog never submits, so even without JS
+// nothing leaves the page or lands in a URL; the script only validates and shows the demo message.
+import { pageHref, t, template, type Lang } from '../i18n/i18n';
+import { getSite } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { restaurant } = getSite();
+const { street, city, province, postal } = restaurant.address;
+const privacyHref = pageHref(import.meta.env.BASE_URL, lang, 'privacy');
+const [before = '', after = ''] = template(lang, 'club.privacy').split('{privacy}');
+---
+
+<section aria-labelledby="club" class="mx-auto max-w-6xl px-4 pt-14">
+  <div class="rounded-3xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-black/5 sm:p-10">
+    <h2 id="club" class="font-display text-3xl font-bold">{t(lang, 'club.title', { restaurant: restaurant.name })}</h2>
+    <p class="mt-2 text-[var(--color-muted)]">{t(lang, 'club.text')}</p>
+    <form method="dialog" class="mt-6 grid gap-4 sm:grid-cols-2" data-club-form novalidate>
+      <div>
+        <label for="club-first-name" class="font-semibold">{t(lang, 'club.firstName')}</label>
+        <input
+          id="club-first-name"
+          name="firstName"
+          autocomplete="given-name"
+          class="mt-1 block min-h-12 w-full rounded-xl border border-black/20 bg-white px-3 text-base"
+        />
+      </div>
+      <div>
+        <label for="club-email" class="font-semibold">{t(lang, 'club.email')}</label>
+        <input
+          id="club-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          class="mt-1 block min-h-12 w-full rounded-xl border border-black/20 bg-white px-3 text-base"
+        />
+      </div>
+      <label class="flex items-start gap-3 sm:col-span-2">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          data-consent
+          data-required-message={t(lang, 'club.consentRequired')}
+          class="mt-1 size-5 shrink-0 accent-[var(--color-primary)]"
+        />
+        <span class="text-sm">
+          {t(lang, 'club.consent', { restaurant: restaurant.name, address: `${street}, ${city} (${province}) ${postal}` })}
+        </span>
+      </label>
+      <p class="text-sm text-[var(--color-muted)] sm:col-span-2">
+        {before}<a href={privacyHref} class="underline">{t(lang, 'club.privacyLink')}</a>{after}
+      </p>
+      <div class="sm:col-span-2">
+        <button type="submit" class="inline-flex min-h-12 items-center rounded-full bg-primary px-6 font-semibold text-white">
+          {t(lang, 'club.submit')}
+        </button>
+      </div>
+      <p role="status" class="sm:col-span-2" data-club-status data-done={t(lang, 'club.done')}></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-club-form]')) {
+    const consent = form.querySelector<HTMLInputElement>('[data-consent]');
+    const status = form.querySelector<HTMLElement>('[data-club-status]');
+    consent?.addEventListener('change', () => {
+      consent.setCustomValidity('');
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (consent && !consent.checked) consent.setCustomValidity(consent.dataset['requiredMessage'] ?? '');
+      if (!form.reportValidity()) return;
+      // Demo (constitution §2.1): nothing is sent or stored; the fields are cleared.
+      form.reset();
+      if (status) status.textContent = status.dataset['done'] ?? '';
+    });
+  }
+</script>

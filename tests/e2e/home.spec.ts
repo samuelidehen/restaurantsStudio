@@ -11,6 +11,7 @@ test.describe('home page (T023)', () => {
       'Pourquoi commander directement?',
       'Notre menu',
       'Heures et livraison',
+      'Le club Ozias Pizza',
       'Vous avez aimé votre repas?',
     ]);
   });
@@ -31,5 +32,38 @@ test.describe('home page (T023)', () => {
     expect(hrefs.length).toBeGreaterThanOrEqual(4);
     expect(new Set(hrefs).size).toBe(hrefs.length);
     expect(hrefs[0]).toBe(`${DEMO}fr/menu/#item-127273`);
+  });
+
+  test('club sign-up: consent required, nothing sent or stored (T034)', async ({ page }) => {
+    const requests: string[] = [];
+    page.on('request', (r) => {
+      if (r.method() !== 'GET') requests.push(`${r.method()} ${r.url()}`);
+    });
+    await page.goto(`${DEMO}fr/`);
+    const form = page.locator('form[data-club-form]');
+    const consent = form.getByRole('checkbox');
+    await expect(consent).not.toBeChecked();
+    await form.getByLabel('Courriel', { exact: true }).fill('marie@example.com');
+    await form.getByRole('button', { name: "Je m'inscris" }).click();
+    expect(
+      await consent.evaluate(
+        (el) => (el as unknown as { validationMessage: string }).validationMessage,
+      ),
+    ).toBe('Cochez la case pour confirmer votre consentement.');
+    await expect(form.getByRole('status')).toHaveText('');
+
+    await consent.check();
+    await form.getByRole('button', { name: "Je m'inscris" }).click();
+    await expect(form.getByRole('status')).toContainText(
+      "Démo : votre inscription n'a pas été envoyée",
+    );
+    await expect(form.getByLabel('Courriel', { exact: true })).toHaveValue('');
+    // No query string: the email never lands in the URL.
+    expect(new URL(page.url()).search).toBe('');
+    expect(requests).toEqual([]);
+    const stored = await page.evaluate<string>(
+      'JSON.stringify([Object.entries(localStorage), Object.entries(sessionStorage)])',
+    );
+    expect(stored).not.toContain('marie');
   });
 });
