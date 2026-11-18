@@ -93,3 +93,10 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Decisions: ADR-025. Production builds require `SITE_URL`. Absolute `og:image` URLs in demos need `DEMO_ORIGIN`, which is added to T061.
 - Checks: 208 unit tests, 83 e2e tests, test:modes 11/11, Lighthouse budgets green.
 - Next: Phase 4 (T040 token system).
+
+## 2026-11-18: T040–T044 (Phase 4 complete) → 🚦 Gate 5
+- T040: colour tokens with an AA contrast guard. T041: Modern Bold (dark), which split out the link, field, ink, on-accent and line tokens. It also fixed the palette `<style>` losing the cascade to `global.css` (T040's colours had never applied), and `test:templates` now asserts the computed colours. T042: Fresh Market. T043: primary and accent from the logo when `brand.json` sets no colours. T044: private gallery with phone thumbnails and the 10 pilot deploy tokens.
+- Also fixed: "ferme à 0 h" → "ferme à minuit" (spotted in the gallery thumbnails).
+- Checks: 223 unit, 84 e2e; `test:templates` gives 12/12 axe-clean (4 restaurants × 3 templates); Lighthouse green; all 10 pilots build.
+- Gate 5 material: `.cache/templates/index.html` (first screens side by side) and `dist/gallery/` (all 10 pilots).
+- Open questions: the default template per cuisine; whether logo colours or template colours win when `brand.json` sets none.
