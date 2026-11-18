@@ -38,6 +38,8 @@ jobs:
         run: pnpm demo:build ozias-pizza
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
+      - name: Private gallery
+        run: pnpm demo:gallery
       - name: E2E (demo safety + axe)
         run: pnpm e2e
       - name: Every template, axe + layout (builds each)

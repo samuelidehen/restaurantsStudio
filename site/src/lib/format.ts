@@ -5,6 +5,8 @@ import type { Lang } from '../i18n/i18n.ts';
 export function formatTime(hhmm: string, lang: Lang): string {
   const h = Number(hhmm.slice(0, 2)) % 24;
   const m = hhmm.slice(3, 5);
+  // "ferme à minuit", not "ferme à 0 h" (00:00 and 24:00 both mean midnight).
+  if (h === 0 && m === '00') return lang === 'fr' ? 'minuit' : 'midnight';
   if (lang === 'fr') return m === '00' ? `${String(h)} h` : `${String(h)} h ${m}`;
   const h12 = h % 12 === 0 ? 12 : h % 12;
   return `${String(h12)}${m === '00' ? '' : `:${m}`} ${h < 12 ? 'AM' : 'PM'}`;

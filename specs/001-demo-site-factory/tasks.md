@@ -67,7 +67,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T041** [P] *Modern Bold* template.
 - [x] **T042** [P] *Fresh Market* template.
 - [x] **T043** Logo colour extraction → palette when no colours are set.
-- [ ] **T044** Private gallery page (`dist/gallery/`, ADR-014) listing demos with thumbnails + links.
+- [x] **T044** Private gallery page (`dist/gallery/`, ADR-014) listing demos with thumbnails + links.
 - 🚦 **GATE 5:** owner picks a default template per cuisine.
 
 ## Phase 5 — Pitch kit

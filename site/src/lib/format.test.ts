@@ -7,9 +7,15 @@ describe('formatTime', () => {
     expect(formatTime('11:30', 'fr')).toBe('11 h 30');
     expect(formatTime('22:00', 'en')).toBe('10 PM');
     expect(formatTime('11:30', 'en')).toBe('11:30 AM');
-    expect(formatTime('00:00', 'en')).toBe('12 AM');
-    expect(formatTime('24:00', 'fr')).toBe('0 h');
+    expect(formatTime('00:30', 'en')).toBe('12:30 AM');
+    expect(formatTime('00:30', 'fr')).toBe('0 h 30');
     expect(formatTime('12:00', 'en')).toBe('12 PM');
+  });
+
+  it('says midnight rather than 0 h / 12 AM', () => {
+    expect(formatTime('24:00', 'fr')).toBe('minuit');
+    expect(formatTime('00:00', 'fr')).toBe('minuit');
+    expect(formatTime('00:00', 'en')).toBe('midnight');
   });
 });
 
