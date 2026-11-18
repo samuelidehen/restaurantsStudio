@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LOCALES, otherLang, switchLangPath, t, type Lang } from '../../i18n/i18n';
+import { readBuildConfig } from '../../lib/config';
+import { loadSiteData } from '../../lib/data';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const { restaurant } = loadSiteData(readBuildConfig(process.env).slug);
+const alt = otherLang(lang);
+---
+
+<Base lang={lang} title={t(lang, 'home.title', { restaurant: restaurant.name })} restaurantName={restaurant.name}>
+  <main class="mx-auto max-w-3xl px-4 py-10">
+    <h1 class="text-4xl font-bold">{restaurant.name}</h1>
+    <a class="underline" href={switchLangPath(Astro.url.pathname, import.meta.env.BASE_URL, alt)} lang={alt}>
+      {t(lang, 'lang.switch')}
+    </a>
+  </main>
+</Base>

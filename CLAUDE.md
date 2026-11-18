@@ -29,7 +29,8 @@ pnpm lint              # eslint (strict type-checked)
 pnpm typecheck         # tsc --noEmit, strict
 pnpm test              # vitest (unit)
 pnpm format            # prettier --write
-pnpm build:fixture     # CI "empty demo" → dist/empty-demo/ (until T020)
+pnpm demo:build <slug…> # build demo(s) → dist/<slug>-<token>/ (+ dist/_headers, robots.txt in demo mode)
+pnpm dev <slug>        # Astro dev server for one restaurant
 pnpm fixtures:scrub    # redact keys/tokens from tests/fixtures/menus/*.html before committing
 pnpm data:import       # CSV → content/restaurants/*/restaurant.json + data/import-report.md
                        #   (--province QC|all|QC,ON, --include-chains; ADR-011/018; never touches brand.json)
@@ -44,7 +45,6 @@ pnpm lhci              # Lighthouse CI budgets (constitution §5)
 Planned (Phase 1–6; see plan §9):
 ```
 pnpm demo <slug>       # full pipeline + build one demo
-pnpm dev <slug>        # dev server for one restaurant
 pnpm qa <slug>         # lighthouse + axe + e2e against a built demo
 pnpm status            # progress + leads summary
 ```

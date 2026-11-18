@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { DEMO } from './tests/e2e/demo.ts';
 
 const PORT = 4321;
 
@@ -14,7 +15,7 @@ export default defineConfig({
   projects: [{ name: 'mobile-chromium', use: { ...devices['Pixel 7'] } }],
   webServer: {
     command: `pnpm exec tsx scripts/serve-dist.ts --port ${String(PORT)}`,
-    url: `http://localhost:${String(PORT)}/empty-demo/`,
+    url: `http://localhost:${String(PORT)}${DEMO}fr/`,
     reuseExistingServer: !process.env['CI'],
   },
 });

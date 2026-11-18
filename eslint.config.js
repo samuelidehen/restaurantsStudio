@@ -15,7 +15,8 @@ export default defineConfig(
       '.lighthouseci/**',
       'playwright-report/**',
       'test-results/**',
-      'site/**',
+      'site/dist/**',
+      'site/.astro/**',
     ],
   },
   js.configs.recommended,
@@ -24,7 +25,7 @@ export default defineConfig(
     languageOptions: {
       globals: { ...globals.node },
       parserOptions: {
-        projectService: { allowDefaultProject: ['*.js', '*.cjs'] },
+        projectService: { allowDefaultProject: ['*.js', '*.cjs', 'site/*.mjs'] },
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -36,6 +37,13 @@ export default defineConfig(
         { 'ts-expect-error': 'allow-with-description' },
       ],
     },
+  },
+  {
+    // CommonJS config files (lighthouserc.cjs): plain JS, no type information.
+    files: ['**/*.cjs'],
+    extends: [tseslint.configs.disableTypeChecked],
+    languageOptions: { sourceType: 'commonjs' },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {
     // Tests index into known fixtures; a wrong index fails the test anyway.

@@ -35,7 +35,7 @@ The approach is one codebase and a data-driven build. A restaurant is a folder o
 | Styling | **Tailwind CSS 4** through `@tailwindcss/vite` + CSS custom-property design tokens | Per-restaurant theming via tokens |
 | Validation | **Zod** | One schema shared by the importer, parser and build |
 | Scraping | Node's built-in `fetch` + **cheerio**, plus a small in-repo rate limiter (one request at a time, ≥ 1 s apart) | Same language as the site; HTML is server-rendered (no headless browser needed). `undici` and `p-limit` dropped (ADR-017) |
-| i18n | Astro i18n routing (`fr` default, `en`) + JSON message catalogs | Constitution §4 |
+| i18n | `src/pages/[lang]/…` with `getStaticPaths` (`fr`, `en`); the demo root redirects to `/fr/`; JSON catalogs `src/i18n/{fr,en}.json` + `t()` (a unit test keeps keys and placeholders in sync) | Constitution §4. Simpler than Astro's i18n router with a per-demo `base` |
 | Maps | Static map image (OpenStreetMap tiles via a lightweight static render) or Leaflet loaded lazily on interaction | Keeps LCP low |
 | Testing | **Vitest** (unit), **Playwright** (e2e, screenshots), **@lhci/cli** (Lighthouse budgets), **@axe-core/playwright** (a11y) | Constitution §5 |
 | Pitch PDF | Playwright `page.pdf()` from an HTML template | No extra dependency |
@@ -64,7 +64,7 @@ Exact versions are pinned in `package.json` and locked in `pnpm-lock.yaml`. Upgr
 | `lint-staged` / `simple-git-hooks` | 17.6.1 / 2.14.0 | |
 | Zod | 4.6.7 | Phase 1 |
 | cheerio | 1.2.0 | Phase 1 |
-| Astro / `@astrojs/preact` | 7.4.13 / 6.1.6 | Phase 2 |
+| Astro / `@astrojs/preact` | 7.4.12 / 6.1.6 | 7.4.13 failed the minimum-release-age policy |
 | Preact / `@preact/signals` | 11.2.0 / 2.11.4 | Phase 2 |
 | Tailwind / `@tailwindcss/vite` | 4.3.5 / 4.3.5 | Phase 2 |
 | `qrcode` | 1.5.4 | Phase 5 |
@@ -233,6 +233,6 @@ Lead { slug; status: 'not-contacted'|'demo-built'|'pitched'|'follow-up'|'won'|'l
 
 ## 12. CI pipeline (T006)
 GitHub Actions, `.github/workflows/ci.yml`, on every push and pull request:
-`pnpm install --frozen-lockfile` → `lint` → `typecheck` → `test` (Vitest) → `build:fixture` → `e2e` (Playwright, Chromium) → `lhci` (Lighthouse budgets from constitution §5).
-Until the Astro site exists (T020), `build:fixture` copies a minimal static "empty demo" (`tests/fixtures/empty-demo/`) to `dist/empty-demo/`, so the e2e and Lighthouse stages run for real from day one. T020 replaces that step with the real `ozias-pizza` fixture build.
+`pnpm install --frozen-lockfile` → `lint` → `typecheck` → `test` (Vitest) → `demo:build ozias-pizza` → `e2e` (Playwright, Chromium) → `lhci` (Lighthouse budgets from constitution §5).
+Since T020, CI builds the real pilot demo (`pnpm demo:build ozias-pizza`, from the committed `content/`) and runs e2e and Lighthouse against `dist/ozias-pizza-<token>/`. (Before T020 it used a static "empty demo" fixture.)
 

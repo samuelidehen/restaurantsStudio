@@ -10,9 +10,11 @@ describe('tooling guards (constitution §6.3)', () => {
     expect(config.compilerOptions['noUncheckedIndexedAccess']).toBe(true);
   });
 
-  it('pins every dev dependency to an exact version', () => {
+  it('pins every dev dependency to an exact version (workspace links aside)', () => {
     const pkg = readJson('package.json') as { devDependencies: Record<string, string> };
-    const loose = Object.entries(pkg.devDependencies).filter(([, v]) => !/^\d+\.\d+\.\d+$/.test(v));
+    const loose = Object.entries(pkg.devDependencies).filter(
+      ([, v]) => !/^\d+\.\d+\.\d+$/.test(v) && v !== 'workspace:*',
+    );
     expect(loose).toEqual([]);
   });
 });

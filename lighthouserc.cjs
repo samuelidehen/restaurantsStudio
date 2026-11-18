@@ -1,10 +1,16 @@
 // Lighthouse CI budgets (constitution §5). Mobile emulation is Lighthouse's default.
+const { readFileSync } = require('node:fs');
+
+const slug = process.env.E2E_SLUG ?? 'ozias-pizza';
+const { token } = JSON.parse(readFileSync(`content/restaurants/${slug}/deploy.json`, 'utf8'));
+const demo = `http://localhost:4322/${slug}-${token}/`;
+
 module.exports = {
   ci: {
     collect: {
       startServerCommand: 'pnpm exec tsx scripts/serve-dist.ts --port 4322',
       startServerReadyPattern: 'Serving',
-      url: ['http://localhost:4322/empty-demo/'],
+      url: [`${demo}fr/`],
       numberOfRuns: 3,
       settings: {
         // SEO is measured with noindex disabled (constitution §5), so the crawlability audit is skipped.

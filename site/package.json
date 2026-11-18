@@ -1,0 +1,21 @@
+{
+  "name": "@rdsf/site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Astro site: one static demo per restaurant, built from content/restaurants/<slug>/.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/preact": "6.1.6",
+    "@preact/signals": "2.11.4",
+    "@rdsf/schema": "workspace:*",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.12",
+    "preact": "11.2.0",
+    "tailwindcss": "4.3.5"
+  }
+}

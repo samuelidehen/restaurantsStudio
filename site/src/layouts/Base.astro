@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import { STUDIO_NAME, readBuildConfig } from '../lib/config';
+import { switchLangPath, otherLang, t, type Lang } from '../i18n/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  restaurantName: string;
+}
+
+const { lang, title, description, restaurantName } = Astro.props;
+const config = readBuildConfig(process.env);
+const demo = config.mode === 'demo';
+const base = import.meta.env.BASE_URL;
+const alt = otherLang(lang);
+---
+
+<!doctype html>
+<html lang={lang === 'fr' ? 'fr-CA' : 'en-CA'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {demo && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="alternate" hreflang={alt} href={switchLangPath(Astro.url.pathname, base, alt)} />
+  </head>
+  <body class="min-h-dvh font-sans antialiased">
+    {
+      demo && (
+        <div
+          role="note"
+          data-testid="demo-banner"
+          class="bg-[var(--color-banner-bg)] px-4 py-1.5 text-center text-sm text-[var(--color-banner-text)]"
+        >
+          {t(lang, 'demo.banner', { restaurant: restaurantName, studio: STUDIO_NAME })}
+        </div>
+      )
+    }
+    <slot />
+  </body>
+</html>

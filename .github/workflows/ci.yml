@@ -32,8 +32,8 @@ jobs:
         run: pnpm typecheck
       - name: Unit tests
         run: pnpm test
-      - name: Build fixture demo
-        run: pnpm build:fixture
+      - name: Build pilot demo
+        run: pnpm demo:build ozias-pizza
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
       - name: E2E (demo safety + axe)

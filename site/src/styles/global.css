@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+/* Design tokens; templates and brand.json override them (T040). */
+:root {
+  --color-primary: #b3261e;
+  --color-accent: #f2b705;
+  --color-bg: #fffaf3;
+  --color-surface: #ffffff;
+  --color-text: #1f1a17;
+  --color-muted: #5c534d;
+  --color-banner-bg: #1f1a17;
+  --color-banner-text: #fffaf3;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-accent: var(--color-accent);
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-text);
+  --color-muted: var(--color-muted);
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
