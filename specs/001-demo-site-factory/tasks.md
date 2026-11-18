@@ -31,7 +31,8 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T014** `pnpm data:parse`: cache → `menu.json`. Pair FR/EN by `data-item`; prices to cents; detect "from" prices; seed assumed pizza size/topping options; write `review.md` listing the flagged items.
   *Done when:* unit tests pass on all 3 fixtures; ozias-pizza has about 170 items with correct prices.
   *Done 2026-11-18:* 170/124/133 items on the fixtures; all 170 ozias prices cross-checked against the raw HTML.
-- [ ] **T015** Extract offers, cuisine and hours from the JSON-LD into `restaurant.json`.
+- [x] **T015** Extract offers, cuisine and hours from the JSON-LD into `restaurant.json`.
+  *Done 2026-11-18:* runs inside `pnpm data:parse`; also extracts the delivery area (ADR-021); idempotent with `data:import` (ADR-019).
 - [ ] **T016** Propose the 10 pilot restaurants (ADR-009). Once the owner confirms them, download each pilot's logo once through the polite fetcher into `content/restaurants/<slug>/assets/`, with an `assets.json` provenance entry (ADR-006). Check that the JSON-LD `image` field is really a logo before using it. (Formerly T003b, moved by ADR-015.)
 - 🚦 **GATE 3:** show the owner the parsed menus for 3 restaurants, the review report and the pilot list.
 

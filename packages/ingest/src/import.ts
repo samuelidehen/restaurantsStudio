@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { Restaurant, type FieldIssue, type Restaurant as RestaurantT } from '@rdsf/schema';
 import { parseCsvRecords } from './csv.ts';
 import { rowToRestaurant } from './csv-row.ts';
+import { canonicalJson } from './json.ts';
 
 export interface ImportOptions {
   csvPath: string;
@@ -24,7 +25,7 @@ export interface ImportReport {
 }
 
 // Written by JSON-LD enrichment (T015); the import keeps them once enrichment has run (ADR-019).
-const ENRICHED_FIELDS = ['offers', 'cuisine', 'hours', 'enrichedAt'] as const;
+const ENRICHED_FIELDS = ['offers', 'cuisine', 'hours', 'deliveryArea', 'enrichedAt'] as const;
 
 function readExisting(path: string): RestaurantT | undefined {
   if (!existsSync(path)) return undefined;
@@ -32,9 +33,9 @@ function readExisting(path: string): RestaurantT | undefined {
   return parsed.success ? parsed.data : undefined;
 }
 
-/** Same content, ignoring when it was imported. */
+/** Same content, ignoring when it was imported and key order. */
 const sameContent = (a: RestaurantT, b: RestaurantT): boolean =>
-  JSON.stringify({ ...a, importedAt: '' }) === JSON.stringify({ ...b, importedAt: '' });
+  canonicalJson({ ...a, importedAt: '' }) === canonicalJson({ ...b, importedAt: '' });
 
 export function runImport(opts: ImportOptions): ImportReport {
   const report: ImportReport = {

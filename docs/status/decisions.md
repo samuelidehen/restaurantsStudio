@@ -167,3 +167,9 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
 - Context: All 453 rows carry "✓ Free Delivery", and the phrase appears nowhere in the menu pages' visible text. It's a listing label, not a per-restaurant fact. Under ADR-010 every demo would show a $0 fee, and the free-delivery progress bar (US-5 AC3) would never appear.
 - Decision: `features.freeDelivery` is still parsed and stored, but the delivery fee default is $3.99 for everyone (free over $35, ADR-010). A restaurant that really delivers free gets `"deliveryFeeCents": 0` in `brand.json`.
 - Consequences: The pitch review should confirm each pilot's real delivery fee.
+
+## ADR-021: Use each restaurant's published delivery area
+- Date: 2026-11-18 · Status: accepted (agent)
+- Context: The JSON-LD `serviceArea` holds the real delivery zone: a circle (`"10 km"`, sometimes `"3 km km"`) or a polygon of lat/lng points. US-3 AC5 assumed a flat 10 km radius.
+- Decision: Enrichment (T015) stores `deliveryArea` as `{kind: 'circle', radiusKm}` or `{kind: 'polygon', points}`. The delivery check uses it. Without it, or when `brand.json` sets `deliveryRadiusKm`, a radius around `geo` is used (default 10 km).
+- Consequences: `geo.ts` needs point-in-polygon (T021); spec US-3 AC5 is updated. The demo's out-of-zone message matches what the restaurant really serves.

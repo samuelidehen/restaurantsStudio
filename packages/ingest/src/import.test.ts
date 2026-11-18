@@ -171,6 +171,24 @@ describe('runImport', () => {
     expect(after.hours).toEqual(enriched.hours);
   });
 
+  it('leaves an enriched file untouched when nothing changed, whatever its key order', () => {
+    write([row()]);
+    runImport(opts);
+    const file = restaurantFile('ozias-pizza');
+    const { importedAt, ...rest } = readRestaurant('ozias-pizza');
+    // Enrichment appends its fields after importedAt; the import builds them in schema order.
+    writeFileSync(
+      file,
+      JSON.stringify({
+        ...rest,
+        importedAt,
+        deliveryArea: { kind: 'circle', radiusKm: 10 },
+        enrichedAt: '2026-11-18T13:00:00Z',
+      }),
+    );
+    expect(runImport({ ...opts, now: '2026-11-20T00:00:00Z' }).unchanged).toEqual(['ozias-pizza']);
+  });
+
   it('ignores an unreadable existing file and rewrites it', () => {
     write([row()]);
     mkdirSync(join(opts.contentDir, 'ozias-pizza'), { recursive: true });

@@ -122,6 +122,7 @@ Restaurant {
   payment: string[]; offers: Offer[]; cuisine: string[];
   features: { freeDelivery: boolean; cash: boolean; paypal: boolean };  // parsed from the CSV's "✓ …" flags; freeDelivery is unreliable (ADR-020)
   enrichedAt?: string;                         // set by T015; see field ownership, ADR-019
+  deliveryArea?: { kind:'circle'; radiusKm } | { kind:'polygon'; points:{lat;lng}[] }  // JSON-LD serviceArea (ADR-021)
   sourceUrl: string; type: 'standalone'|'multi-location'; importedAt: string;
 }
 Menu {
@@ -137,7 +138,7 @@ Item {
 }
 OptionGroup { id; name:{fr;en}; min; max; source:'scraped'|'assumed'|'manual';
               choices: { id; name:{fr;en}; priceDeltaCents }[] }
-Offer { id; title:{fr;en}; description?:{fr;en}; percentOff?: number }   // refined in T015
+Offer { id; title:{fr;en}; description?:{fr;en}; percentOff?: number; validThrough?: string }  // JSON-LD makesOffer; % read from the text
 Brand { template:'classic'|'modern'|'fresh' = 'classic'; colors?:{primary?;accent?;bg?;text?};
         fonts?:{heading;body}; logo?; hero?; tagline?:{fr;en};
         deliveryFeeCents?; freeDeliveryOverCents?; deliveryRadiusKm?;
@@ -173,7 +174,7 @@ Lead { slug; status: 'not-contacted'|'demo-built'|'pitched'|'follow-up'|'won'|'l
 - `money.ts`: cents ↔ locale strings; FR `15,49 $`, EN `$15.49`.
 - `tax.ts`: QC GST 5% + QST 9.975% on the subtotal after discount; table by province/state.
 - `hours.ts`: open/closed status, next opening, past-midnight closing, America/Toronto timezone, holiday override hook.
-- `geo.ts`: haversine distance → in delivery zone? Address geocoding in the demo uses a small mocked lookup (postal-code centroid) so no API key is needed.
+- `geo.ts`: haversine distance and point-in-polygon → in delivery zone (circle or polygon, ADR-021)? Address geocoding in the demo uses a small mocked lookup (postal-code centroid) so no API key is needed.
 - `cart.ts`: add/remove/qty, option pricing, discount (offer %), delivery fee/threshold, tip, totals. Persisted per slug.
 - `upsell.ts`: choose 3 suggestions from configured sections that are not already in the cart.
 

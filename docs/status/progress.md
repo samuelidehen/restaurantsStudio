@@ -11,7 +11,7 @@
 | Phase | Status | Tasks done | Notes |
 |---|---|---|---|
 | 0 Setup & context | ✅ done | 6/6 | Gate 2 approved |
-| 1 Data pipeline | in progress | 5/7 | T010–T014 done; ozias-pizza parsed (170 items) |
+| 1 Data pipeline | in progress | 6/7 | T010–T015 done; ozias-pizza parsed + enriched |
 | 2 Site core | not started | 0/10 | |
 | 3 Sales & SEO | not started | 0/8 | |
 | 4 Templates | not started | 0/5 | |
@@ -20,7 +20,7 @@
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-_none: next is T015 (JSON-LD enrichment)_
+T016 pilot list (proposal for the owner)
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)

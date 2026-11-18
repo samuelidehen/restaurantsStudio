@@ -55,7 +55,7 @@ As the owner, I can run one command per slug (or a filtered batch) and get a sta
 - AC2: The demo banner, noindex and "no real orders" rules from the constitution §2.1 apply.
 - AC3: FR is the default and EN can be toggled on every page. The URL structure is `/fr/...` and `/en/...`.
 - AC4: Hours come from the data. The site shows an "Open now / Closes at 22:00 / Opens tomorrow 11:00" status in America/Toronto time.
-- AC5: The delivery zone is a radius (default 10 km) around the restaurant's lat/lng. An address outside it shows a helpful message and offers pickup.
+- AC5: The delivery zone is the restaurant's published service area (a radius or a drawn polygon) when the source has one; otherwise a radius around its lat/lng (default 10 km). `brand.json` can override the radius. An address outside the zone shows a helpful message and offers pickup (ADR-021).
 
 ### US-4 Brand it (P1)
 As the owner, I can choose a template and brand tokens (primary colour, accent, font pair, logo, hero image) per restaurant in one config file.

@@ -1,8 +1,10 @@
 // pnpm data:parse <slug…> | --all   → content/restaurants/<slug>/{menu.json, review.md}
+// and enriches restaurant.json from the pages' JSON-LD (T015, ADR-019).
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { Restaurant } from '@rdsf/schema';
+import { enrichRestaurant } from '../enrich.ts';
 import { cacheFile, readCached } from '../fetch-menu.ts';
 import { parseMenu } from '../parse-menu.ts';
 import { formatReview } from '../review.ts';
@@ -33,9 +35,8 @@ for (const slug of slugs) {
     continue;
   }
   try {
-    const restaurant = Restaurant.parse(
-      JSON.parse(readFileSync(join(CONTENT, slug, 'restaurant.json'), 'utf8')),
-    );
+    const restaurantFile = join(CONTENT, slug, 'restaurant.json');
+    const restaurant = Restaurant.parse(JSON.parse(readFileSync(restaurantFile, 'utf8')));
     const { menu, review } = parseMenu({
       slug,
       frHtml,
@@ -45,6 +46,16 @@ for (const slug of slugs) {
     });
     writeFileSync(join(CONTENT, slug, 'menu.json'), `${JSON.stringify(menu, null, 2)}\n`);
     writeFileSync(join(CONTENT, slug, 'review.md'), formatReview(menu, review));
+    const enriched = enrichRestaurant({
+      restaurant,
+      frHtml,
+      enHtml,
+      menu,
+      now: new Date().toISOString(),
+    });
+    if (enriched.enrichedAt !== restaurant.enrichedAt) {
+      writeFileSync(restaurantFile, `${JSON.stringify(enriched, null, 2)}\n`);
+    }
     const count = menu.sections.reduce((n, s) => n + s.items.length, 0);
     console.log(
       `✓ ${slug}: ${String(menu.sections.length)} sections, ${String(count)} items, ${String(review.length)} to review`,
