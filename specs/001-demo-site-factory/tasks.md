@@ -44,7 +44,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T021** [P] `lib/money.ts`, `lib/tax.ts`, `lib/hours.ts`, `lib/geo.ts` with unit tests (incl. past-midnight hours, DST, FR/EN money).
 - [x] **T022** Layout: header, language toggle, sticky mobile Order/Call bar, footer with name/address/phone (NAP), **demo banner**, noindex meta + `_headers`.
 - [x] **T023** Home page sections (plan §7).
-- [ ] **T024** Menu page: category chips + scroll-spy, search, item cards.
+- [x] **T024** Menu page: category chips + scroll-spy, search, item cards.
 - [ ] **T025** `ItemSheet` island: options, quantity, notes, add to cart; accessible dialog.
 - [ ] **T026** `Cart` island + `lib/cart.ts`: persisted per slug; totals with discount, fee, threshold, tip, taxes.
 - [ ] **T027** Checkout: pickup/delivery, `DeliveryCheck` (radius), time slots from hours, tip, summary. Submit goes through the `OrderSubmitter` interface with the `DemoSubmitter` implementation, then shows the confirmation page. The validated `OrderPayload` schema lives in `packages/schema` (FR-PROD-1).

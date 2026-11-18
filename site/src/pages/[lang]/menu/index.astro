@@ -1,0 +1,206 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LOCALES, t, type Lang } from '../../../i18n/i18n';
+import { capitalize, searchKey, sentenceCase, telHref } from '../../../lib/format';
+import { activeOffers } from '../../../lib/home';
+import { formatCents } from '../../../lib/money';
+import { getSite } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const { restaurant, menu } = getSite();
+const money = (cents: number) => formatCents(cents, lang, menu.currency);
+const count = menu.sections.reduce((n, s) => n + s.items.length, 0);
+const deal = activeOffers(restaurant, new Date())[0];
+const searchMessages = {
+  results: t(lang, 'menu.results', { count: '{count}' }),
+  none: t(lang, 'menu.noResults', { query: '{query}' }),
+};
+---
+
+<Base
+  lang={lang}
+  title={t(lang, 'menu.title', { restaurant: restaurant.name })}
+  description={t(lang, 'menu.description', { restaurant: restaurant.name, city: restaurant.address.city, count })}
+>
+  <div class="mx-auto max-w-6xl px-4 pt-8">
+    <h1 class="font-display text-4xl font-bold sm:text-5xl">{t(lang, 'menu.heading')}</h1>
+    {
+      deal && (
+        <p class="mt-3 inline-flex flex-wrap items-baseline gap-x-2 rounded-2xl bg-accent px-4 py-2 text-sm text-[var(--color-ink)]">
+          <strong>{deal.title[lang]}</strong>
+          <span>{t(lang, 'menu.dealNote')}</span>
+        </p>
+      )
+    }
+    <search class="mt-6 block">
+      <label for="menu-search" class="sr-only">{t(lang, 'menu.search')}</label>
+      <div class="relative">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-[var(--color-muted)]" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          id="menu-search"
+          type="search"
+          autocomplete="off"
+          enterkeyhint="search"
+          placeholder={t(lang, 'menu.searchPlaceholder')}
+          class="min-h-12 w-full rounded-full border border-black/15 bg-[var(--color-surface)] pr-4 pl-12 text-base shadow-sm focus:border-primary focus:outline-2 focus:outline-primary"
+          data-messages={JSON.stringify(searchMessages)}
+        />
+      </div>
+      <p id="menu-search-status" class="mt-2 min-h-5 text-sm text-[var(--color-muted)]" role="status" aria-live="polite"></p>
+    </search>
+  </div>
+
+  <nav
+    aria-label={t(lang, 'menu.categories')}
+    class="sticky top-16 z-20 mt-2 border-b border-black/5 bg-[var(--color-bg)]/95 backdrop-blur"
+    data-chips
+  >
+    <ul class="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none]">
+      {
+        menu.sections.map((s) => (
+          <li class="shrink-0">
+            <a
+              href={`#${s.id}`}
+              data-chip={s.id}
+              class="chip inline-flex min-h-10 items-center rounded-full border border-black/15 bg-[var(--color-surface)] px-4 text-sm font-medium whitespace-nowrap"
+            >
+              {sentenceCase(s.name[lang], lang)}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="mx-auto max-w-6xl px-4">
+    {
+      menu.sections.map((s) => (
+        <section id={s.id} aria-labelledby={`${s.id}-title`} class="scroll-mt-32 pt-10" data-section>
+          <h2 id={`${s.id}-title`} class="font-display text-2xl font-bold sm:text-3xl">
+            {sentenceCase(s.name[lang], lang)}
+          </h2>
+          {s.description && <p class="mt-1 text-[var(--color-muted)]">{s.description[lang]}</p>}
+          <ul class="mt-4 grid gap-3 md:grid-cols-2">
+            {s.items.map((item) => (
+              <li
+                id={`item-${item.id}`}
+                class="scroll-mt-32"
+                data-item
+                data-search={searchKey(
+                  `${item.name.fr} ${item.name.en} ${item.description?.fr ?? ''} ${item.description?.en ?? ''} ${s.name.fr} ${s.name.en}`,
+                )}
+              >
+                <article class="flex h-full gap-4 rounded-2xl border border-black/10 bg-[var(--color-surface)] p-4 shadow-sm">
+                  <div class="min-w-0 flex-1">
+                    <h3 class="font-semibold">{capitalize(item.name[lang])}</h3>
+                    {item.description && (
+                      <p class="mt-1 line-clamp-3 text-sm text-[var(--color-muted)]">{item.description[lang]}</p>
+                    )}
+                    {item.tags.length > 0 && (
+                      <p class="mt-2 flex flex-wrap gap-1.5">
+                        {item.tags.map((tag) => (
+                          <span class="rounded-full bg-black/5 px-2 py-0.5 text-xs font-medium">{t(lang, `tag.${tag}`)}</span>
+                        ))}
+                      </p>
+                    )}
+                    <p class="mt-2 font-semibold">
+                      {item.priceCents === null
+                        ? t(lang, 'menu.priceAsk')
+                        : item.priceIsFrom
+                          ? t(lang, 'menu.from', { price: money(item.priceCents) })
+                          : money(item.priceCents)}
+                    </p>
+                  </div>
+                  <div class="flex shrink-0 items-end">
+                    {item.priceCents === null ? (
+                      <a
+                        href={telHref(restaurant.phone)}
+                        class="inline-flex min-h-11 items-center rounded-full border-2 border-current px-4 text-sm font-semibold"
+                      >
+                        {t(lang, 'menu.askToOrder')}
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        data-add-item={item.id}
+                        aria-label={t(lang, 'menu.add', { item: capitalize(item.name[lang]) })}
+                        class="inline-flex size-11 items-center justify-center rounded-full bg-primary text-white shadow hover:brightness-110"
+                      >
+                        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                          <path d="M12 5v14M5 12h14" />
+                        </svg>
+                      </button>
+                    )}
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<script>
+  import { searchKey } from '../../../lib/format';
+
+  // Scroll-spy: highlight the chip of the section at the top of the viewport and keep it in view.
+  const chips = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>('[data-chip]').forEach((c) => chips.set(c.dataset['chip'] ?? '', c));
+  let current: HTMLElement | undefined;
+  const activate = (id: string) => {
+    const chip = chips.get(id);
+    if (!chip || chip === current) return;
+    current?.removeAttribute('aria-current');
+    chip.setAttribute('aria-current', 'true');
+    chip.scrollIntoView({ block: 'nearest', inline: 'center' });
+    current = chip;
+  };
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting) activate(e.target.id);
+    },
+    { rootMargin: '-140px 0px -70% 0px' },
+  );
+  document.querySelectorAll('[data-section]').forEach((s) => observer.observe(s));
+
+  // Search: filter items and hide empty sections; accents and case are ignored.
+  const input = document.querySelector<HTMLInputElement>('#menu-search');
+  const status = document.querySelector('#menu-search-status');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
+  const messages = JSON.parse(input?.dataset['messages'] ?? '{}') as { results: string; none: string };
+  input?.addEventListener('input', () => {
+    const query = searchKey(input.value);
+    const words = query.split(' ').filter(Boolean);
+    let shown = 0;
+    for (const item of items) {
+      const match = words.every((w) => item.dataset['search']?.includes(w));
+      item.hidden = !match;
+      if (match) shown++;
+    }
+    for (const s of sections) s.hidden = !s.querySelector('[data-item]:not([hidden])');
+    if (status) {
+      status.textContent = !query
+        ? ''
+        : shown
+          ? messages.results.replace('{count}', String(shown))
+          : messages.none.replace('{query}', input.value.trim());
+    }
+  });
+</script>
+
+<style>
+  .chip[aria-current='true'] {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+  }
+</style>

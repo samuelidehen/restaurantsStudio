@@ -41,3 +41,16 @@ export const formatDate = (iso: string, lang: Lang): string =>
     dateStyle: 'long',
     timeZone: 'America/Toronto',
   }).format(new Date(iso));
+
+/** Section names arrive as `PIZZAS 2 POUR 1 PRIX` or `les pâtes`; show them in sentence case. */
+export const sentenceCase = (s: string, lang: Lang): string =>
+  capitalize(s.toLocaleLowerCase(lang === 'fr' ? 'fr-CA' : 'en-CA'));
+
+/** Lower-case, accent-free text for search: `Pâtes` and `pates` match. */
+export const searchKey = (s: string): string =>
+  s
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();

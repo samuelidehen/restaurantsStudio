@@ -46,3 +46,13 @@ describe('joinList / formatDate', () => {
     expect(formatDate('2030-03-01T05:00:00-05:00', 'en')).toBe('March 1, 2030');
   });
 });
+
+describe('sentenceCase / searchKey', () => {
+  it('normalizes section names and search text', async () => {
+    const { sentenceCase, searchKey } = await import('./format.ts');
+    expect(sentenceCase('PIZZAS 2 POUR 1 PRIX', 'fr')).toBe('Pizzas 2 pour 1 prix');
+    expect(sentenceCase('les pâtes', 'fr')).toBe('Les pâtes');
+    expect(searchKey('  Pâtes  Spéciales ')).toBe('pates speciales');
+    expect(searchKey('CRÈME BRÛLÉE')).toBe('creme brulee');
+  });
+});
