@@ -1,6 +1,6 @@
 # Implementation Plan 001 — Restaurant Demo Site Factory
 
-- **Status:** Refined 2026-11-18 (T004), awaiting owner approval at 🚦 Gate 2. Stack changes: ADR-017.
+- **Status:** Approved at 🚦 Gate 2 (2026-11-18). Stack changes: ADR-017.
 - **Spec:** `./spec.md` · **Tasks:** `./tasks.md` · **Decisions:** `../../docs/status/decisions.md`
 
 ## 1. Architecture overview

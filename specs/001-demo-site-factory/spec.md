@@ -1,6 +1,6 @@
 # Feature Spec 001 — Restaurant Demo Site Factory
 
-- **Status:** Draft → awaiting owner approval (Gate 1)
+- **Status:** Approved (Gate 2, 2026-11-18)
 - **Owner:** Samuel Haven (Haven Studios)
 - **Last updated:** 2026-11-18
 - **Related:** `../constitution.md`, `./plan.md`, `./tasks.md`
@@ -125,7 +125,7 @@ Deferred (owner: Samuel Haven):
 - The site domain, canonical URL and analytics are config values, so promoting a site to a live domain is a config change.
 
 ## 8. Review checklist (Gate 1)
-- [ ] Stories and acceptance criteria are testable
-- [ ] No tech choices leaked into this file
-- [ ] Open questions answered or deferred with an owner
-- [ ] Owner approved: ______ (date)
+- [x] Stories and acceptance criteria are testable
+- [x] No tech choices leaked into this file
+- [x] Open questions answered or deferred with an owner
+- [x] Owner approved: Samuel Haven (2026-11-18, Gate 2)

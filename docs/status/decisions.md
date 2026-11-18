@@ -138,7 +138,7 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
 - Consequences: Covered by T029.
 
 ## ADR-017: Stack refinements at Gate 2
-- Date: 2026-11-18 · Status: proposed (owner approves at Gate 2)
+- Date: 2026-11-18 · Status: accepted (owner approved at Gate 2, 2026-11-18)
 - Context: T004 pinned versions and re-checked the proposed stack.
 - Decision:
   - **TypeScript 6.0.3, not 7.x.** TypeScript 7 is out, but `typescript-eslint` 8.73 supports only TypeScript < 6.1. Revisit when it supports 7.

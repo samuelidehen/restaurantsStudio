@@ -19,10 +19,10 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T005** Tooling: TypeScript strict, ESLint, Prettier, Vitest, Playwright, lint-staged + simple-git-hooks.
 - [x] **T006** CI (GitHub Actions): install → lint → typecheck → unit → build fixture demo → e2e → Lighthouse CI budgets.
   *Done when:* CI is green on an empty demo.
-- 🚦 **GATE 2:** owner approves the spec and plan, with tooling and CI green (ADR-015). Do not start Phase 1 before approval.
+- 🚦 **GATE 2:** owner approves the spec and plan, with tooling and CI green (ADR-015). ✅ Approved 2026-11-18.
 
 ## Phase 1 — Data pipeline
-- [ ] **T010** `packages/schema`: Zod schemas from plan §4, with inferred types exported.
+- [~] **T010** `packages/schema`: Zod schemas from plan §4, with inferred types exported.
 - [ ] **T011** [P] Save fixtures: `ozias-pizza` (pizza), one Indian and one sushi restaurant, FR + EN HTML → `tests/fixtures/`.
 - [ ] **T012** `pnpm import`: CSV → `content/restaurants/<slug>/restaurant.json`. Idempotent; never touches `brand.json`; prints a validation report.
   *Done when:* 308 Québec standalone restaurants are imported (ADR-011); the report lists any invalid rows; `✓` flags are split out of `menu_categories`.
