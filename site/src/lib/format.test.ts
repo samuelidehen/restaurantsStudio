@@ -35,3 +35,14 @@ describe('telHref', () => {
     expect(telHref('(450) 446-0909')).toBe('tel:+14504460909');
   });
 });
+
+describe('joinList / formatDate', () => {
+  it('joins lists and formats dates per language', async () => {
+    const { joinList, formatDate, capitalize } = await import('./format.ts');
+    expect(joinList(['pizza', 'poutine', 'pâtes'], 'fr')).toBe('pizza, poutine et pâtes');
+    expect(joinList(['pizza', 'poutine', 'pasta'], 'en')).toBe('pizza, poutine and pasta');
+    expect(capitalize('pizza')).toBe('Pizza');
+    expect(formatDate('2030-03-01T05:00:00-05:00', 'fr')).toBe('1 mars 2030');
+    expect(formatDate('2030-03-01T05:00:00-05:00', 'en')).toBe('March 1, 2030');
+  });
+});

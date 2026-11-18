@@ -25,6 +25,9 @@ export function t(
   });
 }
 
+/** Narrows a computed key, e.g. `cuisine.${tag}`, to one the catalogs define. */
+export const isMessageKey = (key: string): key is MessageKey => Object.hasOwn(fr, key);
+
 export const otherLang = (lang: Lang): Lang => (lang === 'fr' ? 'en' : 'fr');
 
 /** `/fr/menu/` → `/en/menu/`, keeping the site base (the demo's `/<slug>-<token>/`). */

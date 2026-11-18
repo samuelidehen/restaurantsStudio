@@ -47,3 +47,12 @@ describe('paths', () => {
     expect(pageHref('/', 'fr', '/catering/')).toBe('/fr/catering/');
   });
 });
+
+describe('isMessageKey', () => {
+  it('accepts catalog keys only', async () => {
+    const { isMessageKey } = await import('./i18n.ts');
+    expect(isMessageKey('cuisine.pizza')).toBe(true);
+    expect(isMessageKey('cuisine.klingon')).toBe(false);
+    expect(isMessageKey('toString')).toBe(false);
+  });
+});

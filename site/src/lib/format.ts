@@ -28,3 +28,16 @@ export function weeklyHours(
 
 /** `(450) 446-0909` → `tel:+14504460909`. */
 export const telHref = (phone: string): string => `tel:+1${phone.replace(/\D/g, '').slice(-10)}`;
+
+/** `['pizza', 'greek food', 'poutine']` → `pizza, greek food and poutine` (FR: `… et …`). */
+export const joinList = (items: string[], lang: Lang): string =>
+  new Intl.ListFormat(lang === 'fr' ? 'fr-CA' : 'en-CA', { type: 'conjunction' }).format(items);
+
+export const capitalize = (s: string): string => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+
+/** A date in Montréal time: `1 mars 2030` / `March 1, 2030`. */
+export const formatDate = (iso: string, lang: Lang): string =>
+  new Intl.DateTimeFormat(lang === 'fr' ? 'fr-CA' : 'en-CA', {
+    dateStyle: 'long',
+    timeZone: 'America/Toronto',
+  }).format(new Date(iso));

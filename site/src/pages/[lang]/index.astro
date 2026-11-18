@@ -1,7 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
 import OpenStatus from '../../components/OpenStatus.astro';
-import { LOCALES, pageHref, t, type Lang } from '../../i18n/i18n';
+import { isMessageKey, LOCALES, pageHref, t, type Lang } from '../../i18n/i18n';
+import { capitalize, formatDate, joinList, telHref, weeklyHours } from '../../lib/format';
+import { deliveryZone } from '../../lib/geo';
+import {
+  activeOffers,
+  bestSellers,
+  deliveryTerms,
+  directionsHref,
+  reviewsHref,
+  teaserSections,
+} from '../../lib/home';
+import { formatCents } from '../../lib/money';
 import { getSite } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -9,7 +21,39 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-const { restaurant } = getSite();
+const { restaurant, menu, brand } = getSite();
+const base = import.meta.env.BASE_URL;
+const menuHref = pageHref(base, lang, 'menu');
+const money = (cents: number) => formatCents(cents, lang, menu.currency);
+
+const cuisines = restaurant.cuisine
+  .map((c) => `cuisine.${c}`)
+  .filter(isMessageKey)
+  .slice(0, 3)
+  .map((k) => t(lang, k));
+const lead = brand.tagline?.[lang] ??
+  (cuisines.length
+    ? t(lang, 'home.heroLead', { cuisines: capitalize(joinList(cuisines, lang)), city: restaurant.address.city })
+    : t(lang, 'home.heroLeadPlain', { city: restaurant.address.city }));
+
+const offers = activeOffers(restaurant, new Date());
+const featured = bestSellers(menu, brand);
+const sections = teaserSections(menu);
+const terms = deliveryTerms(brand);
+const zone = deliveryZone(restaurant, brand);
+const km = zone.kind === 'circle' ? zone.radiusKm : undefined;
+const why = [
+  { title: t(lang, 'home.why1Title'), text: t(lang, 'home.why1') },
+  {
+    title: t(lang, 'home.why2Title'),
+    text: t(lang, 'home.why2', {
+      fee: money(terms.feeCents),
+      km: km ?? 10,
+      threshold: money(terms.freeOverCents),
+    }),
+  },
+  { title: t(lang, 'home.why3Title'), text: t(lang, 'home.why3', { restaurant: restaurant.name }) },
+];
 ---
 
 <Base
@@ -17,14 +61,200 @@ const { restaurant } = getSite();
   title={t(lang, 'home.title', { restaurant: restaurant.name })}
   description={t(lang, 'home.description', { restaurant: restaurant.name, city: restaurant.address.city })}
 >
-  <section class="mx-auto max-w-6xl px-4 py-12">
-    <OpenStatus lang={lang} />
-    <h1 class="mt-3 font-display text-4xl font-bold sm:text-6xl">{restaurant.name}</h1>
-    <a
-      class="mt-6 inline-flex min-h-12 items-center rounded-full bg-primary px-6 font-semibold text-white"
-      href={pageHref(import.meta.env.BASE_URL, lang, 'menu')}
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-[var(--color-ink)] text-[#fffaf3]">
+    <div
+      aria-hidden="true"
+      class="absolute -top-32 -right-32 size-96 rounded-full bg-primary opacity-60 blur-3xl"
     >
-      {t(lang, 'cta.order')}
-    </a>
+    </div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:py-20 md:grid-cols-[1fr_auto]">
+      <div>
+        <OpenStatus lang={lang} class="rounded-full bg-[#fffaf3] px-3 py-1" />
+        <h1 class="mt-4 font-display text-5xl leading-[1.05] font-bold tracking-tight text-balance sm:text-7xl">
+          {restaurant.name}
+        </h1>
+        <p class="mt-4 max-w-xl text-lg text-[#fffaf3]/85 sm:text-xl">{lead}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href={menuHref}
+            class="inline-flex min-h-12 items-center rounded-full bg-primary px-7 text-lg font-semibold text-white shadow-lg hover:brightness-110"
+          >
+            {t(lang, 'cta.order')}
+          </a>
+          <a
+            href={telHref(restaurant.phone)}
+            class="inline-flex min-h-12 items-center rounded-full border-2 border-[#fffaf3]/70 px-6 text-lg font-semibold"
+            aria-label={t(lang, 'cta.callNumber', { phone: restaurant.phone })}
+          >
+            {restaurant.phone}
+          </a>
+        </div>
+      </div>
+      <div class="hidden rounded-3xl bg-[#fffaf3] p-6 shadow-2xl md:block">
+        <Logo lang={lang} size={200} class="h-[200px] w-auto" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Deal strip -->
+  {
+    offers.length > 0 && (
+      <section aria-labelledby="deals" class="bg-accent text-[var(--color-ink)]">
+        <h2 id="deals" class="sr-only">{t(lang, 'home.dealsTitle')}</h2>
+        <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:flex-row sm:items-center sm:gap-8">
+          {offers.map((o) => (
+            <li class="flex flex-wrap items-baseline gap-x-3">
+              <a href={menuHref} class="text-lg font-bold underline-offset-4 hover:underline">
+                {o.title[lang]}
+              </a>
+              {o.validThrough && (
+                <span class="text-sm">{t(lang, 'home.dealValid', { date: formatDate(o.validThrough, lang) })}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <!-- Best-sellers -->
+  {
+    featured.length > 0 && (
+      <section aria-labelledby="best" class="mx-auto max-w-6xl px-4 pt-14">
+        <h2 id="best" class="font-display text-3xl font-bold sm:text-4xl">
+          {t(lang, 'home.bestTitle')}
+        </h2>
+        <ul class="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:thin]">
+          {featured.map(({ item }) => (
+            <li class="w-64 shrink-0 snap-start">
+              <a
+                href={`${menuHref}#item-${item.id}`}
+                class="flex h-full flex-col rounded-2xl border border-black/10 bg-[var(--color-surface)] p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <h3 class="font-display text-xl font-semibold">{item.name[lang]}</h3>
+                {item.description && (
+                  <p class="mt-2 line-clamp-3 text-sm text-[var(--color-muted)]">{item.description[lang]}</p>
+                )}
+                <p class="mt-auto flex items-center justify-between pt-4 font-semibold">
+                  <span>
+                    {item.priceCents !== null &&
+                      (item.priceIsFrom
+                        ? t(lang, 'home.from', { price: money(item.priceCents) })
+                        : money(item.priceCents))}
+                  </span>
+                  <span class="rounded-full bg-primary px-3 py-1 text-sm text-white">{t(lang, 'home.add')}</span>
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <!-- Why order direct -->
+  <section aria-labelledby="why" class="mx-auto max-w-6xl px-4 pt-14">
+    <h2 id="why" class="font-display text-3xl font-bold sm:text-4xl">{t(lang, 'home.whyTitle')}</h2>
+    <ol class="mt-6 grid gap-4 md:grid-cols-3">
+      {
+        why.map((w, i) => (
+          <li class="rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-black/5">
+            <span aria-hidden="true" class="font-display text-4xl font-bold text-primary">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-2 text-lg font-semibold">{w.title}</h3>
+            <p class="mt-1 text-[var(--color-muted)]">{w.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Menu teaser -->
+  <section aria-labelledby="menu-teaser" class="mx-auto max-w-6xl px-4 pt-14">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="menu-teaser" class="font-display text-3xl font-bold sm:text-4xl">{t(lang, 'home.menuTitle')}</h2>
+      <a href={menuHref} class="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+        {t(lang, 'home.menuAll')}
+      </a>
+    </div>
+    <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {
+        sections.map((s) => (
+          <li>
+            <a
+              href={`${menuHref}#${s.id}`}
+              class="flex min-h-20 flex-col justify-between rounded-xl border border-black/10 bg-[var(--color-surface)] p-4 hover:border-primary"
+            >
+              <span class="font-semibold first-letter:uppercase">{s.name[lang].toLocaleLowerCase(lang)}</span>
+              <span class="text-sm text-[var(--color-muted)]">{t(lang, 'home.menuCount', { count: s.items.length })}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Hours, map and delivery area -->
+  <section aria-labelledby="visit" class="mx-auto max-w-6xl px-4 pt-14">
+    <h2 id="visit" class="font-display text-3xl font-bold sm:text-4xl">{t(lang, 'home.visitTitle')}</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      <div class="rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-black/5">
+        <OpenStatus lang={lang} />
+        <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
+          {
+            weeklyHours(restaurant.hours, lang).map(({ day, ranges }) => (
+              <>
+                <dt class="capitalize">{t(lang, `day.${day}`)}</dt>
+                <dd class="text-[var(--color-muted)]">{ranges.length ? ranges.join(', ') : t(lang, 'hours.closed')}</dd>
+              </>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="flex flex-col justify-between gap-4 rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-black/5">
+        <div class="flex items-start gap-4">
+          <svg aria-hidden="true" viewBox="0 0 120 120" class="size-24 shrink-0">
+            <circle cx="60" cy="60" r="56" fill="var(--color-primary)" opacity="0.12"></circle>
+            <circle cx="60" cy="60" r="56" fill="none" stroke="var(--color-primary)" stroke-dasharray="6 6" stroke-width="2"></circle>
+            <circle cx="60" cy="60" r="7" fill="var(--color-primary)"></circle>
+          </svg>
+          <div>
+            <p class="font-semibold">
+              {km === undefined ? t(lang, 'home.deliveryAreaPolygon') : t(lang, 'home.deliveryArea', { km })}
+            </p>
+            <address class="mt-2 text-[var(--color-muted)] not-italic">
+              {restaurant.address.street}<br />
+              {restaurant.address.city}, {restaurant.address.province} {restaurant.address.postal}
+            </address>
+          </div>
+        </div>
+        <a
+          href={directionsHref(restaurant)}
+          rel="noopener"
+          target="_blank"
+          class="inline-flex min-h-11 items-center self-start rounded-full border-2 border-current px-5 font-semibold"
+        >
+          {t(lang, 'home.directions')}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews call-out -->
+  <section aria-labelledby="reviews" class="mx-auto max-w-6xl px-4 pt-14">
+    <div class="rounded-3xl bg-primary px-6 py-10 text-white sm:px-12">
+      <h2 id="reviews" class="font-display text-3xl font-bold">{t(lang, 'home.reviewsTitle')}</h2>
+      <p class="mt-2 max-w-2xl text-white/90">{t(lang, 'home.reviewsText')}</p>
+      <a
+        href={reviewsHref(restaurant)}
+        rel="noopener"
+        target="_blank"
+        class="mt-6 inline-flex min-h-11 items-center rounded-full bg-white px-5 font-semibold text-[var(--color-ink)]"
+      >
+        {t(lang, 'home.reviewsCta')}
+      </a>
+    </div>
   </section>
 </Base>
