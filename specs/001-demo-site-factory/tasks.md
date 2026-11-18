@@ -63,7 +63,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T037** OG image generation per restaurant.
 
 ## Phase 4 — Templates & branding
-- [ ] **T040** Token system: CSS variables from `brand.json`; contrast guard (auto-adjusts to AA).
+- [x] **T040** Token system: CSS variables from `brand.json`; contrast guard (auto-adjusts to AA).
 - [ ] **T041** [P] *Modern Bold* template.
 - [ ] **T042** [P] *Fresh Market* template.
 - [ ] **T043** Logo colour extraction → palette when no colours are set.

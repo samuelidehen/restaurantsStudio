@@ -14,13 +14,13 @@
 | 1 Data pipeline | ✅ done | 8/8 | Gate 3 ✅ |
 | 2 Site core | done ✅ | 10/10 | Gate 4 approved (ADR-024) |
 | 3 Sales & SEO | ✅ done | 8/8 | T030–T037 (ADR-025) |
-| 4 Templates | not started | 0/5 | |
+| 4 Templates | in progress | 1/5 | T040 |
 | 5 Pitch kit | not started | 0/5 | |
 | 6 Batch & deploy | not started | 0/3 | |
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T040 token system + contrast guard
+T041 Modern Bold template
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)

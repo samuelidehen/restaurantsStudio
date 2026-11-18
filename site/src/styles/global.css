@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Design tokens; templates and brand.json override them (T040). */
+/* Design tokens: the classic defaults. Base.astro overrides them per restaurant (lib/tokens.ts, T040). */
 :root {
   --color-primary: #b3261e;
   --color-accent: #f2b705;

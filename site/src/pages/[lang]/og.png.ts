@@ -8,6 +8,7 @@ import { cuisineNames } from '../../lib/copy';
 import { capitalize } from '../../lib/format';
 import { activeOffers, checkoutOffer } from '../../lib/home';
 import { LOGO_BOX, OG_SIZE, ogSvg } from '../../lib/og';
+import { resolvePalette } from '../../lib/tokens';
 import { logoPath } from '../../lib/data';
 import { getSite } from '../../lib/site';
 
@@ -44,10 +45,7 @@ export const GET: APIRoute = async ({ params }) => {
     cta: t(lang, 'og.cta'),
     offer: offerLine(),
     footnote: config.mode === 'demo' ? t(lang, 'og.demo', { studio: STUDIO_NAME }) : undefined,
-    colors: {
-      primary: brand.colors?.primary ?? '#b3261e',
-      accent: brand.colors?.accent ?? '#f2b705',
-    },
+    colors: resolvePalette(brand),
     logo: logo ? `data:image/png;base64,${logo.toString('base64')}` : undefined,
   });
   const png = await sharp(Buffer.from(svg)).resize(OG_SIZE.width, OG_SIZE.height).png().toBuffer();
