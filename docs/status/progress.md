@@ -5,13 +5,13 @@
 **Active spec:** 001-demo-site-factory
 **Current phase:** 1 — Data pipeline
 **Next gate:** 🚦 Gate 3 (parsed menus for 3 restaurants + review report + pilot list). Gate 2 ✅ approved 2026-11-18.
-**Last updated:** 2026-11-18 (T010 done: `@rdsf/schema`, 18 schema tests)
+**Last updated:** 2026-11-18 (T011 done: 6 scrubbed menu fixtures)
 
 ## Snapshot
 | Phase | Status | Tasks done | Notes |
 |---|---|---|---|
 | 0 Setup & context | ✅ done | 6/6 | Gate 2 approved |
-| 1 Data pipeline | in progress | 1/7 | T010 done |
+| 1 Data pipeline | in progress | 2/7 | T010–T011 done |
 | 2 Site core | not started | 0/10 | |
 | 3 Sales & SEO | not started | 0/8 | |
 | 4 Templates | not started | 0/5 | |
@@ -20,7 +20,7 @@
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-_none: next is T011 (fixtures)_
+_none: next is T012 (`pnpm import`)_
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)

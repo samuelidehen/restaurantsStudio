@@ -30,6 +30,7 @@ pnpm typecheck         # tsc --noEmit, strict
 pnpm test              # vitest (unit)
 pnpm format            # prettier --write
 pnpm build:fixture     # CI "empty demo" → dist/empty-demo/ (until T020)
+pnpm fixtures:scrub    # redact keys/tokens from tests/fixtures/menus/*.html before committing
 pnpm e2e               # playwright (serves dist/ with _headers applied)
 pnpm lhci              # Lighthouse CI budgets (constitution §5)
 ```

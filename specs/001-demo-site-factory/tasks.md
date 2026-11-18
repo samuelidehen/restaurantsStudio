@@ -23,7 +23,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 
 ## Phase 1 — Data pipeline
 - [x] **T010** `packages/schema`: Zod schemas from plan §4, with inferred types exported.
-- [ ] **T011** [P] Save fixtures: `ozias-pizza` (pizza), one Indian and one sushi restaurant, FR + EN HTML → `tests/fixtures/`.
+- [x] **T011** [P] Save fixtures: `ozias-pizza` (pizza), one Indian and one sushi restaurant, FR + EN HTML → `tests/fixtures/`.
 - [ ] **T012** `pnpm import`: CSV → `content/restaurants/<slug>/restaurant.json`. Idempotent; never touches `brand.json`; prints a validation report.
   *Done when:* 308 Québec standalone restaurants are imported (ADR-011); the report lists any invalid rows; `✓` flags are split out of `menu_categories`.
 - [ ] **T013** `pnpm fetch`: polite fetcher (1 req/s, retries with backoff, cache, generic UA, robots check).

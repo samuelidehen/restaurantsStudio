@@ -156,7 +156,11 @@ Lead { slug; status: 'not-contacted'|'demo-built'|'pitched'|'follow-up'|'won'|'l
 - `<meta name="keywords">` lists the section names, which is useful as a cross-check.
 - Pair FR and EN by `data-item`.
 - `sitemap.xml` → per-restaurant sitemaps (one per slug). This is how the CSV was built.
-- Fixtures: save 3 real pages (pizzeria, Indian, sushi) to `tests/fixtures/` and write parser tests against them first.
+- Fixtures (T011, verified 2026-11-18): `tests/fixtures/menus/{ozias-pizza,nouveau-delhi,yama-sushi}.{fr,en}.html`; 170 / 124 / 133 items; FR and EN `data-item` sets are identical. See its README.
+- Item elements carry extra classes: `<div class="col-md-4 menu-item border-bottom border-right" data-section data-item>`. Select with `.menu-item[data-item]`, not by the exact class string.
+- JSON-LD `makesOffer` is a **single object** when present (not an array) and is absent when there is no deal: `{ name, description, validFrom, validThrough, … }`. The 10% value lives only in the text ("10% de réduction…"), so `percentOff` is parsed from the name (T015).
+- JSON-LD `image` points to `cdn.restomenu.com/web/img/place/<id>/<hash>.png`, probably the logo; T016 confirms it before use.
+- Pages embed a Google Maps key, session token, CSRF token and analytics ID. Fixtures are scrubbed (`pnpm fixtures:scrub`); the `.cache/` copies are gitignored.
 
 ## 6. Key logic modules (pure and unit-tested)
 - `money.ts`: cents ↔ locale strings; FR `15,49 $`, EN `$15.49`.

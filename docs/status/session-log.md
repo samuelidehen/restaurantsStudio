@@ -58,3 +58,10 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Verified: lint, typecheck, unit 20/20 (incl. slug/file/field error message)
 - Decisions: none new (plan §4 refined, no stack change)
 - Next: T011 (save FR+EN fixtures: ozias-pizza + one Indian + one sushi, QC)
+
+## 2026-11-18 — T011 fixtures
+- Tasks: T011 [x]
+- Changed: `tests/fixtures/menus/` (ozias-pizza, nouveau-delhi, yama-sushi × FR/EN + README); `scripts/lib/scrub.ts`, `scripts/scrub-fixtures.ts` (`pnpm fixtures:scrub`); `tests/unit/scrub.test.ts`; plan §5 parsing notes
+- Verified: robots.txt allows all; 6 pages HTTP 200, 2 s apart; 170/124/133 items, FR/EN ids identical; unit 23/23, lint, typecheck
+- Decisions: none (Indian = nouveau-delhi, sushi = yama-sushi, as delegated by the owner)
+- Next: T012 (`pnpm import`)
