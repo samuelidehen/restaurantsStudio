@@ -12,7 +12,7 @@
 |---|---|---|---|
 | 0 Setup & context | ✅ done | 6/6 | Gate 2 approved |
 | 1 Data pipeline | ✅ done | 8/8 | Gate 3 ✅ |
-| 2 Site core | in progress | 1/10 | T020 scaffold |
+| 2 Site core | in progress | 2/10 | T020–T021 |
 | 3 Sales & SEO | not started | 0/8 | |
 | 4 Templates | not started | 0/5 | |
 | 5 Pitch kit | not started | 0/5 | |
@@ -20,7 +20,7 @@
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T021 money/tax/hours/geo
+T022 layout
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)

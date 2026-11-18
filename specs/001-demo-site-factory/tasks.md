@@ -41,7 +41,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 
 ## Phase 2 — Site core (Classic template)
 - [x] **T020** Astro app scaffold, i18n routing (`/fr` default, `/en`), build parameterized by `SLUG` env.
-- [ ] **T021** [P] `lib/money.ts`, `lib/tax.ts`, `lib/hours.ts`, `lib/geo.ts` with unit tests (incl. past-midnight hours, DST, FR/EN money).
+- [x] **T021** [P] `lib/money.ts`, `lib/tax.ts`, `lib/hours.ts`, `lib/geo.ts` with unit tests (incl. past-midnight hours, DST, FR/EN money).
 - [ ] **T022** Layout: header, language toggle, sticky mobile Order/Call bar, footer with name/address/phone (NAP), **demo banner**, noindex meta + `_headers`.
 - [ ] **T023** Home page sections (plan §7).
 - [ ] **T024** Menu page: category chips + scroll-spy, search, item cards.
