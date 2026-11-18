@@ -79,3 +79,11 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - T020: Astro scaffold, FR/EN routing, `demo:build` with stable tokens; CI, e2e and Lighthouse now run on the real ozias-pizza build. First CI run failed Lighthouse (favicon 404 → BP 0.96; SEO 0.71 from the placeholder page) — fixed in T022.
 - T021: money/tax/hours/geo with tests (DST, past-midnight, polygons).
 - T022: layout (header, language switch, sticky Order/Call bar, footer with address/hours/payment, live open status in Montréal time, demo banner). Logo at 1x/2x/3x densities. Local Lighthouse 100/100/100/100; 11 e2e and 130 unit tests pass.
+
+## 2026-11-18: T023–T029 (Phase 2 complete) → 🚦 Gate 4
+- T023 home, T024 menu (chips, scroll-spy, search), T025 item sheet (native modal dialog), T026 cart + totals engine, T027 checkout (`OrderSubmitter`/`DemoSubmitter`, `OrderPayload` schema, FSA zone check, time slots), T028 about/catering/privacy/terms, T029 end-to-end flows.
+- Decisions: ADR-023 (postal-code zone check, prep times 20/45 min, PII-free confirmation via sessionStorage). Totals rules recorded in plan §6. `serve-dist.ts` now gzips like Cloudflare.
+- Found by T029: an unknown FSA far away (H3A) was accepted for delivery; fixed with a postal-district estimate (ADR-023 updated).
+- Checks: 186 unit, 76 e2e (axe on 18 pages, no non-GET or third-party requests, no customer data in storage), Lighthouse 99–100 on home/menu/cart/checkout/about/privacy. JS gz: home 2 KB, menu 34 KB, checkout 53 KB.
+- Owner to review before launch: privacy/terms wording is a template (Law 25 essentials), not legal advice; prep times; the assumed pizza sizes/toppings (+3/+6/+9 $, extras 1,50–2,00 $).
+- Next: Gate 4. After approval, Phase 3 (T030 upsell…).

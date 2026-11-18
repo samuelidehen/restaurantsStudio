@@ -11,7 +11,7 @@ import {
   type CheckoutForm,
 } from '../lib/checkout';
 import { confirmationKey, toConfirmation } from '../lib/confirmation';
-import { checkPostal } from '../lib/delivery-check';
+import { checkPostal, type Lookup } from '../lib/delivery-check';
 import { formatTime } from '../lib/format';
 import type { DeliveryZone, LatLng } from '../lib/geo';
 import { formatCents } from '../lib/money';
@@ -96,7 +96,7 @@ interface Props {
   hours: HoursInterval[];
   zone: DeliveryZone;
   origin: LatLng;
-  centroids: Record<string, LatLng>;
+  lookup: Lookup;
   links: { menu: string; cart: string; confirmation: string; terms: string; privacy: string };
 }
 
@@ -139,7 +139,7 @@ export default function Checkout(props: Props) {
     if (!valid) setForm((f) => ({ ...f, when: plan.asap ? 'asap' : '' }));
   }, [plan, ready]);
 
-  const delivery = checkPostal(form.postal, props.zone, props.origin, props.centroids);
+  const delivery = checkPostal(form.postal, props.zone, props.origin, props.lookup);
   const totals = computeTotals({ lines, fulfilment, ...pricing, tip: form.tip });
   const errors = submitted ? validateCheckout(form, { fulfilment, delivery }) : {};
   const errorCount = Object.keys(errors).length;

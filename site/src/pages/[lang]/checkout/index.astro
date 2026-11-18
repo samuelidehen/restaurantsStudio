@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Checkout, { CHECKOUT_KEYS, type CheckoutMessages } from '../../../islands/Checkout';
 import fsaCentroids from '../../../data/fsa-centroids.json';
 import { LOCALES, pageHref, t, templates, type Lang } from '../../../i18n/i18n';
-import { nearbyCentroids } from '../../../lib/delivery-check';
+import { buildLookup, zoneReachKm } from '../../../lib/delivery-check';
 import { WEEKDAYS } from '../../../lib/format';
 import { deliveryZone } from '../../../lib/geo';
 import { getSite } from '../../../lib/site';
@@ -17,8 +17,8 @@ const lang = Astro.params.lang as Lang;
 const { restaurant, menu, brand } = getSite();
 const base = import.meta.env.BASE_URL;
 const zone = deliveryZone(restaurant, brand);
-// Centroids far outside the zone can only ever answer "out", so a generous radius is enough.
-const reach = zone.kind === 'circle' ? zone.radiusKm + 25 : 60;
+// FSAs far outside the zone can only ever answer "out"; the district averages cover those.
+const reach = zoneReachKm(zone, restaurant.geo) + 25;
 const messages: CheckoutMessages = {
   ...templates(lang, 'checkout.', CHECKOUT_KEYS),
   modeDelivery: t(lang, 'cart.delivery'),
@@ -58,7 +58,7 @@ const messages: CheckoutMessages = {
       hours={restaurant.hours}
       zone={zone}
       origin={restaurant.geo}
-      centroids={nearbyCentroids(fsaCentroids, restaurant.geo, reach)}
+      lookup={buildLookup(fsaCentroids, restaurant.geo, reach)}
       links={{
         menu: pageHref(base, lang, 'menu'),
         cart: pageHref(base, lang, 'cart'),
