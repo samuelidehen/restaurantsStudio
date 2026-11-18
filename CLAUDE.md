@@ -1,0 +1,63 @@
+# CLAUDE.md — Restaurant Demo Site Factory
+
+## What this project is
+A factory that turns public restaurant data (name, address, hours, menu) into fast, bilingual (FR default, EN) **concept websites with a full ordering flow**. They are used to pitch standalone restaurants, mostly pizzerias in Greater Montréal, on owning their direct online ordering. The demos are private and noindexed, and **never take real orders**.
+
+## Read these first, every session (in order)
+1. `specs/constitution.md`: the non-negotiable rules (demo safety, Quebec-first, quality budgets).
+2. `docs/status/progress.md`: where we are and what's blocked.
+3. The tail of `docs/status/session-log.md`: what happened last time and what's next.
+4. The active spec folder: `specs/001-demo-site-factory/{spec,plan,tasks}.md`.
+5. `docs/status/decisions.md` when touching architecture.
+
+## Spec-Driven Development workflow (mandatory)
+- **Spec → Plan → Tasks → Implement → Verify → Record.** Do not write code for anything that isn't a task in `tasks.md`.
+- Before starting a task: mark it `[~]` in `tasks.md`.
+- After finishing it: verify its *Done when*, mark it `[x]`, update `docs/status/progress.md`, and commit as `T0xx: <summary>`.
+- **🚦 Gates:** when you reach one, stop. Summarize what was built and what the owner should check, list the open questions, and wait for approval.
+- New requirement or scope change? Update `spec.md` first, then `plan.md`, then `tasks.md`, then code. Record the reason as an ADR.
+- Ambiguity → add `[NEEDS CLARIFICATION: …]` and ask; don't guess.
+- A tech decision that changes the plan → add an ADR in `docs/status/decisions.md`.
+- End of every session: append an entry to `docs/status/session-log.md` (template inside) and refresh `progress.md`.
+- Keep this file current: if a command, path or convention changes, update it here.
+
+## Commands
+_(Fill in as they are implemented in Phase 0–6; see plan §9.)_
+```
+pnpm install
+pnpm import            # CSV → content/restaurants/*/restaurant.json
+pnpm fetch <slug>      # polite fetch of FR+EN menu HTML into .cache/
+pnpm parse <slug>      # → menu.json + review.md
+pnpm demo <slug>       # full pipeline + build one demo
+pnpm dev <slug>        # dev server for one restaurant
+pnpm test              # vitest
+pnpm e2e               # playwright
+pnpm qa <slug>         # lighthouse + axe + e2e against a built demo
+pnpm status            # progress + leads summary
+```
+
+## Environment
+- Node v26.13.1 (no corepack), npm 11.20.0, pnpm 12.21.0, all in `/usr/local/bin`
+- Git remote: `https://github.com/samuelidehen/restaurantsStudio` (must be **private**; check before any push). GitHub CLI `gh` 2.105.0 is signed in as `samuelidehen`; use it for repo and CI tasks.
+- Hosting: Cloudflare Pages (ADR-007)
+
+## Key paths
+- Restaurant list: `restomenu_restaurants.csv` (moves to `data/raw/` in T002)
+- Per-restaurant data: `content/restaurants/<slug>/` (`brand.json` is **manual: never overwrite it**)
+- Schemas: `packages/schema` (single source of truth for types)
+- Site: `site/` (Astro). Templates in `site/src/templates/`, islands in `site/src/islands/`
+
+## Hard rules (summary of the constitution)
+- `DEMO_MODE` defaults to true: banner + noindex + no real submit. Never weaken this without an owner-approved ADR.
+- FR is the default locale; every UI string goes through i18n catalogs; no hard-coded copy.
+- Money is in integer cents; QC taxes are GST 5% + QST 9.975%; timezone is America/Toronto.
+- Scraping: ≤ 1 req/s, cache first, generic UA, public pages only.
+- Real names and logos are allowed (owner-licensed, ADR-006). Download logos once and never hot-link them. Marketplace food photos follow ADR-008. Record every image's provenance in `assets/assets.json`.
+- Studio = **Haven Studios** (ADR-004). Checkout goes through `OrderSubmitter`; only `DemoSubmitter` exists in spec 001. Real ordering is spec 002 (ADR-005).
+- TypeScript strict; tests with every feature; performance budgets are enforced in CI.
+
+## Project slash commands
+- `/status`: summarize progress, blockers and the next task.
+- `/next-task`: pick up the next unchecked task and run the full SDD loop for it.
+- `/new-spec <name>`: start a new feature spec folder (e.g. `002-production-ordering`).
+- `/demo <slug>`: build one restaurant demo end to end and report QA results.

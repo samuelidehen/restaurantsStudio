@@ -1,0 +1,45 @@
+# Session Log
+
+Append one entry per working session (newest at the bottom). Keep each entry under about 15 lines.
+
+```
+## YYYY-MM-DD HH:MM — <short title>
+- Tasks: T0xx [x], T0yy [~]
+- Changed: key files/areas
+- Verified: tests/commands run and results
+- Decisions: ADR-NNN (if any)
+- Blockers / questions for owner:
+- Next: the very next task to pick up
+```
+
+---
+
+## 2026-11-18 — Project bootstrapped (planning session)
+- Tasks: none (pre-Phase 0)
+- Changed: created constitution, spec 001, plan, tasks, status files, CLAUDE.md, PROMPT.md, `.claude/commands/*`
+- Verified: menu HTML structure checked on `/en/ozias-pizza/menu` (see plan §5)
+- Decisions: ADR-001, ADR-002, ADR-003 (pending)
+- Blockers / questions for owner: spec §7 open questions; ADR-003
+- Next: T001
+
+## 2026-11-18 — Owner answers recorded
+- Tasks: T003 [~]
+- Changed: decisions.md (ADR-003 accepted; ADR-004/005/006 accepted; ADR-007/008 proposed), constitution §2.1/§2.4/§2.6, spec §7 + FR-PROD-1, plan (hosting, OrderSubmitter), tasks (T003b, T027, T061, T071), CLAUDE.md, PROMPT.md, progress.md
+- Verified: local tools: git present; node, pnpm, npm, brew and gh are missing
+- Decisions: ADR-003 to ADR-008
+- Blockers / questions for owner: install Node + pnpm; hosting (ADR-007); food photos (ADR-008); Haven Studios contact details
+- Next: owner installs Node, then runs the kickoff prompt in PROMPT.md → T001
+
+## 2026-11-18 — Hosting decided
+- Decisions: ADR-007 accepted (Cloudflare Pages + Zero Trust Access gallery; GitHub Pages dropped)
+- Changed: decisions.md, spec §7, plan stack table, tasks T061, progress.md
+- Next: unchanged (install Node → kickoff prompt → T001)
+
+## 2026-11-18 — Tooling ready, repo created
+- Verified: node v26.13.1, npm 11.20.0, pnpm 12.21.0; GitHub repo samuelidehen/restaurantsStudio exists, is empty, and is **public** (anonymous HTTP 200)
+- Changed: progress.md, tasks T001 (remote + privacy check), CLAUDE.md (Environment section)
+- Blockers: owner to make the repo private before the first push
+- Next: make the repo private → `claude` → kickoff prompt → T001
+- Update: repo confirmed private (HTTP 404). Git has no GitHub credentials yet → install `gh`, then run `gh auth login`.
+- Update: gh 2.105.0 (arm64) installed; logged in as samuelidehen; repo PRIVATE + empty; git access OK. All hard blockers cleared.
+- Next: `claude` in this folder → paste the PROMPT.md kickoff → answer the remaining questions → T001
