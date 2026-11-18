@@ -1,6 +1,6 @@
 # Implementation Plan 001 — Restaurant Demo Site Factory
 
-- **Status:** Draft. Claude Code refines this at Gate 2 and the owner approves it.
+- **Status:** Refined 2026-11-18 (T004), awaiting owner approval at 🚦 Gate 2. Stack changes: ADR-017.
 - **Spec:** `./spec.md` · **Tasks:** `./tasks.md` · **Decisions:** `../../docs/status/decisions.md`
 
 ## 1. Architecture overview
@@ -18,7 +18,7 @@ order.restomenu.com/{fr,en}/<slug>/menu ──► [fetch] ──► .cache/html/
                                               │
                                           [build: Astro, one static site per slug]
                                               │
-                          dist/<slug>-<token>/   +   dist/_index (private gallery)
+                          dist/<slug>-<token>/   +   dist/gallery/ (private, ADR-014)
                                               │
                 [screenshots + audit + flyer]  ──► pitch-kit/<slug>/
                                               │
@@ -27,23 +27,50 @@ order.restomenu.com/{fr,en}/<slug>/menu ──► [fetch] ──► .cache/html/
 
 The approach is one codebase and a data-driven build. A restaurant is a folder of JSON files, never a fork of the code.
 
-## 2. Tech stack (proposed; confirm at Gate 2)
+## 2. Tech stack
 | Concern | Choice | Why |
 |---|---|---|
-| Site framework | **Astro** (latest stable), static output | Zero JS by default (hits the JS budgets), first-class i18n routing, content collections |
+| Site framework | **Astro 7**, static output | Zero JS by default (hits the JS budgets), first-class i18n routing, content collections |
 | Interactive islands | **Preact** + `@preact/signals` | Cart, item sheet and checkout at about 4 KB runtime |
-| Styling | **Tailwind CSS** (latest) + CSS custom-property design tokens | Per-restaurant theming via tokens |
+| Styling | **Tailwind CSS 4** through `@tailwindcss/vite` + CSS custom-property design tokens | Per-restaurant theming via tokens |
 | Validation | **Zod** | One schema shared by the importer, parser and build |
-| Scraping | Node + **undici** fetch + **cheerio**, `p-limit` (1 req/s) | Same language as the site; HTML is server-rendered (no headless browser needed) |
+| Scraping | Node's built-in `fetch` + **cheerio**, plus a small in-repo rate limiter (one request at a time, ≥ 1 s apart) | Same language as the site; HTML is server-rendered (no headless browser needed). `undici` and `p-limit` dropped (ADR-017) |
 | i18n | Astro i18n routing (`fr` default, `en`) + JSON message catalogs | Constitution §4 |
 | Maps | Static map image (OpenStreetMap tiles via a lightweight static render) or Leaflet loaded lazily on interaction | Keeps LCP low |
-| Testing | **Vitest** (unit), **Playwright** (e2e, screenshots), **@lhci/cli** (Lighthouse budgets), **axe-core** (a11y) | Constitution §5 |
+| Testing | **Vitest** (unit), **Playwright** (e2e, screenshots), **@lhci/cli** (Lighthouse budgets), **@axe-core/playwright** (a11y) | Constitution §5 |
 | Pitch PDF | Playwright `page.pdf()` from an HTML template | No extra dependency |
 | QR codes | `qrcode` npm | Flyer generation |
 | Package manager | **pnpm** | Fast, strict |
-| Hosting | **Cloudflare Pages** (ADR-007): private GitHub repo; `wrangler pages deploy dist` from GitHub Actions; `_headers` → `X-Robots-Tag: noindex, nofollow`; Cloudflare Zero Trust Access protects `/_index`; `*.pages.dev` until `demos.<domain>` is set | Free, fast, real headers, private |
+| Hosting | **Cloudflare Pages** (ADR-007): private GitHub repo; `wrangler pages deploy dist` from GitHub Actions; `_headers` → `X-Robots-Tag: noindex, nofollow`; Cloudflare Zero Trust Access protects `/gallery*` (ADR-014); `*.pages.dev` until `demos.<domain>` is set | Free, fast, real headers, private |
 | Production readiness | `OrderSubmitter` interface (`DemoSubmitter` now, real adapter in spec 002) | ADR-005, FR-PROD-1 |
 | CLI | `tsx` scripts behind `pnpm` commands | Simple and typed |
+| Lint/format | ESLint 10 (flat config) + `typescript-eslint` + Prettier; `lint-staged` + `simple-git-hooks` pre-commit | Constitution §6 |
+
+### 2.1 Pinned versions (2026-11-18)
+Exact versions are pinned in `package.json` and locked in `pnpm-lock.yaml`. Upgrades are deliberate, one tool per commit.
+
+| Tool | Version | Note |
+|---|---|---|
+| Node | 26 (`.nvmrc`), 26.13.1 locally | `engines.node >= 26` |
+| pnpm | 12.21.0 | `packageManager` field |
+| TypeScript | **6.0.3** | Not 7.x: `typescript-eslint` 8.73 supports TypeScript < 6.1 only (ADR-017) |
+| ESLint / `@eslint/js` / `typescript-eslint` | 10.15.0 / 10.0.1 / 8.73.0 | |
+| Prettier / `eslint-config-prettier` | 3.10.1 / 10.1.8 | |
+| Vitest | 5.1.1 | |
+| Playwright (`@playwright/test`) | 1.65.1 | Chromium only in CI |
+| `@axe-core/playwright` | 4.14.0 | |
+| `@lhci/cli` | 0.16.1 | |
+| `tsx` | 4.23.15 | |
+| `lint-staged` / `simple-git-hooks` | 17.6.1 / 2.14.0 | |
+| Zod | 4.6.7 | Phase 1 |
+| cheerio | 1.2.0 | Phase 1 |
+| Astro / `@astrojs/preact` | 7.4.13 / 6.1.6 | Phase 2 |
+| Preact / `@preact/signals` | 11.2.0 / 2.11.4 | Phase 2 |
+| Tailwind / `@tailwindcss/vite` | 4.3.5 / 4.3.5 | Phase 2 |
+| `qrcode` | 1.5.4 | Phase 5 |
+| `wrangler` | 4.164.0 | Phase 6 |
+
+Each package is added in the task that first needs it, at the version above. If a newer version exists by then, record the bump in the task's commit message.
 
 ## 3. Repository layout
 ```
@@ -64,6 +91,7 @@ The approach is one codebase and a data-driven build. A restaurant is a folder o
 │   ├── restaurant.json           # generated by import
 │   ├── menu.json                 # generated by parse
 │   ├── brand.json                # MANUAL overrides (template, colours, logo, hero, copy)
+│   ├── deploy.json               # generated once: { token } for the demo URL (ADR-013)
 │   └── assets/                   # logo, hero, food photos (+ assets.json provenance)
 ├── packages/
 │   ├── schema/                   # Zod schemas + inferred types (single source of truth)
@@ -85,8 +113,11 @@ Restaurant {
   slug: string; name: string; phone: string;
   address: { street; city; province; postal; country };
   geo: { lat: number; lng: number };
-  hours: { day: 'Mon'|…|'Sun'; opens: 'HH:MM'; closes: 'HH:MM' }[];  // closes may pass midnight
+  hours: { day: 'Mon'|…|'Sun'; opens: 'HH:MM'; closes: 'HH:MM' }[];
+    // closes may pass midnight (66 rows); a day may repeat (split shifts);
+    // a missing day = closed; suspicious values (e.g. opens 03:00) are flagged
   payment: string[]; offers: Offer[]; cuisine: string[];
+  features: { freeDelivery: boolean; cash: boolean; paypal: boolean };  // parsed from the CSV's "✓ …" flags (ADR-010)
   sourceUrl: string; type: 'standalone'|'multi-location'; importedAt: string;
 }
 Menu {
@@ -106,6 +137,8 @@ Brand { template:'classic'|'modern'|'fresh'; colors?:{primary;accent;bg;text};
         fonts?:{heading;body}; logo?; hero?; tagline?:{fr;en};
         deliveryFeeCents; freeDeliveryOverCents; deliveryRadiusKm;
         bestSellers?: itemId[]; upsellSections?: sectionId[]; showAppComparison: boolean }
+        // delivery defaults (ADR-010): 399 / 3500 / 10, fee 0 when features.freeDelivery
+Deploy { token: string }                       // deploy.json, generated once (ADR-013)
 Lead { slug; status; contact?; lastTouch?; notes? }
 ```
 
@@ -134,17 +167,18 @@ Lead { slug; status; contact?; lastTouch?; notes? }
 - Images: AVIF/WebP via `astro:assets`, explicit dimensions, lazy below the fold, hero `fetchpriority=high`.
 
 ## 8. Demo safety implementation
-- `DEMO_MODE=true` is the default and is read at build time. It causes:
+- `SITE_MODE=demo` is the default and is read at build time (ADR-012); a missing or unknown value means `demo`. It causes:
   - the banner component (cannot be dismissed, and is less than 40px tall);
-  - `<meta name="robots" content="noindex,nofollow">` and a `_headers` rule `X-Robots-Tag: noindex`;
+  - `<meta name="robots" content="noindex,nofollow">` and a `_headers` rule `X-Robots-Tag: noindex, nofollow`;
   - no sitemap and `robots.txt: Disallow: /`;
-  - checkout calls `fakeSubmit()` → confirmation page. There is no network request containing form data, and an e2e test asserts zero outbound POSTs.
-- Tokens: `dist/<slug>-<8-char base32 token>`; the token is stored in `content/restaurants/<slug>/brand.json` so the URL stays stable.
+  - checkout calls `DemoSubmitter.submit()` (the `OrderSubmitter` seam) → confirmation page. There is no network request containing form data, and an e2e test asserts zero outbound POSTs;
+  - customer fields are never written to storage (ADR-016).
+- Tokens: `dist/<slug>-<8-char base32 token>`; the token is stored in the generated `content/restaurants/<slug>/deploy.json`, never in `brand.json`, so the URL stays stable (ADR-013).
 
 ## 9. CLI commands (pnpm)
 | Command | Does |
 |---|---|
-| `pnpm import [--include-chains]` | CSV → `restaurant.json` |
+| `pnpm import [--province <QC\|all>] [--include-chains]` | CSV → `restaurant.json` (default: Québec standalone, ADR-011) |
 | `pnpm fetch <slug…> \| --batch <filter>` | Download FR+EN menu HTML into the cache |
 | `pnpm parse <slug…>` | Cache → `menu.json` (+ review report) |
 | `pnpm demo <slug>` | Import (if needed) + fetch + parse + build one demo, then print its URL |
@@ -156,14 +190,14 @@ Lead { slug; status; contact?; lastTouch?; notes? }
 | `pnpm status` | Print the progress board + lead counts |
 
 ## 10. Phases (each ends at a gate; see tasks.md)
-0. **Setup and context**: repo, tooling, CI, context files. Gate 2 = plan approved.
+0. **Setup and context**: repo, tooling, CI, context files. Gate 2 (after T006, ADR-015) = plan approved.
 1. **Data pipeline**: schema, import, fetch, parse, with fixture tests.
 2. **Site core**: one template, all pages, cart/checkout, FR/EN, demo safety.
 3. **Sales features & SEO**: upsell, deals, threshold, loyalty, JSON-LD, OG images.
 4. **Templates & branding**: 3 templates, colour derivation, gallery.
 5. **Pitch kit**: screenshots, audit, PDF, flyer, leads tracker.
 6. **Batch & deploy**: batch build, private deploy, QA gates in CI.
-7. **Pilot**: 5 real restaurants built, reviewed and pitched; learnings recorded.
+7. **Pilot**: 10 real restaurants built, reviewed and pitched; learnings recorded (ADR-009).
 
 ## 11. Risks
 | Risk | Mitigation |
@@ -173,3 +207,9 @@ Lead { slug; status; contact?; lastTouch?; notes? }
 | Image rights | Names and logos are owner-licensed (ADR-006); food photos per ADR-008; `assets.json` provenance |
 | Demo mistaken for the official site | Banner, noindex, private URLs, no real orders until production (ADR-005) |
 | Scope creep into real ordering | Spec 001 only builds the `OrderSubmitter` seam; real payments and orders go in spec 002 |
+
+## 12. CI pipeline (T006)
+GitHub Actions, `.github/workflows/ci.yml`, on every push and pull request:
+`pnpm install --frozen-lockfile` → `lint` → `typecheck` → `test` (Vitest) → `build:fixture` → `e2e` (Playwright, Chromium) → `lhci` (Lighthouse budgets from constitution §5).
+Until the Astro site exists (T020), `build:fixture` copies a minimal static "empty demo" (`tests/fixtures/empty-demo/`) to `dist/empty-demo/`, so the e2e and Lighthouse stages run for real from day one. T020 replaces that step with the real `ozias-pizza` fixture build.
+

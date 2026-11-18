@@ -136,3 +136,16 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
 - Context: The cart (NFR-5) and "reorder last order" (US-5 AC4) use local storage, while constitution §2.1 forbids storing PII.
 - Decision: Local storage holds only cart lines and the last order's line items (item ids, options, quantities). Customer name, phone, email, address and notes stay in memory and are discarded after the demo confirmation. An e2e test checks that local storage has no customer fields after checkout.
 - Consequences: Covered by T029.
+
+## ADR-017: Stack refinements at Gate 2
+- Date: 2026-11-18 · Status: proposed (owner approves at Gate 2)
+- Context: T004 pinned versions and re-checked the proposed stack.
+- Decision:
+  - **TypeScript 6.0.3, not 7.x.** TypeScript 7 is out, but `typescript-eslint` 8.73 supports only TypeScript < 6.1. Revisit when it supports 7.
+  - **No `undici` or `p-limit`.** Node 26 ships `fetch`, and `p-limit` limits concurrency, not request rate. A tiny in-repo limiter (one request at a time, ≥ 1 s apart) enforces constitution §2.5 directly and is unit-tested.
+  - **Tailwind 4 through `@tailwindcss/vite`**, the supported Astro integration for Tailwind 4.
+  - **`@axe-core/playwright`** runs axe inside the existing Playwright e2e tests.
+  - Packages are installed in the task that first needs them, at the versions pinned in plan §2.1.
+  - Until T020, CI runs e2e and Lighthouse against a static "empty demo" fixture (plan §12).
+- Alternatives: TypeScript 7 without type-aware lint rules (weaker linting); keeping `p-limit` (doesn't enforce a rate).
+- Consequences: Fewer dependencies. A TypeScript 7 upgrade will be its own task later.
