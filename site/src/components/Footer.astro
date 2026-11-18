@@ -7,9 +7,10 @@ import { getSite } from '../lib/site';
 
 interface Props {
   lang: Lang;
+  bottomBar?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, bottomBar = true } = Astro.props;
 const { restaurant, config } = getSite();
 const base = import.meta.env.BASE_URL;
 const { street, city, province, postal } = restaurant.address;
@@ -26,7 +27,7 @@ const payment = restaurant.payment
   .join(', ');
 ---
 
-<footer class="mt-16 bg-[var(--color-ink,#1f1a17)] pb-24 text-[#f5efe6] md:pb-0">
+<footer class:list={['mt-16 bg-[var(--color-ink,#1f1a17)] text-[#f5efe6] md:pb-0', bottomBar && 'pb-24']}>
   <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-3">
     <div class="space-y-3">
       <Logo lang={lang} size={56} class="h-14 w-auto rounded bg-white/95 p-1" loading="lazy" />

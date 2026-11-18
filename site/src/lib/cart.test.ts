@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   addLine,
   buildLine,
+  computeTotals,
   defaultSelection,
   lineCents,
   missingGroups,
@@ -104,11 +105,78 @@ describe('lines', () => {
 
 describe('storage', () => {
   it('round-trips and drops anything malformed', () => {
-    const lines = [buildLine(pizza, defaultSelection(pizza), 1, '')];
-    expect(parseStoredCart(serializeCart(lines))).toEqual(lines);
-    expect(parseStoredCart(null)).toEqual([]);
-    expect(parseStoredCart('{not json')).toEqual([]);
-    expect(parseStoredCart('{"v":1,"lines":[{"qty":-3}]}')).toEqual([]);
-    expect(parseStoredCart('{"v":0,"lines":[]}')).toEqual([]);
+    const state = {
+      lines: [buildLine(pizza, defaultSelection(pizza), 1, '')],
+      fulfilment: 'pickup' as const,
+    };
+    expect(parseStoredCart(serializeCart(state))).toEqual(state);
+    expect(parseStoredCart('{"v":1,"lines":[]}')).toEqual({ lines: [], fulfilment: 'delivery' });
+    for (const bad of [null, '{not json', '{"v":1,"lines":[{"qty":-3}]}', '{"v":0,"lines":[]}']) {
+      expect(parseStoredCart(bad)).toEqual({ lines: [], fulfilment: 'delivery' });
+    }
+  });
+});
+
+describe('computeTotals', () => {
+  const line = (cents: number, qty = 1) =>
+    buildLine({ ...pizza, options: [], priceCents: cents }, {}, qty, '');
+  const base = { deliveryFeeCents: 399, freeDeliveryOverCents: 3500, region: 'QC' } as const;
+
+  it('is all zeros for an empty cart, even for delivery', () => {
+    const t = computeTotals({ ...base, lines: [], fulfilment: 'delivery', percentOff: 10 });
+    expect(t).toMatchObject({
+      subtotalCents: 0,
+      deliveryCents: 0,
+      tipCents: 0,
+      totalCents: 0,
+      taxes: [],
+    });
+  });
+
+  it('pickup: discount, then QC taxes on discounted food', () => {
+    const t = computeTotals({ ...base, lines: [line(2000)], fulfilment: 'pickup', percentOff: 10 });
+    expect(t.discountCents).toBe(200);
+    expect(t.deliveryCents).toBe(0);
+    expect(t.taxes.map((x) => x.cents)).toEqual([90, 180]); // 5% and 9.975% of 18.00
+    expect(t.totalCents).toBe(1800 + 90 + 180);
+  });
+
+  it('delivery under the threshold: fee is charged and taxed', () => {
+    const t = computeTotals({ ...base, lines: [line(2000)], fulfilment: 'delivery' });
+    expect(t.deliveryCents).toBe(399);
+    expect(t.freeDeliveryRemainingCents).toBe(1500);
+    expect(t.taxes.map((x) => x.cents)).toEqual([120, 239]); // on 23.99
+    expect(t.totalCents).toBe(2399 + 120 + 239);
+  });
+
+  it('delivery is free from the threshold on, measured before the discount', () => {
+    const t = computeTotals({
+      ...base,
+      lines: [line(1750, 2)],
+      fulfilment: 'delivery',
+      percentOff: 10,
+    });
+    expect(t.subtotalCents).toBe(3500);
+    expect(t.deliveryCents).toBe(0);
+    expect(t.freeDeliveryRemainingCents).toBe(0);
+  });
+
+  it('tips on discounted food, untaxed; fixed tips are never negative', () => {
+    const pct = computeTotals({
+      ...base,
+      lines: [line(2000)],
+      fulfilment: 'pickup',
+      percentOff: 10,
+      tip: { kind: 'percent', percent: 15 },
+    });
+    expect(pct.tipCents).toBe(270);
+    expect(pct.totalCents).toBe(1800 + 90 + 180 + 270);
+    const fixed = computeTotals({
+      ...base,
+      lines: [line(2000)],
+      fulfilment: 'pickup',
+      tip: { kind: 'amount', cents: -500 },
+    });
+    expect(fixed.tipCents).toBe(0);
   });
 });

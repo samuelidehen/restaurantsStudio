@@ -1,0 +1,68 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cart, { type CartMessages, type Pricing } from '../../../islands/Cart';
+import { LOCALES, pageHref, t, type Lang } from '../../../i18n/i18n';
+import { activeOffers, deliveryTerms } from '../../../lib/home';
+import { TAX_RATES } from '../../../lib/tax';
+import { getSite } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const { restaurant, menu, brand } = getSite();
+const base = import.meta.env.BASE_URL;
+const offer = activeOffers(restaurant, new Date()).find((o) => o.percentOff !== undefined);
+const terms = deliveryTerms(brand);
+const region = restaurant.address.province;
+const pricing: Pricing = {
+  ...(offer?.percentOff === undefined ? {} : { percentOff: offer.percentOff }),
+  deliveryFeeCents: terms.feeCents,
+  freeDeliveryOverCents: terms.freeOverCents,
+  region,
+  taxLabels: Object.fromEntries((TAX_RATES[region] ?? []).map((r) => [r.id, `${r.label[lang]} (${String(r.percent).replace('.', lang === 'fr' ? ',' : '.')} %)`])),
+};
+const messages: CartMessages = {
+  empty: t(lang, 'cart.empty'),
+  browse: t(lang, 'cart.browse'),
+  fulfilment: t(lang, 'cart.fulfilment'),
+  delivery: t(lang, 'cart.delivery'),
+  pickup: t(lang, 'cart.pickup'),
+  remove: t(lang, 'cart.remove', { item: '{item}' }),
+  decrease: t(lang, 'cart.decrease', { item: '{item}' }),
+  increase: t(lang, 'cart.increase', { item: '{item}' }),
+  qtyOf: t(lang, 'cart.qtyOf', { item: '{item}' }),
+  notes: t(lang, 'cart.notes', { notes: '{notes}' }),
+  summary: t(lang, 'cart.summary'),
+  subtotal: t(lang, 'cart.subtotal'),
+  discount: t(lang, 'cart.discount', { percent: '{percent}' }),
+  deliveryFee: t(lang, 'cart.deliveryFee'),
+  free: t(lang, 'cart.free'),
+  total: t(lang, 'cart.total'),
+  tipNext: t(lang, 'cart.tipNext'),
+  checkout: t(lang, 'cart.checkout'),
+  continue: t(lang, 'cart.continue'),
+  items: t(lang, 'cart.items'),
+};
+---
+
+<Base
+  lang={lang}
+  bottomBar={false}
+  title={t(lang, 'cart.title', { restaurant: restaurant.name })}
+  description={t(lang, 'cart.description', { restaurant: restaurant.name })}
+>
+  <div class="mx-auto max-w-5xl px-4 pt-8">
+    <h1 class="mb-6 font-display text-4xl font-bold">{t(lang, 'cart.heading')}</h1>
+    <Cart
+      client:load
+      lang={lang}
+      currency={menu.currency}
+      messages={messages}
+      pricing={pricing}
+      menuHref={pageHref(base, lang, 'menu')}
+      checkoutHref={pageHref(base, lang, 'checkout')}
+    />
+  </div>
+</Base>

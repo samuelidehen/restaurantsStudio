@@ -37,6 +37,24 @@ const links = [
       {t(lang, 'lang.switch')}
     </a>
     <a
+      href={pageHref(base, lang, 'cart')}
+      class="relative grid size-11 place-items-center rounded-full hover:bg-black/5"
+      aria-label={t(lang, 'cart.link')}
+      data-cart-link
+      data-label-empty={t(lang, 'cart.link')}
+      data-label-count={t(lang, 'cart.linkCount', { count: '{count}' })}
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z M9 8V6a3 3 0 0 1 6 0v2"></path>
+      </svg>
+      <span
+        data-cart-count
+        hidden
+        aria-hidden="true"
+        class="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-bold text-white"
+      ></span>
+    </a>
+    <a
       class="hidden min-h-11 items-center rounded-full border border-current px-4 text-sm font-semibold md:inline-flex"
       href={telHref(restaurant.phone)}
       aria-label={t(lang, 'cta.callNumber', { phone: restaurant.phone })}
@@ -51,3 +69,7 @@ const links = [
     </a>
   </div>
 </header>
+
+<script>
+  import '../scripts/cart-badge';
+</script>

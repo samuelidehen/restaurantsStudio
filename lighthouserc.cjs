@@ -20,7 +20,7 @@ module.exports = {
     collect: {
       startServerCommand: 'pnpm exec tsx scripts/serve-dist.ts --port 4322',
       startServerReadyPattern: 'Serving',
-      url: [`${demo}fr/`, `${demo}fr/menu/`],
+      url: [`${demo}fr/`, `${demo}fr/menu/`, `${demo}fr/cart/`],
       numberOfRuns: 3,
       settings: {
         // SEO is measured with noindex disabled (constitution §5), so the crawlability audit is skipped.

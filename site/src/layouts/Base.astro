@@ -14,9 +14,11 @@ interface Props {
   lang: Lang;
   title: string;
   description: string;
+  /** The sticky Order/Call bar on phones; off on cart and checkout, which have their own action. */
+  bottomBar?: boolean;
 }
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, bottomBar = true } = Astro.props;
 const { restaurant, config } = getSite();
 const demo = config.mode === 'demo';
 const base = import.meta.env.BASE_URL;
@@ -73,7 +75,7 @@ const favicon = logo ? await getImage({ src: logo, width: 64, height: 64, fit: '
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} />
-    <MobileBar lang={lang} />
+    <Footer lang={lang} bottomBar={bottomBar} />
+    {bottomBar && <MobileBar lang={lang} />}
   </body>
 </html>

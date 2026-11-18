@@ -10,6 +10,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const { restaurant } = getSite();
+const base = import.meta.env.BASE_URL;
+const menuHref = pageHref(base, lang, 'menu');
 ---
 
 <div
@@ -17,8 +19,13 @@ const { restaurant } = getSite();
   data-testid="mobile-bar"
 >
   <a
-    href={pageHref(import.meta.env.BASE_URL, lang, 'menu')}
+    href={menuHref}
     class="flex min-h-12 items-center justify-center rounded-full bg-primary text-base font-semibold text-white"
+    data-order-cta
+    data-menu-href={menuHref}
+    data-cart-href={pageHref(base, lang, 'cart')}
+    data-order-text={t(lang, 'cta.order')}
+    data-view-text={t(lang, 'cart.view', { count: '{count}' })}
   >
     {t(lang, 'cta.order')}
   </a>

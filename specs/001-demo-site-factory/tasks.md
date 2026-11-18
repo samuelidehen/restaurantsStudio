@@ -46,7 +46,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T023** Home page sections (plan §7).
 - [x] **T024** Menu page: category chips + scroll-spy, search, item cards.
 - [x] **T025** `ItemSheet` island: options, quantity, notes, add to cart; accessible dialog.
-- [ ] **T026** `Cart` island + `lib/cart.ts`: persisted per slug; totals with discount, fee, threshold, tip, taxes.
+- [x] **T026** `Cart` island + `lib/cart.ts`: persisted per slug; totals with discount, fee, threshold, tip, taxes.
 - [ ] **T027** Checkout: pickup/delivery, `DeliveryCheck` (radius), time slots from hours, tip, summary. Submit goes through the `OrderSubmitter` interface with the `DemoSubmitter` implementation, then shows the confirmation page. The validated `OrderPayload` schema lives in `packages/schema` (FR-PROD-1).
 - [ ] **T028** About/contact, catering, privacy (Law 25), terms pages.
 - [ ] **T029** e2e: order a large pizza with an extra topping for delivery in FR; same flow in EN; out-of-zone address; closed-hours behaviour; **assert no outbound POST**; assert no customer fields in local storage after checkout (ADR-016).
