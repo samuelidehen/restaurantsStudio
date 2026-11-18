@@ -35,12 +35,12 @@ pnpm data:import       # CSV → content/restaurants/*/restaurant.json + data/im
                        #   (--province QC|all|QC,ON, --include-chains; ADR-011/018; never touches brand.json)
 pnpm data:fetch <slug…> # FR+EN menu HTML → .cache/html/ (robots.txt, 1 req/s, retries, cache first)
                        #   --batch [--city X] [--limit N], --force to refetch
+pnpm data:parse <slug…> # cache → content/restaurants/<slug>/{menu.json, review.md}; --all for every cached slug
 pnpm e2e               # playwright (serves dist/ with _headers applied)
 pnpm lhci              # Lighthouse CI budgets (constitution §5)
 ```
 Planned (Phase 1–6; see plan §9):
 ```
-pnpm data:parse <slug> # → menu.json + review.md
 pnpm demo <slug>       # full pipeline + build one demo
 pnpm dev <slug>        # dev server for one restaurant
 pnpm qa <slug>         # lighthouse + axe + e2e against a built demo

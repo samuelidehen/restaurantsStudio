@@ -163,6 +163,10 @@ Lead { slug; status: 'not-contacted'|'demo-built'|'pitched'|'follow-up'|'won'|'l
 - Item elements carry extra classes: `<div class="col-md-4 menu-item border-bottom border-right" data-section data-item>`. Select with `.menu-item[data-item]`, not by the exact class string.
 - JSON-LD `makesOffer` is a **single object** when present (not an array) and is absent when there is no deal: `{ name, description, validFrom, validThrough, … }`. The 10% value lives only in the text ("10% de réduction…"), so `percentOff` is parsed from the name (T015).
 - JSON-LD `image` points to `cdn.restomenu.com/web/img/place/<id>/<hash>.png`, probably the logo; T016 confirms it before use.
+- Prices are always `$NN.NN`, even on the FR page. `$0.00` means "price depends on options" (e.g. drinks): stored as `priceCents: null` + `missing-price`.
+- Descriptions are often empty (`<dd>` with no text). JSON-LD `servesCuisine` is always `"mixed"`, so cuisine is inferred from section names (T015).
+- Section id = the anchor id (`pizza-1`), identical in FR and EN; sections pair by `data-section`, items by `data-item`.
+- Assumed pizza options (T014): single-pizza sections (name matches "pizza" but not combo / 2-for-1 / trio / family / special / sushi) get S/M/L/XL (+$0/+3/+6/+9) and up to 5 extra toppings; the listed price is the small size (`priceIsFrom: true`).
 - Pages embed a Google Maps key, session token, CSRF token and analytics ID. Fixtures are scrubbed (`pnpm fixtures:scrub`); the `.cache/` copies are gitignored.
 
 ## 6. Key logic modules (pure and unit-tested)

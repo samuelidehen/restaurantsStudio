@@ -35,3 +35,5 @@ export const AssetPath = z
   );
 
 export const HexColor = z.string().regex(/^#[0-9a-f]{6}$/i, 'must be a #rrggbb colour');
+
+export type Localized = z.infer<typeof Localized>;
