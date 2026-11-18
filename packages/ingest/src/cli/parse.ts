@@ -1,11 +1,13 @@
-// pnpm data:parse <slug…> | --all   → content/restaurants/<slug>/{menu.json, review.md}
+// pnpm data:parse <slug…> | --all   → content/restaurants/<slug>/{menu.json, review.md},
+// applying the hand-written menu-overrides.json if present (ADR-022),
 // and enriches restaurant.json from the pages' JSON-LD (T015, ADR-019).
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { Restaurant } from '@rdsf/schema';
+import { MenuOverrides, Restaurant, parseOrThrow } from '@rdsf/schema';
 import { enrichRestaurant } from '../enrich.ts';
 import { cacheFile, readCached } from '../fetch-menu.ts';
+import { applyOverrides, unresolvedNotes } from '../overrides.ts';
 import { parseMenu } from '../parse-menu.ts';
 import { formatReview } from '../review.ts';
 
@@ -37,13 +39,22 @@ for (const slug of slugs) {
   try {
     const restaurantFile = join(CONTENT, slug, 'restaurant.json');
     const restaurant = Restaurant.parse(JSON.parse(readFileSync(restaurantFile, 'utf8')));
-    const { menu, review } = parseMenu({
+    const parsed = parseMenu({
       slug,
       frHtml,
       enHtml,
       fetchedAt: statSync(cacheFile(CACHE, slug, 'fr')).mtime.toISOString(),
       currency: restaurant.address.country === 'United States' ? 'USD' : 'CAD',
     });
+    const overridesFile = join(CONTENT, slug, 'menu-overrides.json');
+    const overrides = existsSync(overridesFile)
+      ? parseOrThrow(MenuOverrides, JSON.parse(readFileSync(overridesFile, 'utf8')), {
+          slug,
+          file: 'menu-overrides.json',
+        })
+      : {};
+    const { menu, notes } = applyOverrides(parsed.menu, overrides);
+    const review = [...unresolvedNotes(parsed.review, overrides), ...notes];
     writeFileSync(join(CONTENT, slug, 'menu.json'), `${JSON.stringify(menu, null, 2)}\n`);
     writeFileSync(join(CONTENT, slug, 'review.md'), formatReview(menu, review));
     const enriched = enrichRestaurant({

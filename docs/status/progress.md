@@ -3,7 +3,7 @@
 > Updated by the agent at the end of every task and session. The owner reads this first.
 
 **Active spec:** 001-demo-site-factory
-**Current phase:** 1 — Data pipeline
+**Current phase:** 2 — Site core (Classic template)
 **Next gate:** 🚦 Gate 4 (ozias-pizza demo on a real phone). Gate 3 ✅ 2026-11-18.
 **Last updated:** 2026-11-18 (T010–T015 done, T016 proposed; at Gate 3)
 
@@ -11,7 +11,7 @@
 | Phase | Status | Tasks done | Notes |
 |---|---|---|---|
 | 0 Setup & context | ✅ done | 6/6 | Gate 2 approved |
-| 1 Data pipeline | in progress | 7/8 | T010–T016 done; Gate 3 ✅; T017 overrides next |
+| 1 Data pipeline | ✅ done | 8/8 | Gate 3 ✅ |
 | 2 Site core | not started | 0/10 | |
 | 3 Sales & SEO | not started | 0/8 | |
 | 4 Templates | not started | 0/5 | |
@@ -20,7 +20,7 @@
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T017 menu overrides
+T020 Astro scaffold
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)

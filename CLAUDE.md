@@ -58,7 +58,7 @@ pnpm status            # progress + leads summary
 
 ## Key paths
 - Restaurant list: `data/raw/restomenu_restaurants.csv`; pitch tracker: `data/leads.csv`
-- Per-restaurant data: `content/restaurants/<slug>/` (`brand.json` is **manual: never overwrite it**)
+- Per-restaurant data: `content/restaurants/<slug>/` (`brand.json` and `menu-overrides.json` are **manual: never overwrite them**)
 - Schemas: `packages/schema` (single source of truth for types)
 - Site: `site/` (Astro). Templates in `site/src/templates/`, islands in `site/src/islands/`
 
