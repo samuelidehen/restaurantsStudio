@@ -3,6 +3,7 @@ import type { Item, Menu, Restaurant } from '@rdsf/schema';
 import {
   activeOffers,
   bestSellers,
+  checkoutOffer,
   deliveryTerms,
   directionsHref,
   teaserSections,
@@ -81,5 +82,25 @@ describe('home helpers', () => {
       },
     } as unknown as Restaurant;
     expect(directionsHref(r)).toContain('destination=Ozias%20Pizza%2C%20315%20Chemin');
+  });
+});
+
+describe('checkoutOffer (T031)', () => {
+  it('picks the best active percentage offer', () => {
+    const r = {
+      offers: [
+        { id: 'a', title: { fr: 'a', en: 'a' }, percentOff: 10 },
+        {
+          id: 'b',
+          title: { fr: 'b', en: 'b' },
+          percentOff: 15,
+          validThrough: '2020-01-01T00:00:00Z',
+        },
+        { id: 'c', title: { fr: 'c', en: 'c' }, percentOff: 12 },
+        { id: 'd', title: { fr: 'Livraison gratuite', en: 'Free delivery' } },
+      ],
+    } as unknown as Restaurant;
+    expect(checkoutOffer(r, new Date('2026-11-18T00:00:00Z'))).toEqual({ id: 'c', percentOff: 12 });
+    expect(checkoutOffer({ offers: [] } as unknown as Restaurant, new Date())).toBeUndefined();
   });
 });

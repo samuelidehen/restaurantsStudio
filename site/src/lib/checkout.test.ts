@@ -87,6 +87,7 @@ describe('buildOrder', () => {
         cart,
         form,
         totals,
+        offer: { id: 'offer-1', percentOff: 10 },
       }),
     );
     expect(order.when).toEqual({ kind: 'scheduled', date: '2026-11-18', time: '18:30' });
@@ -97,6 +98,7 @@ describe('buildOrder', () => {
     expect(order.lines[0]).toMatchObject({ qty: 2, baseCents: 1549, notes: 'Bien cuite' });
     expect(order.totals.totalCents).toBe(totals.totalCents);
     expect(order.consent).toEqual({ marketing: false, termsAccepted: true });
+    expect(order.offer).toEqual({ id: 'offer-1', percentOff: 10 });
   });
 
   it('pickup drops the address; ASAP has no time', () => {

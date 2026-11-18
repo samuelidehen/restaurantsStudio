@@ -13,6 +13,7 @@ export interface Confirmation {
   lines: OrderPayload['lines'];
   totals: OrderPayload['totals'];
   payment: OrderPayload['payment'];
+  offer?: OrderPayload['offer'];
 }
 
 export const confirmationKey = (slug: string): string => `rdsf-confirmation:${slug}`;
@@ -25,4 +26,5 @@ export const toConfirmation = (order: OrderPayload, result: OrderResult): Confir
   lines: order.lines,
   totals: order.totals,
   payment: order.payment,
+  ...(order.offer ? { offer: order.offer } : {}),
 });

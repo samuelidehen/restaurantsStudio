@@ -97,6 +97,10 @@ export const OrderPayload = z
     }),
     lines: z.array(OrderLine).min(1),
     totals: OrderTotals,
+    /** The restaurant offer behind `totals.discountCents` (T031). */
+    offer: z
+      .strictObject({ id: z.string().min(1), percentOff: z.number().positive().max(100) })
+      .optional(),
     payment: z.enum(['online', 'in-person']),
     consent: z.strictObject({
       /** Law 25 / CASL: marketing is opt-in, never pre-checked. */
@@ -112,7 +116,11 @@ export const OrderPayload = z
         0,
       ),
     { message: 'subtotal must match the lines', path: ['totals', 'subtotalCents'] },
-  );
+  )
+  .refine((o) => o.totals.discountCents === 0 || o.offer !== undefined, {
+    message: 'a discount needs the offer it comes from',
+    path: ['offer'],
+  });
 
 export type OrderLine = z.infer<typeof OrderLine>;
 export type OrderPayload = z.infer<typeof OrderPayload>;

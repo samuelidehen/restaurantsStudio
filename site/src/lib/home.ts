@@ -60,3 +60,16 @@ export const directionsHref = (r: Restaurant): string =>
 /** A reviews search for the restaurant (no affiliation implied; it's a public search link). */
 export const reviewsHref = (r: Restaurant): string =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${r.name} ${r.address.street} ${r.address.city}`)}`;
+
+/** The online discount applied at checkout (US-5 AC2): the best active percentage offer, if any. */
+export function checkoutOffer(
+  restaurant: Restaurant,
+  now: Date,
+): { id: string; percentOff: number } | undefined {
+  let best: { id: string; percentOff: number } | undefined;
+  for (const o of activeOffers(restaurant, now)) {
+    if (o.percentOff !== undefined && o.percentOff > (best?.percentOff ?? 0))
+      best = { id: o.id, percentOff: o.percentOff };
+  }
+  return best;
+}

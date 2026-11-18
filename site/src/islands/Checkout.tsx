@@ -213,6 +213,10 @@ export default function Checkout(props: Props) {
         cart: cart.value,
         form,
         totals,
+        offer:
+          pricing.offerId && pricing.percentOff
+            ? { id: pricing.offerId, percentOff: pricing.percentOff }
+            : undefined,
       });
       const result = await submitter.submit(input);
       try {

@@ -36,6 +36,7 @@ const valid = (): OrderPayloadInput => ({
     tipCents: 580,
     totalCents: 4298 - 430 + 193 + 386 + 580,
   },
+  offer: { id: 'offer-1', percentOff: 10 },
   payment: 'online',
   consent: { marketing: false, termsAccepted: true },
 });
@@ -60,6 +61,12 @@ describe('OrderPayload (FR-PROD-1)', () => {
     expect(OrderPayload.safeParse(o).error?.issues.map((i) => i.path.join('.'))).toContain(
       'totals.subtotalCents',
     );
+  });
+
+  it('requires the offer behind a discount', () => {
+    const noOffer = valid();
+    delete noOffer.offer;
+    expect(OrderPayload.safeParse(noOffer).error?.issues[0]?.path).toEqual(['offer']);
   });
 
   it('requires accepted terms, at least one line and a real contact', () => {

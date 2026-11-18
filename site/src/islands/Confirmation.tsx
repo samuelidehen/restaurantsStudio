@@ -18,6 +18,7 @@ export interface ConfirmationMessages {
   delivery: string;
   pickup: string;
   total: string;
+  discount: string;
   today: string;
   tomorrow: string;
 }
@@ -108,6 +109,17 @@ export default function Confirmation({ lang, slug, currency, messages: m, homeHr
           </li>
         ))}
       </ul>
+      {data.totals.discountCents > 0 && (
+        <p
+          class="flex justify-between border-t border-black/10 pt-4 text-[var(--color-open)]"
+          data-testid="confirmation-discount"
+        >
+          <span>
+            {fill(m.discount, { percent: (data.offer?.percentOff ?? 0).toLocaleString(lang) })}
+          </span>
+          <span>−{money(data.totals.discountCents)}</span>
+        </p>
+      )}
       <p class="flex justify-between border-t border-black/10 pt-4 text-lg font-bold">
         <span>{m.total}</span>
         <span data-testid="confirmation-total">{money(data.totals.totalCents)}</span>

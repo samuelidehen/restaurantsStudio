@@ -148,6 +148,10 @@ for (const lang of ['fr', 'en'] as const) {
     await expect(page).toHaveURL(new RegExp(`${DEMO}${lang}/confirmation/$`));
     await expect(page.getByTestId('order-number')).toHaveText(c.number);
     await expect(page.getByTestId('confirmation-total')).toHaveText(c.total);
+    // T031: the restaurant's real online offer is applied and shown.
+    await expect(page.getByTestId('confirmation-discount')).toContainText(
+      lang === 'fr' ? '−2,35 $' : '−$2.35',
+    );
     await expect(page.getByTestId('confirmation')).toContainText(
       lang === 'fr' ? 'Fromage' : 'Cheese',
     );

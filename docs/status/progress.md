@@ -13,14 +13,14 @@
 | 0 Setup & context | ✅ done | 6/6 | Gate 2 approved |
 | 1 Data pipeline | ✅ done | 8/8 | Gate 3 ✅ |
 | 2 Site core | done ✅ | 10/10 | Gate 4 approved (ADR-024) |
-| 3 Sales & SEO | in progress | 1/8 | T030 |
+| 3 Sales & SEO | in progress | 2/8 | T030–T031 |
 | 4 Templates | not started | 0/5 | |
 | 5 Pitch kit | not started | 0/5 | |
 | 6 Batch & deploy | not started | 0/3 | |
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T031 offer at checkout
+T032 free-delivery progress bar
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)

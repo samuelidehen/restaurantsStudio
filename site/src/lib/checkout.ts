@@ -72,6 +72,8 @@ export function buildOrder(args: {
   cart: CartState;
   form: CheckoutForm;
   totals: Totals;
+  /** The offer behind the discount, if any (T031). */
+  offer?: { id: string; percentOff: number } | undefined;
 }): OrderPayloadInput {
   const { form, cart, totals } = args;
   const [date = '', time = ''] = form.when.split(' ');
@@ -112,6 +114,7 @@ export function buildOrder(args: {
       tipCents: totals.tipCents,
       totalCents: totals.totalCents,
     },
+    ...(args.offer && totals.discountCents > 0 ? { offer: args.offer } : {}),
     payment: form.payment,
     consent: { marketing: form.marketing, termsAccepted: true },
   };
