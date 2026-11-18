@@ -40,6 +40,7 @@ As the owner, I can fetch the public menu for one or many slugs into structured 
 - AC2: Polite fetching (constitution §2.5). Raw HTML is cached so re-parsing needs no network.
 - AC3: Prices are parsed to integer cents. Items with no price, or "from" prices, are flagged for review.
 - AC4: Size and option modifiers are not fully public. They are modelled as an editable `options` structure and seeded with sensible pizza defaults (S/M/L/XL, extra toppings) marked `source: "assumed"`.
+- AC5: The owner can correct the parsed menu (item name, description, price, options; hide items or sections; replace a section's assumed options) in a hand-edited overrides file that survives re-parsing (ADR-022).
 
 ### US-3 Generate a demo site (P1)
 As the owner, I can run one command per slug (or a filtered batch) and get a static site.

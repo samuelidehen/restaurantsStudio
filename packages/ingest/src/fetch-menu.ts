@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { RateLimiter, systemClock, type Clock } from './rate-limit.ts';
 import { robotsAllows } from './robots.ts';
 
@@ -31,6 +31,15 @@ export type PageResult =
   | { slug: string; lang: Lang; status: 'cached' | 'fetched'; file: string }
   | { slug: string; lang: Lang; status: 'blocked' | 'failed'; reason: string };
 
+type GetResult =
+  | { ok: true; bytes: Uint8Array; contentType: string }
+  | { ok: false; reason: string; status?: number };
+
+export type AssetResult =
+  | { status: 'cached'; file: string }
+  | { status: 'fetched'; file: string; contentType: string }
+  | { status: 'blocked' | 'failed'; reason: string };
+
 const RETRYABLE = new Set([408, 425, 429, 500, 502, 503, 504]);
 
 export class MenuFetcher {
@@ -38,7 +47,7 @@ export class MenuFetcher {
   private readonly fetchFn: FetchFn;
   private readonly clock: Clock;
   private readonly retries: number;
-  private robots: Promise<string> | undefined;
+  private readonly robots = new Map<string, Promise<string>>();
 
   constructor(private readonly opts: FetcherOptions) {
     this.clock = opts.clock ?? systemClock;
@@ -52,16 +61,22 @@ export class MenuFetcher {
   }
 
   /** One rate-limited GET with retries and exponential backoff; honours `Retry-After`. */
-  private async get(
-    url: string,
-  ): Promise<{ ok: true; body: string } | { ok: false; reason: string }> {
+  private async get(url: string, accept: string): Promise<GetResult> {
     let reason = '';
+    let status: number | undefined;
     for (let attempt = 0; attempt <= this.retries; attempt++) {
       try {
         const res = await this.limiter.run(() =>
-          this.fetchFn(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'text/html' } }),
+          this.fetchFn(url, { headers: { 'User-Agent': USER_AGENT, Accept: accept } }),
         );
-        if (res.ok) return { ok: true, body: await res.text() };
+        if (res.ok) {
+          return {
+            ok: true,
+            bytes: new Uint8Array(await res.arrayBuffer()),
+            contentType: res.headers.get('content-type') ?? '',
+          };
+        }
+        status = res.status;
         reason = `HTTP ${String(res.status)}`;
         if (!RETRYABLE.has(res.status)) break;
         const retryAfter = Number(res.headers.get('retry-after'));
@@ -70,11 +85,12 @@ export class MenuFetcher {
           Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 0,
         );
       } catch (err) {
+        status = undefined;
         reason = err instanceof Error ? err.message : String(err);
         await this.backoff(attempt, 0);
       }
     }
-    return { ok: false, reason };
+    return { ok: false, reason, ...(status === undefined ? {} : { status }) };
   }
 
   private async backoff(attempt: number, atLeastMs: number): Promise<void> {
@@ -82,32 +98,65 @@ export class MenuFetcher {
     await this.clock.sleep(Math.max(atLeastMs, 2000 * 2 ** attempt));
   }
 
-  /** robots.txt is fetched once per run; if it can't be read we fetch nothing. */
-  private robotsTxt(): Promise<string> {
-    this.robots ??= this.get(`${ORIGIN}/robots.txt`).then((r) => {
-      if (!r.ok) throw new Error(`robots.txt unavailable (${r.reason}); refusing to fetch`);
-      return r.body;
-    });
-    return this.robots;
+  /**
+   * robots.txt, fetched once per origin per run. As in the robots.txt standard (RFC 9309), a 4xx
+   * means no restrictions; a 5xx or network error means we fetch nothing from that origin.
+   */
+  private robotsTxt(origin: string): Promise<string> {
+    let robots = this.robots.get(origin);
+    if (!robots) {
+      robots = this.get(`${origin}/robots.txt`, 'text/plain').then((r) => {
+        if (r.ok) return new TextDecoder().decode(r.bytes);
+        if (r.status !== undefined && r.status >= 400 && r.status < 500) return '';
+        throw new Error(`${origin}/robots.txt unavailable (${r.reason}); refusing to fetch`);
+      });
+      this.robots.set(origin, robots);
+    }
+    return robots;
+  }
+
+  private async allowed(url: URL): Promise<boolean> {
+    return robotsAllows(await this.robotsTxt(url.origin), url.pathname);
   }
 
   async fetchPage(slug: string, lang: Lang): Promise<PageResult> {
     const file = cacheFile(this.opts.cacheDir, slug, lang);
     if (!this.opts.force && existsSync(file)) return { slug, lang, status: 'cached', file };
 
-    const path = menuPath(slug, lang);
-    if (!robotsAllows(await this.robotsTxt(), path)) {
-      return { slug, lang, status: 'blocked', reason: `robots.txt disallows ${path}` };
+    const url = new URL(`${ORIGIN}${menuPath(slug, lang)}`);
+    if (!(await this.allowed(url))) {
+      return { slug, lang, status: 'blocked', reason: `robots.txt disallows ${url.pathname}` };
     }
-    const res = await this.get(`${ORIGIN}${path}`);
+    const res = await this.get(url.href, 'text/html');
     if (!res.ok) return { slug, lang, status: 'failed', reason: res.reason };
-    if (!res.body.includes('menu-item') && !res.body.includes('application/ld+json')) {
+    const body = new TextDecoder().decode(res.bytes);
+    if (!body.includes('menu-item') && !body.includes('application/ld+json')) {
       return { slug, lang, status: 'failed', reason: 'response is not a menu page' };
     }
     mkdirSync(join(this.opts.cacheDir, 'html'), { recursive: true });
-    writeFileSync(file, res.body);
+    writeFileSync(file, body);
     this.log(`fetched ${slug} ${lang}`);
     return { slug, lang, status: 'fetched', file };
+  }
+
+  /** Downloads an image once (never hot-linked, ADR-006). Skips the network if `dest` exists. */
+  async fetchAsset(src: string, dest: string): Promise<AssetResult> {
+    if (!this.opts.force && existsSync(dest)) return { status: 'cached', file: dest };
+    const url = new URL(src);
+    if (url.protocol !== 'https:')
+      return { status: 'failed', reason: 'only https assets are fetched' };
+    if (!(await this.allowed(url))) {
+      return { status: 'blocked', reason: `robots.txt disallows ${url.pathname}` };
+    }
+    const res = await this.get(url.href, 'image/*');
+    if (!res.ok) return { status: 'failed', reason: res.reason };
+    if (!res.contentType.startsWith('image/')) {
+      return { status: 'failed', reason: `not an image (${res.contentType || 'no content type'})` };
+    }
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, res.bytes);
+    this.log(`fetched ${url.href}`);
+    return { status: 'fetched', file: dest, contentType: res.contentType };
   }
 
   async fetchMenus(slugs: string[]): Promise<PageResult[]> {

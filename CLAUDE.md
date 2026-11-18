@@ -37,6 +37,7 @@ pnpm data:fetch <slug…> # FR+EN menu HTML → .cache/html/ (robots.txt, 1 req/
                        #   --batch [--city X] [--limit N], --force to refetch
 pnpm data:parse <slug…> # cache → content/restaurants/<slug>/{menu.json, review.md}; --all for every cached slug
                        #   also enriches restaurant.json: offers, cuisine, hours, deliveryArea (T015)
+pnpm data:logos <slug…> # JSON-LD logo → assets/logo.png + assets/assets.json provenance (once, never hot-linked)
 pnpm e2e               # playwright (serves dist/ with _headers applied)
 pnpm lhci              # Lighthouse CI budgets (constitution §5)
 ```

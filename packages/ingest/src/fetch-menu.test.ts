@@ -157,6 +157,49 @@ describe('MenuFetcher', () => {
     );
   });
 
+  it('treats a 4xx robots.txt as "no restrictions" (RFC 9309)', async () => {
+    const fetchFn: FetchFn = (url) =>
+      Promise.resolve(url.endsWith('/robots.txt') ? new Response('', { status: 403 }) : ok());
+    const fetcher = new MenuFetcher({ cacheDir, clock, fetchFn });
+    expect((await fetcher.fetchPage('ozias-pizza', 'fr')).status).toBe('fetched');
+  });
+
+  it("downloads an image asset once, checking that origin's robots.txt", async () => {
+    const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47]);
+    const fetchFn: FetchFn = (url, init) => {
+      calls.push({ url, ua: init.headers['User-Agent'] });
+      if (url.endsWith('/robots.txt')) return Promise.resolve(new Response('', { status: 404 }));
+      return Promise.resolve(new Response(png, { headers: { 'Content-Type': 'image/png' } }));
+    };
+    const dest = join(cacheDir, 'assets', 'logo.png');
+    const fetcher = new MenuFetcher({ cacheDir, clock, fetchFn });
+    const src = 'https://cdn.example.com/web/img/place/1/logo.png';
+    expect(await fetcher.fetchAsset(src, dest)).toMatchObject({
+      status: 'fetched',
+      contentType: 'image/png',
+    });
+    expect(new Uint8Array(readFileSync(dest))).toEqual(png);
+    expect(calls.map((c) => c.url)).toEqual(['https://cdn.example.com/robots.txt', src]);
+    expect(await fetcher.fetchAsset(src, dest)).toEqual({ status: 'cached', file: dest });
+    expect(calls).toHaveLength(2);
+  });
+
+  it('refuses non-image responses and plain http assets', async () => {
+    const fetcher = new MenuFetcher({
+      cacheDir,
+      clock,
+      fetchFn: server([() => new Response('<html>')]),
+    });
+    const dest = join(cacheDir, 'x.png');
+    expect(await fetcher.fetchAsset('https://order.restomenu.com/x.png', dest)).toMatchObject({
+      status: 'failed',
+    });
+    expect(await fetcher.fetchAsset('http://order.restomenu.com/x.png', dest)).toMatchObject({
+      status: 'failed',
+    });
+    expect(existsSync(dest)).toBe(false);
+  });
+
   it('does not cache a page that is not a menu', async () => {
     const fetcher = new MenuFetcher({
       cacheDir,

@@ -163,7 +163,7 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
 - Consequences: The schema gains `enrichedAt?` and `deliveryArea?` (T015).
 
 ## ADR-020: Ignore the CSV "✓ Free Delivery" flag for delivery fees
-- Date: 2026-11-18 · Status: accepted (agent), **owner to confirm at Gate 3**; supersedes the free-delivery clause of ADR-010
+- Date: 2026-11-18 · Status: accepted (owner confirmed at Gate 3, 2026-11-18); supersedes the free-delivery clause of ADR-010
 - Context: All 453 rows carry "✓ Free Delivery", and the phrase appears nowhere in the menu pages' visible text. It's a listing label, not a per-restaurant fact. Under ADR-010 every demo would show a $0 fee, and the free-delivery progress bar (US-5 AC3) would never appear.
 - Decision: `features.freeDelivery` is still parsed and stored, but the delivery fee default is $3.99 for everyone (free over $35, ADR-010). A restaurant that really delivers free gets `"deliveryFeeCents": 0` in `brand.json`.
 - Consequences: The pitch review should confirm each pilot's real delivery fee.
@@ -173,3 +173,11 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
 - Context: The JSON-LD `serviceArea` holds the real delivery zone: a circle (`"10 km"`, sometimes `"3 km km"`) or a polygon of lat/lng points. US-3 AC5 assumed a flat 10 km radius.
 - Decision: Enrichment (T015) stores `deliveryArea` as `{kind: 'circle', radiusKm}` or `{kind: 'polygon', points}`. The delivery check uses it. Without it, or when `brand.json` sets `deliveryRadiusKm`, a radius around `geo` is used (default 10 km).
 - Consequences: `geo.ts` needs point-in-polygon (T021); spec US-3 AC5 is updated. The demo's out-of-zone message matches what the restaurant really serves.
+
+## ADR-022: Gate 3 outcomes: pilot list confirmed, menu overrides added
+- Date: 2026-11-18 · Status: accepted (owner, Gate 3)
+- Decision:
+  - **Pilot (ADR-009)** as proposed in `docs/pilot-proposal.md`: `ozias-pizza`, `mirano-pizza`, `centre-pizza`, `ibo-pizza`, `dominic-sous-marins`, `casa-la-pizza`, `restaurant-le-surfin`, `vincent-sous-marins-pat`, `champlain-pizza`, `restaurant-paragon-saint-leonard`.
+  - **Menu overrides:** an optional, hand-written `content/restaurants/<slug>/menu-overrides.json` is applied by `data:parse` after parsing. It can change an item's name, description, price or options, hide items or sections, and replace the assumed options for a whole section. Tooling never writes it, like `brand.json`. Spec US-2 AC5, task T017.
+  - **The 25 listings with no menu** are deferred. They're not part of spec 001 and are tracked in `docs/pilot-proposal.md`.
+- Consequences: Corrections survive re-parsing; the assumed pizza sizes can be replaced per restaurant once the real ones are known.

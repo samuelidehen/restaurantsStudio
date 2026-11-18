@@ -4,14 +4,14 @@
 
 **Active spec:** 001-demo-site-factory
 **Current phase:** 1 — Data pipeline
-**Next gate:** 🚦 **Gate 3 — waiting for owner review** (parsed menus, review reports, pilot list in `docs/pilot-proposal.md`, ADR-020). Gate 2 ✅ 2026-11-18.
+**Next gate:** 🚦 Gate 4 (ozias-pizza demo on a real phone). Gate 3 ✅ 2026-11-18.
 **Last updated:** 2026-11-18 (T010–T015 done, T016 proposed; at Gate 3)
 
 ## Snapshot
 | Phase | Status | Tasks done | Notes |
 |---|---|---|---|
 | 0 Setup & context | ✅ done | 6/6 | Gate 2 approved |
-| 1 Data pipeline | at Gate 3 | 6/7 | T016 waiting on owner (pilot list) |
+| 1 Data pipeline | in progress | 7/8 | T010–T016 done; Gate 3 ✅; T017 overrides next |
 | 2 Site core | not started | 0/10 | |
 | 3 Sales & SEO | not started | 0/8 | |
 | 4 Templates | not started | 0/5 | |
@@ -20,7 +20,7 @@
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T016: pilot list proposed (`docs/pilot-proposal.md`); logos are downloaded after the owner confirms.
+T017 menu overrides
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)
@@ -29,7 +29,9 @@ T016: pilot list proposed (`docs/pilot-proposal.md`); logos are downloaded after
 - ✅ Former-employer conflict cleared, with legal review (ADR-003)
 - ✅ Hosting: Cloudflare Pages, gallery at `/gallery/` behind Access (ADR-007, ADR-014)
 - ✅ Food photos: stock/AI or restaurant-supplied (ADR-008)
-- ✅ Pilot: **10 restaurants**, list proposed in T016 (ADR-009)
+- ✅ Pilot: **10 restaurants** confirmed at Gate 3 (ADR-009, ADR-022)
+- ✅ Delivery fee: "Free Delivery" flag ignored, $3.99 default (ADR-020, owner-confirmed)
+- ✅ Menu corrections via `menu-overrides.json` (ADR-022)
 - ✅ Delivery defaults: $3.99, free over $35, 10 km; $0 fee if "Free Delivery" (ADR-010)
 - ✅ Import scope: Québec standalone by default, 308 rows (ADR-011)
 - ✅ `SITE_MODE=demo|production` (ADR-012); tokens in `deploy.json` (ADR-013); no persisted PII (ADR-016)
@@ -41,11 +43,6 @@ No hard blockers.
 1. Haven Studios domain for `demos.<domain>` (only for the custom subdomain in T061; `*.pages.dev` until then).
 2. Haven Studios contact details (email, phone, website, logo file), needed before pitch-kit output is used (Phase 5).
 3. A free Cloudflare account, needed by T061.
-
-**To confirm at Gate 3:**
-1. The 10 pilot restaurants (`docs/pilot-proposal.md`).
-2. ADR-020: the CSV "Free Delivery" flag is on every row, so it's ignored and the $3.99 default applies.
-3. Menu corrections: `brand.json` has no field to fix a parsed item (price, name, options). Proposal: an optional `menu-overrides.json` per restaurant, applied at parse time (needs a spec change).
 
 **Housekeeping (owner, optional):** `~/.npm` contains root-owned files, so plain `npm` commands fail with EACCES. pnpm is unaffected. To fix it, run `sudo chown -R 501:20 ~/.npm`.
 

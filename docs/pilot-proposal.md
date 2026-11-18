@@ -1,6 +1,6 @@
 # Pilot proposal (T016, ADR-009)
 
-- Status: **proposed, waiting for owner confirmation at 🚦 Gate 3**
+- Status: **confirmed by the owner at 🚦 Gate 3 (2026-11-18, ADR-022)**
 - Date: 2026-11-18
 - Method: 118 Québec standalone restaurants in Montréal (island), Laval or the South Shore with "pizz" in the name or menu categories → fetched politely (236 pages, 4 min) → parsed. 93 have a menu; 25 have none. Ranked by menu size (richest demo), cuisine must come out as `pizza`.
 
