@@ -62,11 +62,19 @@ export interface Palette {
   open: string;
   bannerBg: string;
   bannerText: string;
+  /** Primary as text: links, errors, focus rings. Same as primary on light templates. */
+  link: string;
+  /** Input backgrounds. */
+  field: string;
+  /** Dark band behind light text (hero, toast). */
+  ink: string;
+  /** Text on accent fills (deal strip). */
+  onAccent: string;
 }
 
 export type TemplateName = Brand['template'];
 
-/** Token defaults per template (plan §7). Modern and Fresh get their own in T041/T042. */
+/** Token defaults per template (plan §7, US-4 AC1). Classic: warm, family. Modern Bold: dark, high contrast. Fresh: T042. */
 export const TEMPLATE_DEFAULTS: Record<TemplateName, Palette> = {
   classic: {
     primary: '#b3261e',
@@ -78,17 +86,25 @@ export const TEMPLATE_DEFAULTS: Record<TemplateName, Palette> = {
     open: '#1e7b34',
     bannerBg: '#1f1a17',
     bannerText: '#fffaf3',
+    link: '#b3261e',
+    field: '#ffffff',
+    ink: '#1f1a17',
+    onAccent: '#1f1a17',
   },
   modern: {
-    primary: '#b3261e',
-    accent: '#f2b705',
-    bg: '#fffaf3',
-    surface: '#ffffff',
-    text: '#1f1a17',
-    muted: '#5c534d',
-    open: '#1e7b34',
-    bannerBg: '#1f1a17',
-    bannerText: '#fffaf3',
+    primary: '#d62828',
+    accent: '#ffb703',
+    bg: '#0e0e10',
+    surface: '#1a1a1d',
+    text: '#f4f4f5',
+    muted: '#a1a1aa',
+    open: '#4ade80',
+    bannerBg: '#f4f4f5',
+    bannerText: '#0e0e10',
+    link: '#ff7b7b',
+    field: '#0e0e10',
+    ink: '#000000',
+    onAccent: '#0e0e10',
   },
   fresh: {
     primary: '#b3261e',
@@ -100,32 +116,48 @@ export const TEMPLATE_DEFAULTS: Record<TemplateName, Palette> = {
     open: '#1e7b34',
     bannerBg: '#1f1a17',
     bannerText: '#fffaf3',
+    link: '#b3261e',
+    field: '#ffffff',
+    ink: '#1f1a17',
+    onAccent: '#1f1a17',
   },
 };
 
 /** Text that sits on a primary fill (buttons, chips). */
 export const ON_PRIMARY = '#ffffff';
+/** Light text on the ink band (hero). */
+const INK_TEXT = '#fffaf3';
 
 /**
  * Template defaults + brand colours, made AA-safe for every pair the components use:
- * body text on bg/surface; muted text on bg/surface; white on primary; primary as text/links on
- * bg/surface; text on accent (badges, highlights); the open-status green on surface.
+ * text on bg/surface/fields; muted on bg/surface; white on primary; link on bg/surface;
+ * on-accent on accent; the open-status green on bg/surface; light text on the ink band.
  */
 export function resolvePalette(brand: Pick<Brand, 'template' | 'colors'>): Palette {
+  const defaults = TEMPLATE_DEFAULTS[brand.template];
   const colors = Object.fromEntries(
     Object.entries(brand.colors ?? {}).filter(([, v]) => v !== undefined),
   );
-  const base: Palette = { ...TEMPLATE_DEFAULTS[brand.template], ...colors };
+  const base: Palette = { ...defaults, ...colors };
+  // A brand primary on a light template also serves as the link colour; dark templates keep a
+  // lighter link derived from it.
+  const dark = luminance(base.bg) < 0.18;
+  const linkBase = colors['primary']
+    ? dark
+      ? mix(base.primary, '#ffffff', 0.35)
+      : base.primary
+    : defaults.link;
   const surfaces = [base.bg, base.surface];
-  const text = ensureContrast(base.text, surfaces);
-  const accent = ensureContrast(base.accent, [text]);
+  const text = ensureContrast(base.text, [...surfaces, base.field]);
   return {
     ...base,
     text,
-    accent,
-    primary: ensureContrast(base.primary, [ON_PRIMARY, ...surfaces]),
+    accent: ensureContrast(base.accent, [base.onAccent]),
+    primary: ensureContrast(base.primary, [ON_PRIMARY]),
+    link: ensureContrast(linkBase, surfaces),
     muted: ensureContrast(base.muted, surfaces),
     open: ensureContrast(base.open, surfaces),
+    ink: ensureContrast(base.ink, [INK_TEXT]),
     bannerText: ensureContrast(base.bannerText, [base.bannerBg]),
   };
 }
@@ -140,10 +172,16 @@ const VARS: Record<keyof Palette, string> = {
   open: '--color-open',
   bannerBg: '--color-banner-bg',
   bannerText: '--color-banner-text',
+  link: '--color-link',
+  field: '--color-field',
+  ink: '--color-ink',
+  onAccent: '--color-on-accent',
 };
 
-/** `:root{…}` overriding global.css; `--color-ink` follows the text colour. */
+/**
+ * Custom properties overriding the defaults in global.css. `:root:root` outranks global.css's
+ * `:root`, which Astro links after this inline style.
+ */
 export function paletteCss(p: Palette): string {
-  const decls = (Object.keys(VARS) as (keyof Palette)[]).map((k) => `${VARS[k]}:${p[k]}`);
-  return `:root{${[...decls, `--color-ink:${p.text}`].join(';')}}`;
+  return `:root:root{${(Object.keys(VARS) as (keyof Palette)[]).map((k) => `${VARS[k]}:${p[k]}`).join(';')}}`;
 }

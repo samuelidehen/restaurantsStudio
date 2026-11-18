@@ -65,7 +65,7 @@ export default function TotalsList({
           <dd>{money(totals.tipCents)}</dd>
         </div>
       )}
-      <div class="flex justify-between border-t border-black/10 pt-3 text-lg font-bold">
+      <div class="flex justify-between border-t border-line/10 pt-3 text-lg font-bold">
         <dt>{m.total}</dt>
         <dd data-testid={`${testId}-total`}>{money(totals.totalCents)}</dd>
       </div>

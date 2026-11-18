@@ -110,8 +110,8 @@ const fill = (tpl: string, params: Record<string, string | number>): string =>
 const submitter: OrderSubmitter = new DemoSubmitter();
 
 const inputClass =
-  'mt-1 block min-h-12 w-full rounded-xl border border-black/20 bg-white px-3 text-base aria-[invalid=true]:border-primary aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-primary';
-const cardClass = 'rounded-2xl bg-[var(--color-surface)] p-5 shadow-sm ring-1 ring-black/5';
+  'mt-1 block min-h-12 w-full rounded-xl border border-line/20 bg-[var(--color-field)] px-3 text-base aria-[invalid=true]:border-link aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-link';
+const cardClass = 'rounded-2xl bg-[var(--color-surface)] p-5 shadow-sm ring-1 ring-line/5';
 
 export default function Checkout(props: Props) {
   const { lang, currency, messages: m, pricing, links } = props;
@@ -186,7 +186,7 @@ export default function Checkout(props: Props) {
       'aria-invalid': text ? true : undefined,
       'aria-describedby': text ? `co-${name}-error` : undefined,
       error: text ? (
-        <p id={`co-${name}-error`} class="mt-1 text-sm font-semibold text-primary">
+        <p id={`co-${name}-error`} class="mt-1 text-sm font-semibold text-link">
           {text}
         </p>
       ) : null,
@@ -271,7 +271,7 @@ export default function Checkout(props: Props) {
           role="alert"
           class={
             errorCount || failed
-              ? 'rounded-2xl bg-primary/10 p-4 font-semibold text-primary ring-1 ring-primary'
+              ? 'rounded-2xl bg-primary/10 p-4 font-semibold text-link ring-1 ring-link'
               : 'sr-only'
           }
         >
@@ -288,8 +288,8 @@ export default function Checkout(props: Props) {
             {(['delivery', 'pickup'] as const).map((f) => (
               <label
                 key={f}
-                class={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary ${
-                  fulfilment === f ? 'bg-primary text-white' : 'hover:bg-black/5'
+                class={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-link ${
+                  fulfilment === f ? 'bg-primary text-white' : 'hover:bg-line/5'
                 }`}
               >
                 <input
@@ -543,8 +543,8 @@ export default function Checkout(props: Props) {
               return (
                 <label
                   key={p}
-                  class={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary ${
-                    active ? 'border-primary bg-primary text-white' : 'border-black/15'
+                  class={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-link ${
+                    active ? 'border-link bg-primary text-white' : 'border-line/15'
                   }`}
                 >
                   <input
@@ -561,8 +561,8 @@ export default function Checkout(props: Props) {
               );
             })}
             <label
-              class={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary ${
-                tipIsCustom ? 'border-primary bg-primary text-white' : 'border-black/15'
+              class={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-link ${
+                tipIsCustom ? 'border-link bg-primary text-white' : 'border-line/15'
               }`}
             >
               <input
@@ -609,7 +609,7 @@ export default function Checkout(props: Props) {
           {(['online', 'in-person'] as const).map((p) => (
             <label
               key={p}
-              class="clear-both flex min-h-12 cursor-pointer items-start gap-3 rounded-xl p-2 hover:bg-black/5"
+              class="clear-both flex min-h-12 cursor-pointer items-start gap-3 rounded-xl p-2 hover:bg-line/5"
             >
               <input
                 type="radio"
@@ -654,10 +654,7 @@ export default function Checkout(props: Props) {
           <h2 id="co-summary" class="font-display text-xl font-bold">
             {m.summary}
           </h2>
-          <a
-            href={links.cart}
-            class="text-sm font-semibold text-primary underline underline-offset-4"
-          >
+          <a href={links.cart} class="text-sm font-semibold text-link underline underline-offset-4">
             {m.edit}
           </a>
         </div>
@@ -675,7 +672,7 @@ export default function Checkout(props: Props) {
             </li>
           ))}
         </ul>
-        <div class="mt-4 border-t border-black/10 pt-4">
+        <div class="mt-4 border-t border-line/10 pt-4">
           <TotalsList
             lang={lang}
             currency={currency}
@@ -709,7 +706,7 @@ export default function Checkout(props: Props) {
             ),
           )}
         </p>
-        <p class="mt-2 rounded-xl bg-black/5 p-3 text-xs" data-testid="checkout-demo-note">
+        <p class="mt-2 rounded-xl bg-line/5 p-3 text-xs" data-testid="checkout-demo-note">
           {m.demoNote}
         </p>
       </section>

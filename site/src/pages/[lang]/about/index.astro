@@ -23,7 +23,7 @@ const terms = deliveryTerms(brand);
 const money = (cents: number) => formatCents(cents, lang, menu.currency);
 const PAYMENT: Record<string, MessageKey> = { Credit: 'payment.Credit', Cash: 'payment.Cash', Paypal: 'payment.Paypal' };
 const payment = restaurant.payment.map((p) => (PAYMENT[p] ? t(lang, PAYMENT[p]) : p)).join(', ');
-const card = 'rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-black/5';
+const card = 'rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-line/5';
 ---
 
 <Base

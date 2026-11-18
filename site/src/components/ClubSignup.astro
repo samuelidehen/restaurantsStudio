@@ -17,7 +17,7 @@ const [before = '', after = ''] = template(lang, 'club.privacy').split('{privacy
 ---
 
 <section aria-labelledby="club" class="mx-auto max-w-6xl px-4 pt-14">
-  <div class="rounded-3xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-black/5 sm:p-10">
+  <div class="rounded-3xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-line/5 sm:p-10">
     <h2 id="club" class="font-display text-3xl font-bold">{t(lang, 'club.title', { restaurant: restaurant.name })}</h2>
     <p class="mt-2 text-[var(--color-muted)]">{t(lang, 'club.text')}</p>
     <form method="dialog" class="mt-6 grid gap-4 sm:grid-cols-2" data-club-form novalidate>
@@ -27,7 +27,7 @@ const [before = '', after = ''] = template(lang, 'club.privacy').split('{privacy
           id="club-first-name"
           name="firstName"
           autocomplete="given-name"
-          class="mt-1 block min-h-12 w-full rounded-xl border border-black/20 bg-white px-3 text-base"
+          class="mt-1 block min-h-12 w-full rounded-xl border border-line/20 bg-[var(--color-field)] px-3 text-base"
         />
       </div>
       <div>
@@ -38,7 +38,7 @@ const [before = '', after = ''] = template(lang, 'club.privacy').split('{privacy
           type="email"
           required
           autocomplete="email"
-          class="mt-1 block min-h-12 w-full rounded-xl border border-black/20 bg-white px-3 text-base"
+          class="mt-1 block min-h-12 w-full rounded-xl border border-line/20 bg-[var(--color-field)] px-3 text-base"
         />
       </div>
       <label class="flex items-start gap-3 sm:col-span-2">

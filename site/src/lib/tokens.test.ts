@@ -33,15 +33,25 @@ describe('resolvePalette (T040)', () => {
     ['muted/bg', p.muted, p.bg],
     ['muted/surface', p.muted, p.surface],
     ['white/primary', ON_PRIMARY, p.primary],
-    ['primary/bg', p.primary, p.bg],
-    ['primary/surface', p.primary, p.surface],
-    ['text/accent', p.text, p.accent],
+    ['link/bg', p.link, p.bg],
+    ['link/surface', p.link, p.surface],
+    ['on-accent/accent', p.onAccent, p.accent],
+    ['text/field', p.text, p.field],
+    ['hero/ink', '#fffaf3', p.ink],
     ['open/surface', p.open, p.surface],
     ['banner', p.bannerText, p.bannerBg],
   ];
 
-  it('keeps the classic defaults unchanged (they already pass)', () => {
-    expect(resolvePalette({ template: 'classic' })).toEqual(TEMPLATE_DEFAULTS.classic);
+  it('keeps every template default unchanged (they already pass)', () => {
+    for (const template of ['classic', 'modern', 'fresh'] as const)
+      expect(resolvePalette({ template })).toEqual(TEMPLATE_DEFAULTS[template]);
+  });
+
+  it('dark template: a brand primary fills buttons but links use a lighter tint', () => {
+    const p = resolvePalette({ template: 'modern', colors: { primary: '#1d4ed8' } });
+    expect(p.primary).toBe('#1d4ed8');
+    expect(contrast(p.link, p.bg)).toBeGreaterThanOrEqual(AA);
+    expect(p.link).not.toBe(p.primary);
   });
 
   it('every UI pair passes AA for any brand colours', () => {
@@ -58,16 +68,17 @@ describe('resolvePalette (T040)', () => {
     ];
     for (let i = 0; i < 60; i++)
       hexes.push(`#${((i * 2654435761) >>> 8).toString(16).padStart(6, '0').slice(0, 6)}`);
-    for (const primary of hexes)
-      for (const accent of hexes.slice(0, 12)) {
-        const p = resolvePalette({ template: 'classic', colors: { primary, accent } });
-        for (const [name, fg, bg] of pairs(p)) {
-          expect(
-            contrast(fg, bg),
-            `${name} with primary ${primary}, accent ${accent}`,
-          ).toBeGreaterThanOrEqual(AA);
+    for (const template of ['classic', 'modern', 'fresh'] as const)
+      for (const primary of hexes)
+        for (const accent of hexes.slice(0, 12)) {
+          const p = resolvePalette({ template, colors: { primary, accent } });
+          for (const [name, fg, bg] of pairs(p)) {
+            expect(
+              contrast(fg, bg),
+              `${name} with primary ${primary}, accent ${accent}`,
+            ).toBeGreaterThanOrEqual(AA);
+          }
         }
-      }
   });
 
   it('a yellow brand primary is darkened for white button text', () => {
@@ -78,7 +89,7 @@ describe('resolvePalette (T040)', () => {
 
   it('renders CSS custom properties', () => {
     expect(paletteCss(TEMPLATE_DEFAULTS.classic)).toMatch(
-      /^:root\{--color-primary:#b3261e;.*--color-ink:#1f1a17\}$/,
+      /^:root:root\{--color-primary:#b3261e;.*--color-on-accent:#1f1a17\}$/,
     );
   });
 });

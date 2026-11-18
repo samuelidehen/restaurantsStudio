@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:modes": "tsx scripts/check-site-modes.ts",
+    "test:templates": "tsx scripts/check-templates.ts",
     "demo:build": "tsx scripts/build-demo.ts",
     "dev": "tsx scripts/dev-demo.ts",
     "fixtures:scrub": "tsx scripts/scrub-fixtures.ts",

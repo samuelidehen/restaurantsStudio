@@ -44,6 +44,7 @@ pnpm data:logos <slug…> # JSON-LD logo → assets/logo.png + assets/assets.jso
 pnpm data:fsa          # CSV → site/src/data/fsa-centroids.json (postal-code zone check, ADR-023)
 pnpm e2e               # playwright (serves dist/ with _headers applied)
 pnpm lhci              # Lighthouse CI budgets (constitution §5)
+pnpm test:templates    # builds the pilot in every template; axe + contrast + no overflow; screenshots → .cache/templates/
 ```
 Planned (Phase 1–6; see plan §9):
 ```

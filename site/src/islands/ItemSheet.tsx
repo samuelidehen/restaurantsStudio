@@ -117,7 +117,7 @@ export default function ItemSheet({ lang, currency, messages: m }: Props) {
       >
         {item && (
           <form method="dialog" onSubmit={submit} class="flex max-h-[90dvh] flex-col">
-            <header class="flex items-start gap-3 border-b border-black/10 p-5">
+            <header class="flex items-start gap-3 border-b border-line/10 p-5">
               <div class="min-w-0 flex-1">
                 <h2 id="sheet-title" class="font-display text-2xl font-bold">
                   {item.name[lang]}
@@ -130,7 +130,7 @@ export default function ItemSheet({ lang, currency, messages: m }: Props) {
                 type="button"
                 onClick={close}
                 aria-label={m.close}
-                class="grid size-11 shrink-0 place-items-center rounded-full bg-black/5 text-2xl leading-none"
+                class="grid size-11 shrink-0 place-items-center rounded-full bg-line/5 text-2xl leading-none"
               >
                 <span aria-hidden="true">×</span>
               </button>
@@ -156,7 +156,7 @@ export default function ItemSheet({ lang, currency, messages: m }: Props) {
                         class={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                           g.min > 0
                             ? 'bg-primary text-white'
-                            : 'bg-black/5 text-[var(--color-muted)]'
+                            : 'bg-line/5 text-[var(--color-muted)]'
                         }`}
                       >
                         {g.min > 0 ? m.required : m.optional}
@@ -164,11 +164,11 @@ export default function ItemSheet({ lang, currency, messages: m }: Props) {
                     </legend>
                     <p
                       id={`group-${g.id}-hint`}
-                      class={`text-sm ${invalid ? 'font-semibold text-primary' : 'text-[var(--color-muted)]'}`}
+                      class={`text-sm ${invalid ? 'font-semibold text-link' : 'text-[var(--color-muted)]'}`}
                     >
                       {invalid ? m.missing : hint}
                     </p>
-                    <div class="mt-2 divide-y divide-black/5">
+                    <div class="mt-2 divide-y divide-line/5">
                       {g.choices.map((c) => {
                         const checked = chosen.includes(c.id);
                         const full = !single && !checked && chosen.length >= g.max;
@@ -216,7 +216,7 @@ export default function ItemSheet({ lang, currency, messages: m }: Props) {
                     setNotes(e.currentTarget.value);
                   }}
                   aria-describedby="sheet-notes-hint"
-                  class="mt-2 w-full rounded-xl border border-black/15 p-3 text-base"
+                  class="mt-2 w-full rounded-xl border border-line/15 p-3 text-base"
                 />
                 <p id="sheet-notes-hint" class="text-sm text-[var(--color-muted)]">
                   {m.notesHint}
@@ -224,11 +224,11 @@ export default function ItemSheet({ lang, currency, messages: m }: Props) {
               </div>
             </div>
 
-            <footer class="flex items-center gap-3 border-t border-black/10 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <footer class="flex items-center gap-3 border-t border-line/10 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <div
                 role="group"
                 aria-label={m.quantity}
-                class="flex items-center rounded-full border border-black/15"
+                class="flex items-center rounded-full border border-line/15"
               >
                 <button
                   type="button"

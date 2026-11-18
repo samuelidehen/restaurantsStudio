@@ -32,7 +32,7 @@ export default function ReorderCard({ lang, slug, cartHref, messages: m }: Props
   return (
     <section
       aria-labelledby="reorder-title"
-      class="mt-6 rounded-2xl bg-[var(--color-surface)] p-4 shadow-sm ring-1 ring-black/5"
+      class="mt-6 rounded-2xl bg-[var(--color-surface)] p-4 shadow-sm ring-1 ring-line/5"
       data-testid="reorder"
     >
       <h2 id="reorder-title" class="font-semibold">

@@ -84,7 +84,7 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
     </div>
     <div class="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:py-20 md:grid-cols-[1fr_auto]">
       <div>
-        <OpenStatus lang={lang} class="rounded-full bg-[#fffaf3] px-3 py-1" />
+        <OpenStatus lang={lang} class="rounded-full bg-[var(--color-surface)] px-3 py-1 text-[var(--color-text)]" />
         <h1 class="mt-4 font-display text-5xl leading-[1.05] font-bold tracking-tight text-balance sm:text-7xl">
           {restaurant.name}
         </h1>
@@ -114,7 +114,7 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
   <!-- Deal strip -->
   {
     offers.length > 0 && (
-      <section aria-labelledby="deals" class="bg-accent text-[var(--color-ink)]">
+      <section aria-labelledby="deals" class="bg-accent text-[var(--color-on-accent)]">
         <h2 id="deals" class="sr-only">{t(lang, 'home.dealsTitle')}</h2>
         <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:flex-row sm:items-center sm:gap-8">
           {offers.map((o) => (
@@ -144,7 +144,7 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
             <li class="w-64 shrink-0 snap-start">
               <a
                 href={`${menuHref}#item-${item.id}`}
-                class="flex h-full flex-col rounded-2xl border border-black/10 bg-[var(--color-surface)] p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                class="flex h-full flex-col rounded-2xl border border-line/10 bg-[var(--color-surface)] p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
                 <h3 class="font-display text-xl font-semibold">{item.name[lang]}</h3>
                 {item.description && (
@@ -173,8 +173,8 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
     <ol class="mt-6 grid gap-4 md:grid-cols-3">
       {
         why.map((w, i) => (
-          <li class="rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-black/5">
-            <span aria-hidden="true" class="font-display text-4xl font-bold text-primary">
+          <li class="rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-line/5">
+            <span aria-hidden="true" class="font-display text-4xl font-bold text-link">
               {String(i + 1).padStart(2, '0')}
             </span>
             <h3 class="mt-2 text-lg font-semibold">{w.title}</h3>
@@ -188,15 +188,15 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
   {
     brand.showAppComparison && (
       <section class="mx-auto max-w-6xl px-4 pt-8" data-testid="compare">
-        <div class="overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-sm ring-1 ring-black/5">
+        <div class="overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-sm ring-1 ring-line/5">
           <table class="w-full text-left text-sm sm:text-base">
             <caption class="px-4 pt-4 text-left font-display text-xl font-bold sm:px-6">{t(lang, 'compare.caption')}</caption>
             <thead>
-              <tr class="border-b border-black/10">
+              <tr class="border-b border-line/10">
                 <th scope="col" class="p-3 sm:px-6">
                   <span class="sr-only">{t(lang, 'compare.feature')}</span>
                 </th>
-                <th scope="col" class="p-3 font-semibold text-primary">{t(lang, 'compare.direct')}</th>
+                <th scope="col" class="p-3 font-semibold text-link">{t(lang, 'compare.direct')}</th>
                 <th scope="col" class="p-3 font-semibold text-[var(--color-muted)]">{t(lang, 'compare.apps')}</th>
               </tr>
             </thead>
@@ -206,7 +206,7 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
                 deliveryFee: money(terms.feeCents),
                 freeOver: money(terms.freeOverCents),
               }).map((row) => (
-                <tr class="border-b border-black/5 last:border-0">
+                <tr class="border-b border-line/5 last:border-0">
                   <th scope="row" class="p-3 font-medium sm:px-6">{row.label}</th>
                   <td class="p-3 font-semibold">{row.direct}</td>
                   <td class="p-3 text-[var(--color-muted)]">{row.apps}</td>
@@ -224,7 +224,7 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
   <section aria-labelledby="menu-teaser" class="mx-auto max-w-6xl px-4 pt-14">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <h2 id="menu-teaser" class="font-display text-3xl font-bold sm:text-4xl">{t(lang, 'home.menuTitle')}</h2>
-      <a href={menuHref} class="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+      <a href={menuHref} class="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4">
         {t(lang, 'home.menuAll')}
       </a>
     </div>
@@ -234,7 +234,7 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
           <li>
             <a
               href={`${menuHref}#${s.id}`}
-              class="flex min-h-20 flex-col justify-between rounded-xl border border-black/10 bg-[var(--color-surface)] p-4 hover:border-primary"
+              class="flex min-h-20 flex-col justify-between rounded-xl border border-line/10 bg-[var(--color-surface)] p-4 hover:border-link"
             >
               <span class="font-semibold first-letter:uppercase">{s.name[lang].toLocaleLowerCase(lang)}</span>
               <span class="text-sm text-[var(--color-muted)]">{t(lang, 'home.menuCount', { count: s.items.length })}</span>
@@ -249,7 +249,7 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
   <section aria-labelledby="visit" class="mx-auto max-w-6xl px-4 pt-14">
     <h2 id="visit" class="font-display text-3xl font-bold sm:text-4xl">{t(lang, 'home.visitTitle')}</h2>
     <div class="mt-6 grid gap-6 md:grid-cols-2">
-      <div class="rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-black/5">
+      <div class="rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-line/5">
         <OpenStatus lang={lang} />
         <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
           {
@@ -262,7 +262,7 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
           }
         </dl>
       </div>
-      <div class="flex flex-col justify-between gap-4 rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-black/5">
+      <div class="flex flex-col justify-between gap-4 rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-line/5">
         <div class="flex items-start gap-4">
           <svg aria-hidden="true" viewBox="0 0 120 120" class="size-24 shrink-0">
             <circle cx="60" cy="60" r="56" fill="var(--color-primary)" opacity="0.12"></circle>
@@ -298,7 +298,7 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
   <section aria-labelledby="reviews" class="mx-auto max-w-6xl px-4 pt-14">
     <div class="rounded-3xl bg-primary px-6 py-10 text-white sm:px-12">
       <h2 id="reviews" class="font-display text-3xl font-bold">{t(lang, 'home.reviewsTitle')}</h2>
-      <p class="mt-2 max-w-2xl text-white/90">{t(lang, 'home.reviewsText')}</p>
+      <p class="mt-2 max-w-2xl text-white">{t(lang, 'home.reviewsText')}</p>
       <a
         href={reviewsHref(restaurant)}
         rel="noopener"

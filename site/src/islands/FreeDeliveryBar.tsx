@@ -23,13 +23,13 @@ export default function FreeDeliveryBar({
   const pct = Math.min(100, Math.round((totals.subtotalCents / thresholdCents) * 100));
   return (
     <div
-      class="rounded-2xl bg-[var(--color-surface)] p-4 shadow-sm ring-1 ring-black/5"
+      class="rounded-2xl bg-[var(--color-surface)] p-4 shadow-sm ring-1 ring-line/5"
       data-testid="free-delivery"
     >
       <p aria-live="polite" class={`font-semibold ${left === 0 ? 'text-[var(--color-open)]' : ''}`}>
         {left === 0 ? m.done : m.left.replace('{amount}', formatCents(left, lang, currency))}
       </p>
-      <div aria-hidden="true" class="mt-2 h-2.5 overflow-hidden rounded-full bg-black/10">
+      <div aria-hidden="true" class="mt-2 h-2.5 overflow-hidden rounded-full bg-line/10">
         <div
           class={`h-full rounded-full transition-[width] duration-300 ${left === 0 ? 'bg-[var(--color-open)]' : 'bg-primary'}`}
           style={{ width: `${String(pct)}%` }}

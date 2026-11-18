@@ -71,7 +71,7 @@ export default function Cart({
     return (
       <div
         aria-hidden="true"
-        class="min-h-44 rounded-2xl bg-[var(--color-surface)] shadow-sm ring-1 ring-black/5"
+        class="min-h-44 rounded-2xl bg-[var(--color-surface)] shadow-sm ring-1 ring-line/5"
       />
     );
   }
@@ -79,7 +79,7 @@ export default function Cart({
   if (lines.length === 0) {
     return (
       <div
-        class="min-h-44 rounded-2xl bg-[var(--color-surface)] p-8 text-center shadow-sm ring-1 ring-black/5"
+        class="min-h-44 rounded-2xl bg-[var(--color-surface)] p-8 text-center shadow-sm ring-1 ring-line/5"
         data-testid="cart-empty"
       >
         <p class="text-lg">{m.empty}</p>
@@ -96,14 +96,14 @@ export default function Cart({
   return (
     <div class="grid gap-6 md:grid-cols-[1fr_22rem] md:items-start">
       <div class="min-w-0 space-y-4">
-        <fieldset class="rounded-2xl bg-[var(--color-surface)] p-2 shadow-sm ring-1 ring-black/5">
+        <fieldset class="rounded-2xl bg-[var(--color-surface)] p-2 shadow-sm ring-1 ring-line/5">
           <legend class="sr-only">{m.fulfilment}</legend>
           <div class="grid grid-cols-2 gap-2">
             {(['delivery', 'pickup'] as const).map((f) => (
               <label
                 key={f}
-                class={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary ${
-                  fulfilment === f ? 'bg-primary text-white' : 'hover:bg-black/5'
+                class={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-link ${
+                  fulfilment === f ? 'bg-primary text-white' : 'hover:bg-line/5'
                 }`}
               >
                 <input
@@ -132,7 +132,7 @@ export default function Cart({
           />
         )}
         <section aria-label={m.items}>
-          <ul class="divide-y divide-black/10 rounded-2xl bg-[var(--color-surface)] shadow-sm ring-1 ring-black/5">
+          <ul class="divide-y divide-line/10 rounded-2xl bg-[var(--color-surface)] shadow-sm ring-1 ring-line/5">
             {lines.map((line) => {
               const name = line.name[lang];
               return (
@@ -153,7 +153,7 @@ export default function Cart({
                     <div
                       role="group"
                       aria-label={fill(m.qtyOf, { item: name })}
-                      class="mt-2 inline-flex items-center rounded-full border border-black/15"
+                      class="mt-2 inline-flex items-center rounded-full border border-line/15"
                     >
                       <button
                         type="button"
@@ -211,7 +211,7 @@ export default function Cart({
               {suggestions.map((item) => (
                 <li
                   key={item.id}
-                  class="flex w-44 shrink-0 snap-start flex-col justify-between gap-3 rounded-2xl bg-[var(--color-surface)] p-4 shadow-sm ring-1 ring-black/5"
+                  class="flex w-44 shrink-0 snap-start flex-col justify-between gap-3 rounded-2xl bg-[var(--color-surface)] p-4 shadow-sm ring-1 ring-line/5"
                 >
                   <p class="font-semibold">{item.name[lang]}</p>
                   <div class="flex items-center justify-between">
@@ -251,7 +251,7 @@ export default function Cart({
         </p>
         <a
           href={menuHref}
-          class="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4"
+          class="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4"
         >
           {m.continue}
         </a>
@@ -259,7 +259,7 @@ export default function Cart({
 
       <section
         aria-labelledby="cart-summary"
-        class="rounded-2xl bg-[var(--color-surface)] p-5 shadow-sm ring-1 ring-black/5 md:sticky md:top-20"
+        class="rounded-2xl bg-[var(--color-surface)] p-5 shadow-sm ring-1 ring-line/5 md:sticky md:top-20"
       >
         <h2 id="cart-summary" class="font-display text-xl font-bold">
           {m.summary}

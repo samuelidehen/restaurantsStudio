@@ -46,7 +46,7 @@ export default function Confirmation({ lang, slug, currency, messages: m, homeHr
     }
   }, []);
   const money = (cents: number) => formatCents(cents, lang, currency);
-  const card = 'min-h-44 rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-black/5';
+  const card = 'min-h-44 rounded-2xl bg-[var(--color-surface)] p-6 shadow-sm ring-1 ring-line/5';
 
   if (data === undefined) return <div aria-hidden="true" class={card} />;
   if (data === null) {
@@ -96,7 +96,7 @@ export default function Confirmation({ lang, slug, currency, messages: m, homeHr
         {fill(m.number, { number: data.orderNumber })}
       </p>
       <p class="text-lg">{when}</p>
-      <ul class="space-y-1 border-t border-black/10 pt-4">
+      <ul class="space-y-1 border-t border-line/10 pt-4">
         {data.lines.map((l, i) => (
           <li key={i}>
             {l.qty} × {l.name[lang]}
@@ -111,7 +111,7 @@ export default function Confirmation({ lang, slug, currency, messages: m, homeHr
       </ul>
       {data.totals.discountCents > 0 && (
         <p
-          class="flex justify-between border-t border-black/10 pt-4 text-[var(--color-open)]"
+          class="flex justify-between border-t border-line/10 pt-4 text-[var(--color-open)]"
           data-testid="confirmation-discount"
         >
           <span>
@@ -120,14 +120,14 @@ export default function Confirmation({ lang, slug, currency, messages: m, homeHr
           <span>−{money(data.totals.discountCents)}</span>
         </p>
       )}
-      <p class="flex justify-between border-t border-black/10 pt-4 text-lg font-bold">
+      <p class="flex justify-between border-t border-line/10 pt-4 text-lg font-bold">
         <span>{m.total}</span>
         <span data-testid="confirmation-total">{money(data.totals.totalCents)}</span>
       </p>
       <p class="text-sm">
         {data.payment === 'online' ? m.payOnline : m[`payInPerson.${data.fulfilment}`]}
       </p>
-      <p class="rounded-xl bg-black/5 p-3 text-sm" data-testid="confirmation-demo-note">
+      <p class="rounded-xl bg-line/5 p-3 text-sm" data-testid="confirmation-demo-note">
         {m.demo}
       </p>
       <a

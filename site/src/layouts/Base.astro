@@ -45,7 +45,7 @@ const favicon = logo ? await getImage({ src: logo, width: 64, height: 64, fit: '
 ---
 
 <!doctype html>
-<html lang={lang === 'fr' ? 'fr-CA' : 'en-CA'} data-slug={restaurant.slug}>
+<html lang={lang === 'fr' ? 'fr-CA' : 'en-CA'} data-slug={restaurant.slug} data-template={brand.template}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

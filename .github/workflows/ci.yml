@@ -40,6 +40,8 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: E2E (demo safety + axe)
         run: pnpm e2e
+      - name: Every template, axe + layout (builds each)
+        run: pnpm test:templates
       - name: Lighthouse budgets
         run: pnpm lhci
 
