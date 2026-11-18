@@ -234,5 +234,5 @@ Lead { slug; status: 'not-contacted'|'demo-built'|'pitched'|'follow-up'|'won'|'l
 ## 12. CI pipeline (T006)
 GitHub Actions, `.github/workflows/ci.yml`, on every push and pull request:
 `pnpm install --frozen-lockfile` → `lint` → `typecheck` → `test` (Vitest) → `demo:build ozias-pizza` → `e2e` (Playwright, Chromium) → `lhci` (Lighthouse budgets from constitution §5).
-Since T020, CI builds the real pilot demo (`pnpm demo:build ozias-pizza`, from the committed `content/`) and runs e2e and Lighthouse against `dist/ozias-pizza-<token>/`. (Before T020 it used a static "empty demo" fixture.)
+The local server (`scripts/serve-dist.ts`) applies `dist/_headers` and gzips text like Cloudflare Pages does, so Lighthouse times realistic transfers. Since T020, CI builds the real pilot demo (`pnpm demo:build ozias-pizza`, from the committed `content/`) and runs e2e and Lighthouse against `dist/ozias-pizza-<token>/`. (Before T020 it used a static "empty demo" fixture.)
 

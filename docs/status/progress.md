@@ -12,7 +12,7 @@
 |---|---|---|---|
 | 0 Setup & context | ✅ done | 6/6 | Gate 2 approved |
 | 1 Data pipeline | ✅ done | 8/8 | Gate 3 ✅ |
-| 2 Site core | in progress | 5/10 | T020–T024 |
+| 2 Site core | in progress | 6/10 | T020–T025 |
 | 3 Sales & SEO | not started | 0/8 | |
 | 4 Templates | not started | 0/5 | |
 | 5 Pitch kit | not started | 0/5 | |
@@ -20,7 +20,7 @@
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T025 ItemSheet island
+T026 Cart island
 
 ## Resolved 2026-11-18
 - ✅ Studio name: Haven Studios (ADR-004)

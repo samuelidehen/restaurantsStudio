@@ -9,7 +9,9 @@ test.describe('menu page (T024)', () => {
     const nature = page.locator('#item-127273');
     await expect(nature).toContainText('Pizza Nature');
     await expect(nature).toContainText('À partir de 15,49 $');
-    await expect(nature.getByRole('button', { name: 'Ajouter Pizza Nature' })).toBeVisible();
+    await expect(
+      nature.getByRole('button', { name: 'Ajouter Pizza Nature, à partir de 15,49 $' }),
+    ).toBeVisible();
   });
 
   test('items without a price offer a call instead of add', async ({ page }) => {
@@ -40,11 +42,13 @@ test.describe('menu page (T024)', () => {
     expect(await visible.count()).toBeGreaterThan(0);
     await expect(page.locator('#pasta-21')).toBeVisible();
     await expect(page.locator('#burgers-26')).toBeHidden();
-    await expect(page.getByRole('status')).toHaveText(/\d+ résultat/);
+    await expect(page.locator('#menu-search-status')).toHaveText(/\d+ résultat/);
 
     await search.fill('klingon');
     await expect(page.locator('[data-item]:visible')).toHaveCount(0);
-    await expect(page.getByRole('status')).toHaveText('Aucun plat ne correspond à « klingon ».');
+    await expect(page.locator('#menu-search-status')).toHaveText(
+      'Aucun plat ne correspond à « klingon ».',
+    );
 
     await search.fill('');
     await expect(page.locator('[data-item]:visible')).toHaveCount(170);

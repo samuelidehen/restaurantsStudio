@@ -1,9 +1,11 @@
 // Minimal static server for dist/ that applies the `/*` rules from dist/_headers,
-// so local e2e and Lighthouse runs see the same headers as Cloudflare Pages.
+// so local e2e and Lighthouse runs see the same headers as Cloudflare Pages. Text is gzipped, as
+// Cloudflare always compresses it; otherwise Lighthouse would time an uncompressed transfer.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { gzipSync } from 'node:zlib';
 
 const { values } = parseArgs({
   options: { port: { type: 'string', default: '4321' }, dir: { type: 'string', default: 'dist' } },
@@ -52,8 +54,17 @@ createServer((req, res) => {
     res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
     return;
   }
-  res.writeHead(200, { 'Content-Type': MIME[extname(file)] ?? 'application/octet-stream' });
-  res.end(readFileSync(file));
+  const type = MIME[extname(file)] ?? 'application/octet-stream';
+  const body = readFileSync(file);
+  const compress =
+    /^(text\/|application\/json|image\/svg)/.test(type) &&
+    /\bgzip\b/.test(req.headers['accept-encoding'] ?? '');
+  res.writeHead(200, {
+    'Content-Type': type,
+    Vary: 'Accept-Encoding',
+    ...(compress ? { 'Content-Encoding': 'gzip' } : {}),
+  });
+  res.end(compress ? gzipSync(body) : body);
 }).listen(Number(values.port), () => {
   console.log(`Serving ${root} on http://localhost:${values.port}`);
 });

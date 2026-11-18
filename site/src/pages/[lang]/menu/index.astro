@@ -1,5 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import ItemSheet from '../../../islands/ItemSheet';
+import type { SheetItem } from '../../../lib/cart';
 import { LOCALES, t, type Lang } from '../../../i18n/i18n';
 import { capitalize, searchKey, sentenceCase, telHref } from '../../../lib/format';
 import { activeOffers } from '../../../lib/home';
@@ -15,6 +17,42 @@ const { restaurant, menu } = getSite();
 const money = (cents: number) => formatCents(cents, lang, menu.currency);
 const count = menu.sections.reduce((n, s) => n + s.items.length, 0);
 const deal = activeOffers(restaurant, new Date())[0];
+// What the item sheet needs, for orderable items only; read by the island from #sheet-items.
+const sheetItems: Record<string, SheetItem> = Object.fromEntries(
+  menu.sections.flatMap((s) =>
+    s.items.flatMap((i) =>
+      i.priceCents === null
+        ? []
+        : [
+            [
+              i.id,
+              {
+                id: i.id,
+                name: { fr: capitalize(i.name.fr), en: capitalize(i.name.en) },
+                ...(i.description ? { description: i.description } : {}),
+                priceCents: i.priceCents,
+                options: i.options.map(({ id, name, min, max, choices }) => ({ id, name, min, max, choices })),
+              },
+            ],
+          ],
+    ),
+  ),
+);
+const sheetMessages = {
+  close: t(lang, 'sheet.close'),
+  quantity: t(lang, 'sheet.quantity'),
+  decrease: t(lang, 'sheet.decrease'),
+  increase: t(lang, 'sheet.increase'),
+  notes: t(lang, 'sheet.notes'),
+  notesHint: t(lang, 'sheet.notesHint'),
+  required: t(lang, 'sheet.required'),
+  optional: t(lang, 'sheet.optional'),
+  chooseOne: t(lang, 'sheet.chooseOne'),
+  chooseUpTo: t(lang, 'sheet.chooseUpTo', { max: '{max}' }),
+  addToCart: t(lang, 'sheet.addToCart', { price: '{price}' }),
+  added: t(lang, 'sheet.added', { item: '{item}' }),
+  missing: t(lang, 'sheet.missing'),
+};
 const searchMessages = {
   results: t(lang, 'menu.results', { count: '{count}' }),
   none: t(lang, 'menu.noResults', { query: '{query}' }),
@@ -129,7 +167,12 @@ const searchMessages = {
                       <button
                         type="button"
                         data-add-item={item.id}
-                        aria-label={t(lang, 'menu.add', { item: capitalize(item.name[lang]) })}
+                        aria-label={t(lang, 'menu.add', {
+                          item: capitalize(item.name[lang]),
+                          price: item.priceIsFrom
+                            ? t(lang, 'menu.from', { price: money(item.priceCents) }).toLocaleLowerCase(lang)
+                            : money(item.priceCents),
+                        })}
                         class="inline-flex size-11 items-center justify-center rounded-full bg-primary text-white shadow hover:brightness-110"
                       >
                         <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -146,6 +189,8 @@ const searchMessages = {
       ))
     }
   </div>
+  <script type="application/json" id="sheet-items" set:html={JSON.stringify(sheetItems).replace(/</g, '\\u003c')} />
+  <ItemSheet client:load lang={lang} currency={menu.currency} messages={sheetMessages} />
 </Base>
 
 <script>

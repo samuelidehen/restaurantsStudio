@@ -45,7 +45,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T022** Layout: header, language toggle, sticky mobile Order/Call bar, footer with name/address/phone (NAP), **demo banner**, noindex meta + `_headers`.
 - [x] **T023** Home page sections (plan §7).
 - [x] **T024** Menu page: category chips + scroll-spy, search, item cards.
-- [ ] **T025** `ItemSheet` island: options, quantity, notes, add to cart; accessible dialog.
+- [x] **T025** `ItemSheet` island: options, quantity, notes, add to cart; accessible dialog.
 - [ ] **T026** `Cart` island + `lib/cart.ts`: persisted per slug; totals with discount, fee, threshold, tip, taxes.
 - [ ] **T027** Checkout: pickup/delivery, `DeliveryCheck` (radius), time slots from hours, tip, summary. Submit goes through the `OrderSubmitter` interface with the `DemoSubmitter` implementation, then shows the confirmation page. The validated `OrderPayload` schema lives in `packages/schema` (FR-PROD-1).
 - [ ] **T028** About/contact, catering, privacy (Law 25), terms pages.
