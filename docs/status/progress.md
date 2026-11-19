@@ -2,10 +2,10 @@
 
 > Updated by the agent at the end of every task and session. The owner reads this first.
 
-**Active spec:** 001-demo-site-factory
-**Current phase:** 7 — Pilot & learn
-**Next gate:** 🚦 owner approves the spec 002 draft (then plan.md, then tasks.md).
-**Last updated:** 2026-11-19 (T070 done)
+**Active spec:** 002-production-ordering (spec approved, ADR-033; plan drafted). 001 is complete.
+**Current phase:** 002 planning
+**Next gate:** 🚦 owner approves `specs/002-production-ordering/plan.md`, then tasks.md
+**Last updated:** 2026-11-19 (spec 001 complete; spec 002 approved)
 
 ## Snapshot
 | Phase | Status | Tasks done | Notes |
@@ -17,10 +17,10 @@
 | 4 Templates | ✅ done | 7/7 | Gate 5 ✅ (ADR-027); T045–T046 food photos (ADR-029) |
 | 5 Pitch kit | ✅ done | 5/5 | T050–T054 (ADR-028); studio contact set (ADR-030) |
 | 6 Batch & deploy | ✅ done | 3/3 | Gate 6 ✅ (ADR-030); live on haven-demos.pages.dev |
-| 7 Pilot | 🚦 spec 002 approval | 1/2 | T070 pilot review (ADR-031); retrospective done; spec 002 drafted (ADR-032) |
+| 7 Pilot | ✅ done | 2/2 | T070 pilot review (ADR-031); T071 retrospective + spec 002 (ADR-032, ADR-033) |
 
 ## In progress
-T071: spec 002 draft written (`specs/002-production-ordering/spec.md`); awaiting owner approval
+Spec 002 plan drafted; awaiting owner approval before tasks.md.
 
 ## Resolved
 - ✅ Gate 6 approved; One-time PIN login added; studio email and website set, no phone (ADR-030)

@@ -136,3 +136,9 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Gotcha: `pnpm qa` reuses existing builds, so run `pnpm demo:build` after a data change first.
 - T071: retrospective in `decisions.md`. No pitch outcomes yet: all 10 leads are `demo-built`. The spec 002 interview answers are recorded (ADR-032), and `specs/002-production-ordering/spec.md` is drafted with 11 `[NEEDS CLARIFICATION]` points.
 - Next: the owner approves or edits the spec 002 draft → plan.md → tasks.md. T071 closes when the spec is approved; pitch outcomes are recorded with `pnpm lead` as they happen.
+
+## 2026-11-19: Spec 001 complete; spec 002 approved, plan drafted
+- The owner approved spec 002 and asked for the agent's suggestions on the open points (ADR-033). Among them: re-alert at 5 minutes and tell the operator at 10; a flat delivery fee; own drivers supported; data kept 6 years, with customer contact details erased after 90 days; a weekly emailed report; 99.9% uptime.
+- T071 closed. Spec 001 is complete (all phases done).
+- `specs/002-production-ordering/plan.md` drafted: one `haven-orders` Worker with D1; Stripe Connect Standard with hosted Checkout; DoorDash Drive behind a courier adapter (Uber Direct as fallback); Twilio SMS; Resend email; a paired tablet kitchen screen; `/ops` behind Access; a Pages project per live restaurant; 8 phases with gates.
+- Next: owner approval of the plan → tasks.md.

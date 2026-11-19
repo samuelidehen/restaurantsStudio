@@ -278,3 +278,18 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
   - **Marketing:** opt-in consent only, with an export.
   - **Domain:** the restaurant's existing domain.
 - Consequences: Courier delivery replaces spec 001's restaurant-driver model (own zone and fee) as the live delivery mode. Open points are marked `[NEEDS CLARIFICATION]` in the spec.
+
+## ADR-033: Spec 002 approved; open points resolved
+- Date: 2026-11-19 · Status: accepted (owner: "Spec approved, go with your suggestions for the open points")
+- Decision:
+  - **Unaccepted orders:** the restaurant is alerted again at 5 minutes; the operator is told at 10 minutes.
+  - **First-launch target:** 100 online orders in the first 60 days, with none lost.
+  - **Delivery fee:** a flat fee set by the restaurant. The restaurant absorbs any difference from the courier's price, and its report shows courier costs.
+  - **Own drivers:** supported as an alternative to couriers (zone and fee, as in the demo).
+  - **Retention:** orders are kept 6 years. Customer contact details are erased after 90 days, unless the customer opted in to marketing.
+  - **Menu changes:** same day if asked before 15:00. Sold-out items and pausing are instant, from the kitchen screen.
+  - **Owner reporting:** a weekly emailed report with a spreadsheet; no owner login.
+  - **Availability:** 99.9% monthly during opening hours, monitored automatically; support replies within 1 hour during opening hours.
+  - **Law 25:** the restaurant is the responsible party and Haven Studios its processor, under a written agreement. A lawyer reviews it before launch.
+  - **Fees:** one plan, billed outside the site.
+- Consequences: Spec 002 has no open markers. T071 is complete and spec 002 becomes the active spec; `plan.md` is next and needs the owner's approval.

@@ -7,7 +7,7 @@ A factory that turns public restaurant data (name, address, hours, menu) into fa
 1. `specs/constitution.md`: the non-negotiable rules (demo safety, Quebec-first, quality budgets).
 2. `docs/status/progress.md`: where we are and what's blocked.
 3. The tail of `docs/status/session-log.md`: what happened last time and what's next.
-4. The active spec folder: `specs/001-demo-site-factory/{spec,plan,tasks}.md`.
+4. The active spec folder named in `progress.md` (now `specs/002-production-ordering/`; 001 is complete).
 5. `docs/status/decisions.md` when touching architecture.
 
 ## Spec-Driven Development workflow (mandatory)
