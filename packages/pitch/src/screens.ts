@@ -44,6 +44,15 @@ export async function captureScreens(
       const file = join(outDir, screenFile(name, screen));
       // Let web fonts and lazy images settle so the shot matches what a visitor sees.
       await page.evaluate('document.fonts.ready');
+      // Library photos are deferred until after load (ADR-029): wait for them, then for the ones on screen.
+      await page.waitForFunction('!document.querySelector("img[data-photo]")', null, {
+        timeout: 10_000,
+      });
+      await page.waitForFunction(
+        `[...document.images].every((i) => { const r = i.getBoundingClientRect(); return r.bottom < 0 || r.top > innerHeight || i.complete; })`,
+        null,
+        { timeout: 10_000 },
+      );
       await page.screenshot({ path: file, animations: 'disabled' });
       written.push(file);
     };

@@ -1,0 +1,130 @@
+---
+// A library food photo (ADR-029): responsive AVIF/WebP, lazy unless it's the page's first view.
+// `defer` (WebP): sources are set only once the page has loaded and gone idle, so a screenful of
+// thumbnails can't compete with the LCP element (constitution §5: LCP < 2 s on 4G); they then load
+// lazily, so only photos near the viewport are fetched.
+import { getImage, Picture } from 'astro:assets';
+import type { Lang } from '../i18n/i18n';
+import type { ImageMetadata } from 'astro';
+import { hash } from '../lib/photos';
+import { sentPhotoSets, type Photo } from '../lib/site-photos';
+
+interface Props {
+  photo: Photo;
+  lang: Lang;
+  widths: number[];
+  sizes: string;
+  class?: string;
+  eager?: boolean;
+  defer?: boolean;
+  /** Decorative next to a heading that already names the dish. */
+  decorative?: boolean;
+  /** Lower for photos under an overlay or above the fold (LCP budget). */
+  quality?: number;
+  /** Crop to this shape (width / height) at build time instead of shipping hidden pixels. */
+  aspect?: number;
+}
+
+const {
+  photo,
+  lang,
+  widths,
+  sizes,
+  class: className,
+  eager = false,
+  defer = false,
+  decorative = false,
+  quality = 70,
+  aspect,
+} = Astro.props;
+const largest = Math.max(...widths);
+const crop = aspect
+  ? { width: largest, height: Math.round(largest / aspect), fit: 'cover' as const }
+  : {};
+const alt = decorative ? '' : photo.alt[lang];
+
+// Deferred photos name their sources once per page: the thumbnails of a long menu repeat a few
+// dozen photos, and spelling every srcset out each time made the HTML ~50% heavier.
+const key = defer
+  ? `${(photo.src as ImageMetadata & { src: string }).src}|${widths.join(',')}|${String(aspect ?? '')}|${String(quality)}`
+  : '';
+const seen = (sentPhotoSets[Astro.url.pathname] ??= new Set<string>());
+const firstOnPage = defer && !seen.has(key);
+if (firstOnPage) seen.add(key);
+const shape = (width: number) =>
+  aspect ? { width, height: Math.round(width / aspect), fit: 'cover' as const } : { width };
+const set = firstOnPage
+  ? {
+      srcset: (
+        await Promise.all(
+          widths.map((w) => getImage({ src: photo.src, format: 'webp', quality, ...shape(w) })),
+        )
+      )
+        .map((image, i) => `${image.src} ${String(widths[i])}w`)
+        .join(', '),
+      src: (await getImage({ src: photo.src, format: 'webp', quality, ...crop })).src,
+    }
+  : undefined;
+const box = shape(largest);
+const height = aspect ? box.height : Math.round((largest * photo.src.height) / photo.src.width);
+const id = defer ? `p${String(hash(key))}` : '';
+// Shown until the photo is set: no broken-image icon, and too small to count as LCP.
+const PENDING = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+---
+
+{
+  defer ? (
+    <>
+      {set && <script type="application/json" data-photo-set={id} set:html={JSON.stringify(set)} />}
+      <img
+        src={PENDING}
+        data-photo={id}
+        alt={alt}
+        width={largest}
+        height={height}
+        sizes={sizes}
+        class:list={[className, 'bg-line/5']}
+        loading="lazy"
+        decoding="async"
+      />
+    </>
+  ) : (
+    <Picture
+      src={photo.src}
+      alt={alt}
+      widths={widths}
+      {...crop}
+      sizes={sizes}
+      formats={['avif', 'webp']}
+      quality={quality}
+      class={className}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+    />
+  )
+}
+
+<script>
+  const show = () => {
+    const sets = new Map<string, { srcset: string; src: string }>();
+    for (const el of document.querySelectorAll<HTMLElement>('[data-photo-set]'))
+      sets.set(el.dataset['photoSet'] ?? '', JSON.parse(el.textContent || '{}') as never);
+    for (const img of document.querySelectorAll<HTMLImageElement>('img[data-photo]')) {
+      const set = sets.get(img.dataset['photo'] ?? '');
+      if (!set) continue;
+      img.srcset = set.srcset;
+      img.src = set.src;
+      img.removeAttribute('data-photo');
+    }
+  };
+  // A beat after load, then the next idle moment: the first screen's text and buttons have painted.
+  const later = () => {
+    setTimeout(() => {
+      if ('requestIdleCallback' in window) requestIdleCallback(show, { timeout: 1000 });
+      else show();
+    }, 600);
+  };
+  if (document.readyState === 'complete') later();
+  else addEventListener('load', later, { once: true });
+</script>

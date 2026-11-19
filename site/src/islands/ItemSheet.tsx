@@ -117,6 +117,16 @@ export default function ItemSheet({ lang, currency, messages: m }: Props) {
       >
         {item && (
           <form method="dialog" onSubmit={submit} class="flex max-h-[90dvh] flex-col">
+            {item.photo && (
+              <img
+                src={item.photo}
+                alt=""
+                width={720}
+                height={540}
+                decoding="async"
+                class="aspect-[16/9] max-h-48 w-full shrink-0 rounded-t-3xl object-cover sm:max-h-60"
+              />
+            )}
             <header class="flex items-start gap-3 border-b border-line/10 p-5">
               <div class="min-w-0 flex-1">
                 <h2 id="sheet-title" class="font-display text-2xl font-bold">

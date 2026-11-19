@@ -121,3 +121,11 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Live: 10 pilots at `https://haven-demos.pages.dev/<slug>-<token>/` with `X-Robots-Tag: noindex, nofollow`; `/gallery/` redirects to the Access login. QA: 40/40 e2e and 100/100/100/100 Lighthouse on every pilot. CI (ci + deploy) green.
 - Owner, open: add the One-time PIN login method in Zero Trust (one click); Haven Studios contact details for the PDFs.
 - Next: Gate 6 review, then Phase 7 (T070 pilot review, T071 retrospective + spec 002).
+
+## 2026-11-19: T045–T046 food photos (owner request at Gate 6, ADR-029)
+- The owner asked for "pictures of pizzas, lots of them", AI-generated, in every placement.
+- T045: `pnpm photos:generate` made 116 photos with Higgsfield GPT Image (medium quality, 62 credits; 296 left): 55 dishes from the pilot menus, each in two settings (dark wood or light marble), plus 6 wide heroes. Provenance is in `content/photos/library.json`. Six parallel jobs got refused, so the generator now runs two at a time with retries.
+- T046: `photos.ts` matches 1,728 of 1,746 pilot items. The 18 left over are sauces and extras, and get no photo rather than a wrong one. Placements: full-bleed hero, best-seller cards, menu-teaser tiles, section banners, item thumbnails with the add button on top, and the item sheet. A "Photos à titre indicatif" note goes with them.
+- Performance: the photos first pushed LCP over 2 s, and the constitution keeps that budget. Fixes: a quality-40 hero; build-time crops; non-hero photos deferred until after load, each photo's srcset written once per page; a transparent placeholder so pending photos never show a broken icon; and a short menu lead paragraph, so the menu's LCP is text rather than a deferred thumbnail.
+- QA: all 10 pilots score 99–100 Performance and 100 A11y/BP/SEO, with 40/40 e2e. Full e2e passes 86/86, as do the templates and build modes. Pitch kits regenerated, with screenshots that wait for the photos.
+- Next: Gate 6 review with photos, then Phase 7.

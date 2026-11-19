@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ClubSignup from '../../components/ClubSignup.astro';
 import Logo from '../../components/Logo.astro';
+import Photo from '../../components/Photo.astro';
 import OpenStatus from '../../components/OpenStatus.astro';
 import { LOCALES, pageHref, t, type Lang } from '../../i18n/i18n';
 import { comparisonRows } from '../../lib/compare';
@@ -20,6 +21,7 @@ import {
 } from '../../lib/home';
 import { formatCents } from '../../lib/money';
 import { getSite } from '../../lib/site';
+import { heroPhoto, itemPhotos, sectionPhoto } from '../../lib/site-photos';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -39,8 +41,13 @@ const lead = brand.tagline?.[lang] ??
 
 const offers = activeOffers(restaurant, new Date());
 const offer = checkoutOffer(restaurant, new Date());
-const featured = bestSellers(menu, brand);
-const sections = teaserSections(menu);
+const itemPhoto = itemPhotos();
+const featured = bestSellers(menu, brand).map((f) => {
+  const section = menu.sections.find((s) => s.id === f.sectionId);
+  return { ...f, photo: itemPhoto(f.item.name.fr, section?.name.fr ?? '') };
+});
+const hero = heroPhoto();
+const sections = teaserSections(menu).map((s) => ({ ...s, photo: sectionPhoto(s.name.fr) }));
 const terms = deliveryTerms(brand);
 const zone = deliveryZone(restaurant, brand);
 const km = zone.kind === 'circle' ? zone.radiusKm : undefined;
@@ -77,12 +84,34 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
 >
   <!-- Hero -->
   <section class="relative overflow-hidden bg-[var(--color-ink)] text-[#fffaf3]">
-    <div
-      aria-hidden="true"
-      class="absolute -top-32 -right-32 size-96 rounded-full bg-primary opacity-60 blur-3xl"
-    >
-    </div>
-    <div class="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:py-20 md:grid-cols-[1fr_auto]">
+    {
+      hero ? (
+        <>
+          <Photo
+            photo={hero}
+            lang={lang}
+            decorative
+            eager
+            quality={40}
+            widths={[640, 768, 960, 1440, 1920]}
+            sizes="100vw"
+            class="absolute inset-0 size-full object-cover object-right"
+          />
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 bg-linear-to-r from-[var(--color-ink)] from-10% via-[var(--color-ink)]/80 to-[var(--color-ink)]/35 max-md:via-[var(--color-ink)]/85 max-md:to-[var(--color-ink)]/70"
+          >
+          </div>
+        </>
+      ) : (
+        <div
+          aria-hidden="true"
+          class="absolute -top-32 -right-32 size-96 rounded-full bg-primary opacity-60 blur-3xl"
+        >
+        </div>
+      )
+    }
+    <div class="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:py-28 md:grid-cols-[1fr_auto]">
       <div>
         <OpenStatus lang={lang} class="rounded-full bg-[var(--color-surface)] px-3 py-1 text-[var(--color-text)]" />
         <h1 class="mt-4 font-display text-5xl leading-[1.05] font-bold tracking-tight text-balance sm:text-7xl">
@@ -140,12 +169,25 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
           {t(lang, 'home.bestTitle')}
         </h2>
         <ul class="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:thin]">
-          {featured.map(({ item }) => (
+          {featured.map(({ item, photo }) => (
             <li class="w-64 shrink-0 snap-start">
               <a
                 href={`${menuHref}#item-${item.id}`}
-                class="flex h-full flex-col rounded-2xl border border-line/10 bg-[var(--color-surface)] p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                class="flex h-full flex-col overflow-hidden rounded-2xl border border-line/10 bg-[var(--color-surface)] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
+                {photo && (
+                  <Photo
+                    photo={photo}
+                    lang={lang}
+                    defer
+                    decorative
+                    quality={50}
+                    widths={[256, 384, 512]}
+                    sizes="256px"
+                    class="aspect-4/3 w-full object-cover"
+                  />
+                )}
+                <div class="flex flex-1 flex-col p-5">
                 <h3 class="font-display text-xl font-semibold">{item.name[lang]}</h3>
                 {item.description && (
                   <p class="mt-2 line-clamp-3 text-sm text-[var(--color-muted)]">{item.description[lang]}</p>
@@ -159,6 +201,7 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
                   </span>
                   <span class="rounded-full bg-primary px-3 py-1 text-sm text-white">{t(lang, 'home.add')}</span>
                 </p>
+                </div>
               </a>
             </li>
           ))}
@@ -234,15 +277,30 @@ const jsonLd = restaurantJsonLd(restaurant, undefined, {
           <li>
             <a
               href={`${menuHref}#${s.id}`}
-              class="flex min-h-20 flex-col justify-between rounded-xl border border-line/10 bg-[var(--color-surface)] p-4 hover:border-link"
+              class="flex h-full flex-col overflow-hidden rounded-xl border border-line/10 bg-[var(--color-surface)] hover:border-link"
             >
-              <span class="font-semibold first-letter:uppercase">{s.name[lang].toLocaleLowerCase(lang)}</span>
-              <span class="text-sm text-[var(--color-muted)]">{t(lang, 'home.menuCount', { count: s.items.length })}</span>
+              {s.photo && (
+                <Photo
+                  photo={s.photo}
+                  lang={lang}
+                    defer
+                  decorative
+                  quality={50}
+                  widths={[280, 420, 560]}
+                  sizes="(min-width: 640px) 280px, 50vw"
+                  class="aspect-3/2 w-full object-cover"
+                />
+              )}
+              <span class="flex min-h-20 flex-1 flex-col justify-between p-4">
+                <span class="font-semibold first-letter:uppercase">{s.name[lang].toLocaleLowerCase(lang)}</span>
+                <span class="text-sm text-[var(--color-muted)]">{t(lang, 'home.menuCount', { count: s.items.length })}</span>
+              </span>
             </a>
           </li>
         ))
       }
     </ul>
+    {sections.some((s) => s.photo) && <p class="mt-3 text-xs text-[var(--color-muted)]">{t(lang, 'photos.note')}</p>}
   </section>
 
   <!-- Hours, map and delivery area -->

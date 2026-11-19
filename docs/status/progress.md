@@ -14,13 +14,13 @@
 | 1 Data pipeline | ✅ done | 8/8 | Gate 3 ✅ |
 | 2 Site core | done ✅ | 10/10 | Gate 4 approved (ADR-024) |
 | 3 Sales & SEO | ✅ done | 8/8 | T030–T037 (ADR-025) |
-| 4 Templates | in progress | 6/7 | Gate 5 ✅ (ADR-027); T045–T046 food photos (ADR-029) |
+| 4 Templates | ✅ done | 7/7 | Gate 5 ✅ (ADR-027); T045–T046 food photos (ADR-029) |
 | 5 Pitch kit | ✅ done | 5/5 | T050–T054 (ADR-028); PDFs are drafts until studio contact is set |
 | 6 Batch & deploy | 🚦 Gate 6 | 3/3 | T060–T062; live on haven-demos.pages.dev |
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T046 photos on the site (ADR-029; library done in T045: 116 AI photos, 62 credits); Gate 6 resumes after T046
+🚦 Gate 6: owner reviews the live demos, now with food photos (ADR-029)
 
 ## Resolved 2026-11-18
 - ✅ Templates: by cuisine; logo colours, refined to a natural palette (ADR-027, Gate 5)

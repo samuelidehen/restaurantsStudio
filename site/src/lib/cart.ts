@@ -15,6 +15,8 @@ export interface SheetItem {
   name: { fr: string; en: string };
   description?: { fr: string; en: string };
   priceCents: number;
+  /** Optimized library photo URL (ADR-029). */
+  photo?: string;
   options: {
     id: string;
     name: { fr: string; en: string };

@@ -21,7 +21,10 @@ export const Brand = z.strictObject({
     .optional(),
   fonts: z.strictObject({ heading: z.string().min(1), body: z.string().min(1) }).optional(),
   logo: AssetPath.optional(),
+  // A library hero (`hero-3`, content/photos/, ADR-029) instead of the one picked from the slug.
   hero: AssetPath.optional(),
+  // false: no library food photos on this site (e.g. once the restaurant sends its own).
+  photos: z.boolean().default(true),
   tagline: Localized.optional(),
   deliveryFeeCents: Cents.optional(),
   freeDeliveryOverCents: Cents.optional(),

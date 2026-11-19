@@ -197,7 +197,7 @@ describe('Menu', () => {
 
 describe('Brand', () => {
   it('accepts an empty brand.json and applies defaults', () => {
-    expect(Brand.parse({})).toEqual({ showAppComparison: true });
+    expect(Brand.parse({})).toEqual({ showAppComparison: true, photos: true });
   });
 
   it('accepts a full brand.json', () => {

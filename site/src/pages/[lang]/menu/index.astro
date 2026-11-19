@@ -1,5 +1,7 @@
 ---
+import { getImage } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
+import Photo from '../../../components/Photo.astro';
 import ItemSheet from '../../../islands/ItemSheet';
 import ReorderCard from '../../../islands/ReorderCard';
 import type { SheetItem } from '../../../lib/cart';
@@ -10,6 +12,7 @@ import { formatCents } from '../../../lib/money';
 import { getSite } from '../../../lib/site';
 import { cuisineNames } from '../../../lib/copy';
 import { restaurantJsonLd } from '../../../lib/jsonld';
+import { itemPhotos, sectionPhoto, type Photo as PhotoData } from '../../../lib/site-photos';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -20,6 +23,18 @@ const { restaurant, menu, config } = getSite();
 const money = (cents: number) => formatCents(cents, lang, menu.currency);
 const count = menu.sections.reduce((n, s) => n + s.items.length, 0);
 const deal = activeOffers(restaurant, new Date())[0];
+// Library photos (ADR-029): a banner per section, a thumbnail per item.
+const itemPhoto = itemPhotos();
+const photos = new Map<string, PhotoData | undefined>(
+  menu.sections.flatMap((s) => s.items.map((i) => [i.id, itemPhoto(i.name.fr, s.name.fr)] as const)),
+);
+const banners = new Map(menu.sections.map((s) => [s.id, sectionPhoto(s.name.fr)]));
+const hasPhotos = [...photos.values(), ...banners.values()].some(Boolean);
+// The item sheet's photo: one optimized URL per library photo.
+const sheetSrc = new Map<ImageMetadata, string>();
+for (const p of photos.values())
+  if (p && !sheetSrc.has(p.src))
+    sheetSrc.set(p.src, (await getImage({ src: p.src, width: 720, format: 'webp', quality: 70 })).src);
 // What the item sheet needs, for orderable items only; read by the island from #sheet-items.
 const sheetItems: Record<string, SheetItem> = Object.fromEntries(
   menu.sections.flatMap((s) =>
@@ -35,6 +50,7 @@ const sheetItems: Record<string, SheetItem> = Object.fromEntries(
                 ...(i.description ? { description: i.description } : {}),
                 priceCents: i.priceCents,
                 options: i.options.map(({ id, name, min, max, choices }) => ({ id, name, min, max, choices })),
+                ...(photos.get(i.id) && { photo: sheetSrc.get(photos.get(i.id)!.src) }),
               },
             ],
           ],
@@ -80,6 +96,9 @@ const jsonLd = restaurantJsonLd(restaurant, menu, {
 >
   <div class="mx-auto max-w-6xl px-4 pt-8">
     <h1 class="font-display text-4xl font-bold sm:text-5xl">{t(lang, 'menu.heading')}</h1>
+    <p class="mt-2 max-w-2xl text-lg text-[var(--color-muted)]">
+      {t(lang, 'menu.description', { restaurant: restaurant.name, city: restaurant.address.city, count })}
+    </p>
     {
       deal && (
         <p class="mt-3 inline-flex flex-wrap items-baseline gap-x-2 rounded-2xl bg-accent px-4 py-2 text-sm text-[var(--color-on-accent)]">
@@ -88,6 +107,7 @@ const jsonLd = restaurantJsonLd(restaurant, menu, {
         </p>
       )
     }
+    {hasPhotos && <p class="mt-2 text-xs text-[var(--color-muted)]">{t(lang, 'photos.note')}</p>}
     <ReorderCard
       client:idle
       lang={lang}
@@ -139,14 +159,30 @@ const jsonLd = restaurantJsonLd(restaurant, menu, {
 
   <div class="mx-auto max-w-6xl px-4">
     {
-      menu.sections.map((s) => (
+      menu.sections.map((s, n) => (
         <section id={s.id} aria-labelledby={`${s.id}-title`} class="scroll-mt-32 pt-10" data-section>
+          {/* Lazy everywhere; on phones the first banner is hidden (never fetched) so it can't hold up LCP behind the thumbnails. */}
+          {banners.get(s.id) && (
+            <Photo
+              photo={banners.get(s.id)!}
+              lang={lang}
+                    defer
+              decorative
+              quality={60}
+              aspect={1120 / 352}
+              widths={[480, 720, 1120]}
+              sizes="(min-width: 1152px) 1120px, calc(100vw - 2rem)"
+              class={`mb-4 h-32 w-full rounded-2xl object-cover sm:h-44 ${n === 0 ? 'max-sm:hidden' : ''}`}
+            />
+          )}
           <h2 id={`${s.id}-title`} class="font-display text-2xl font-bold sm:text-3xl">
             {sentenceCase(s.name[lang], lang)}
           </h2>
           {s.description && <p class="mt-1 text-[var(--color-muted)]">{s.description[lang]}</p>}
           <ul class="mt-4 grid gap-3 md:grid-cols-2">
-            {s.items.map((item) => (
+            {s.items.map((item) => {
+              const photo = photos.get(item.id);
+              return (
               <li
                 id={`item-${item.id}`}
                 class="scroll-mt-32"
@@ -176,7 +212,19 @@ const jsonLd = restaurantJsonLd(restaurant, menu, {
                           : money(item.priceCents)}
                     </p>
                   </div>
-                  <div class="flex shrink-0 items-end">
+                  <div class={`relative flex shrink-0 flex-col items-end gap-2 ${photo ? 'self-start' : 'justify-end'}`}>
+                    {photo && (
+                      <Photo
+                        photo={photo}
+                        lang={lang}
+                    defer
+                        quality={45}
+                        aspect={1}
+                        widths={[112, 168, 224]}
+                        sizes="112px"
+                        class="size-24 rounded-xl object-cover sm:size-28"
+                      />
+                    )}
                     {item.priceCents === null ? (
                       <a
                         href={telHref(restaurant.phone)}
@@ -194,7 +242,7 @@ const jsonLd = restaurantJsonLd(restaurant, menu, {
                             ? t(lang, 'menu.from', { price: money(item.priceCents) }).toLocaleLowerCase(lang)
                             : money(item.priceCents),
                         })}
-                        class="inline-flex size-11 items-center justify-center rounded-full bg-primary text-white shadow hover:brightness-110"
+                        class={`inline-flex size-11 items-center justify-center rounded-full bg-primary text-white shadow hover:brightness-110 ${photo ? 'absolute -right-2 -bottom-2 ring-4 ring-[var(--color-surface)]' : ''}`}
                       >
                         <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                           <path d="M12 5v14M5 12h14" />
@@ -204,7 +252,8 @@ const jsonLd = restaurantJsonLd(restaurant, menu, {
                   </div>
                 </article>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </section>
       ))
