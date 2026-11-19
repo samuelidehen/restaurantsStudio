@@ -252,3 +252,16 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
 - Context: The pilot review found menus typed with caps lock: Centre Pizza has about 50 names like "PIZZA AU POULET", and Ozias, Le Surfin and Vincent have shouted section titles. Next to the other items they read as shouting and look unfinished. Fixing them one by one in `menu-overrides.json` doesn't scale to 300 restaurants.
 - Decision: `data:parse` passes every section and item name and description through `tidyCase`. A text with no lowercase letters becomes sentence case. Numbers, sizes ("16\"", "2LT") and a short list of food acronyms (BBQ, BLT, XL…) stay as they are. Any text that already has a lowercase letter is left exactly as written. `menu-overrides.json` still wins for proper names that lose their capitals.
 - Consequences: Re-parsed pilots changed only in letter case. Item ids, prices and options are unchanged, and so is photo matching, which ignores case. Other restaurants pick up the fix the next time they are parsed.
+
+## Retrospective: spec 001 demo-site factory (T071, 2026-11-19)
+- **Delivered:** 54 commits over two days. A data pipeline (308 Québec restaurants imported; menus fetched politely and parsed FR+EN), one Astro codebase with three templates, a full demo ordering flow, SEO, a pitch kit, batch builds, QA and a private Cloudflare deploy. All 10 pilots are live and noindexed, with 40/40 e2e and Lighthouse 99–100 in every category. No real order and no customer data can leave a demo.
+- **What worked:**
+  - Spec-driven tasks with gates. The owner made a handful of clear decisions (ADR-009, 022, 024, 027, 029, 030), and the agent ran the rest without stopping.
+  - Treating a restaurant as data. Every pilot fix in T070 was either a parser rule (ADR-031) or a hand-written `menu-overrides.json`, never a code fork.
+  - Budgets enforced in CI. The photo request (ADR-029) would have quietly broken LCP. The gate caught it, and deferred loading kept both the photos and the 2 s budget.
+- **What was harder than planned:**
+  - The menu source mixes formats: shouted names, $0 drinks, duplicates, and pizza sizes hidden behind a modal. Assumed sizes (S–XL) are still on 24–59 items per pilot. Confirming them is the first job for every signed client.
+  - Image generation needed retries and low concurrency (2 jobs).
+  - `pnpm qa` reuses existing builds, so it can test stale pages after a data change. T070 hit this. Rebuild with `pnpm demo:build` first; spec 002's tooling should rebuild when the content is newer than the build.
+- **Not done in spec 001:** no pilot has been pitched yet, so `data/leads.csv` has no outcomes (all 10 are `demo-built`). Record them with `pnpm lead <slug> pitched|won|lost "note"` as the pitches happen. The first pitches should inform spec 002's priorities.
+- **Carried into spec 002:** real payments, kitchen order delivery, order storage, refunds, Law 25 data handling, the domain cut-over (ADR-005), real menu options (sizes and drink prices from the restaurant), the restaurant's own photos (ADR-008 c), and real geocoding for delivery zones (ADR-023).

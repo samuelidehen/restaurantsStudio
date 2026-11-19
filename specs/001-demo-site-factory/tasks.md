@@ -95,4 +95,4 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 
 ## Phase 7 — Pilot & learn
 - [x] **T070** Build and review the 10 pilot restaurants (ADR-009); fix data issues in `brand.json`.
-- [ ] **T071** Record pitch outcomes in leads; write a retrospective in `docs/status/decisions.md`; draft spec `002-production-ordering` (real payments, kitchen order delivery, promotion to the client's domain; see ADR-005). Use `/new-spec 002-production-ordering`.
+- [~] **T071** Record pitch outcomes in leads; write a retrospective in `docs/status/decisions.md`; draft spec `002-production-ordering` (real payments, kitchen order delivery, promotion to the client's domain; see ADR-005). Use `/new-spec 002-production-ordering`.
