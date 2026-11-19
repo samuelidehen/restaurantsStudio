@@ -15,12 +15,12 @@
 | 2 Site core | done ✅ | 10/10 | Gate 4 approved (ADR-024) |
 | 3 Sales & SEO | ✅ done | 8/8 | T030–T037 (ADR-025) |
 | 4 Templates | ✅ done | 5/5 | Gate 5 ✅ (ADR-027) |
-| 5 Pitch kit | in progress | 1/5 | T050 screenshots |
+| 5 Pitch kit | in progress | 2/5 | T050 screenshots, T051 audit (ADR-028) |
 | 6 Batch & deploy | not started | 0/3 | |
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T051 web-presence audit
+T052 before/after one-pager
 
 ## Resolved 2026-11-18
 - ✅ Templates: by cuisine; logo colours, refined to a natural palette (ADR-027, Gate 5)

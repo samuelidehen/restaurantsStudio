@@ -1,4 +1,5 @@
 export * from './assets.ts';
+export * from './audit.ts';
 export * from './brand.ts';
 export * from './common.ts';
 export * from './deploy.ts';

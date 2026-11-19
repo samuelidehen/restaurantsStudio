@@ -72,7 +72,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 
 ## Phase 5 — Pitch kit
 - [x] **T050** `pnpm pitch` screenshots (iPhone + desktop; home, menu, cart).
-- [ ] **T051** Web-presence audit: find their own site (from the brand.json `currentSite` field, entered manually or found via search), Lighthouse mobile, HTTPS, FR version, direct-order link, schema. Output `audit.json`.
+- [x] **T051** Web-presence audit: find their own site (from the brand.json `currentSite` field, entered manually or found via search), Lighthouse mobile, HTTPS, FR version, direct-order link, schema. Output `audit.json`.
 - [ ] **T052** Before/after one-pager HTML → PDF (bilingual).
 - [ ] **T053** [P] QR flyer / table tent PDF.
 - [ ] **T054** [P] Leads tracker updates via `pnpm lead <slug> <status> "<note>"`; `pnpm status` summary.

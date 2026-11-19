@@ -218,3 +218,12 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
   - Logo colours win over template colours, refined in OKLCH (`brandColors` in `tokens.ts`). The hue is kept; lightness and chroma are clamped to a calm range (no neon, no mud). Background, surface, text, muted and banner neutrals carry a trace of the brand hue, so each site feels like the restaurant's own rather than a stock template. The template still sets layout, radii, type and light/dark. Colours set in `brand.json` are used as given. The AA guard runs last.
   - No colours are set by hand for the pilots.
 - Consequences: All 10 pilots get distinct, cohesive palettes with no manual work. Pilot templates: the two sous-marins shops use Modern Bold; the rest use Classic. Le Surfin stays Classic because its name and tags lead with pizza. A logo with no colour (Dominic Sous-Marins) uses the template defaults. `test:templates` now checks the computed theme against the refined palette.
+
+## ADR-028: How the web-presence audit finds and scores sites (T051)
+- Date: 2026-11-19 · Status: accepted (agent; within the spec, no owner decision needed)
+- Decision:
+  - **Finding the site:** `brand.json currentSite` wins. Otherwise the audit tries domains built from the name (`oziaspizza.com`, `ozias-pizza.ca`, …) and accepts one only when it resolves, its robots.txt allows the home page, and the page shows the restaurant's phone number. There is no search-engine scraping, which would break search engines' terms. Guesses are marked `source: "guessed"`.
+  - **Politeness:** home page and robots.txt only, one request per second, the project's generic user agent. Lighthouse loads the page once, as a visitor would.
+  - **Scoring:** Lighthouse mobile defaults. The demo's run skips `is-crawlable`, because demos are noindexed on purpose (ADR-012) and the client's production site will not be. The demo is scored from the local build until it is deployed; pass `DEMO_ORIGIN` for the public address in the report.
+  - **Ordering** is reported as direct, third-party or none. The platform's name is never shown on the one-pager (constitution: no implied affiliation).
+- Consequences: Pilot audits found 6 of 10 sites. Restaurants with no site found get "no website found", which is itself a pitch point. A wrong or missing guess is fixed by setting `currentSite` in `brand.json`.
