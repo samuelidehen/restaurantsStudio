@@ -4,3 +4,5 @@ packages:
 allowBuilds:
   esbuild: true
   simple-git-hooks: true
+  # wrangler's local runtime; deploying a static dist/ doesn't use it (T061).
+  workerd: false

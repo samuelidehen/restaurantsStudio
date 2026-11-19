@@ -79,7 +79,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 
 ## Phase 6 — Batch & deploy
 - [x] **T060** `pnpm demo:batch` with filters (city, cuisine, type, limit); parallel builds; summary table.
-- [ ] **T061** Cloudflare Pages deploy (ADR-007):
+- [x] **T061** Cloudflare Pages deploy (ADR-007):
   - `pnpm demos:deploy` runs `wrangler pages deploy dist`, plus a GitHub Actions job on `main`;
   - `_headers` sets noindex on `/*`;
   - document the Zero Trust Access setup for `/gallery*` in `docs/deploy.md`;

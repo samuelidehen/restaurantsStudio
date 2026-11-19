@@ -16,11 +16,11 @@
 | 3 Sales & SEO | ✅ done | 8/8 | T030–T037 (ADR-025) |
 | 4 Templates | ✅ done | 5/5 | Gate 5 ✅ (ADR-027) |
 | 5 Pitch kit | ✅ done | 5/5 | T050–T054 (ADR-028); PDFs are drafts until studio contact is set |
-| 6 Batch & deploy | in progress | 1/3 | T060 demo:batch |
+| 6 Batch & deploy | in progress | 2/3 | T060 demo:batch, T061 deploy (live) |
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T061 Cloudflare Pages deploy
+T062 `pnpm qa`
 
 ## Resolved 2026-11-18
 - ✅ Templates: by cuisine; logo colours, refined to a natural palette (ADR-027, Gate 5)
@@ -46,6 +46,8 @@ No hard blockers.
 2. Haven Studios contact details: email, phone, website → `content/studio.json`. Until then the pitch PDFs print "[à compléter]" and a BROUILLON/DRAFT watermark.
 3. A free Cloudflare account, needed by T061.
 
+**Owner, 1 click:** Zero Trust → Settings → Authentication → Login methods → Add new → **One-time PIN**, so the gallery login emails you a code (docs/deploy.md).
+
 **Housekeeping (owner, optional):** `~/.npm` contains root-owned files, so plain `npm` commands fail with EACCES. pnpm is unaffected. To fix it, run `sudo chown -R 501:20 ~/.npm`.
 
 ## Quality metrics (latest `pnpm qa`)
@@ -56,4 +58,4 @@ No hard blockers.
 ## Demos & leads
 | Built | Deployed | Pitched | Won | Lost |
 |---|---|---|---|---|
-| 10 | 0 | 0 | 0 | 0 |
+| 10 | 10 | 0 | 0 | 0 |

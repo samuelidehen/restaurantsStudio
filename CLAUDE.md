@@ -41,6 +41,9 @@ pnpm pitch <slug…>     # pitch-kit/<slug>/ from the built demo: screens/ (iPho
                        # table-tent.pdf (QR to the demo menu; FR face + upside-down EN face)
 pnpm lead <slug> <status> ["note"] [--contact "…"]  # data/leads.csv (not-contacted|demo-built|pitched|follow-up|won|lost)
 pnpm status            # progress snapshot + leads pipeline, flags pitches quiet for 7+ days
+pnpm demos:deploy      # build every demo with a deploy.json + gallery, check demo safety, upload to Cloudflare
+                       #   Pages (haven-demos); also runs in CI on green pushes to main (docs/deploy.md)
+pnpm demos:access      # Cloudflare Access login on /gallery* (incl. preview hosts) for ACCESS_EMAILS
 pnpm demo:gallery      # dist/gallery/: every built demo with a phone thumbnail (private, ADR-014); e2e expects it
 pnpm dev <slug>        # Astro dev server for one restaurant
 pnpm fixtures:scrub    # redact keys/tokens from tests/fixtures/menus/*.html before committing

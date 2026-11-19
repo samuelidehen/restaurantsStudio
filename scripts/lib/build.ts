@@ -71,6 +71,7 @@ export function buildDemo(
         CONTENT_DIR: CONTENT,
         DEMO_BASE: `/${dir}/`,
         DEMO_OUT: join(DIST, dir),
+        ...(root !== SITE && { DEMO_CACHE: join(root, '..', 'cache') }),
       },
     });
     let log = '';
