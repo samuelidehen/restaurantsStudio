@@ -10,9 +10,10 @@ Parsed from the pages fetched 2026-11-18T19:42:41.563Z. `menu.json` is regenerat
 ## Items to check
 
 - `90751` **Breuvages**: listed at $0.00 (price depends on options)
+- **menu-overrides.json**: 1 override(s) applied
 
 ## Assumed pizza options
 
 These sections get default sizes (S/M/L/XL, +$0/+$3/+$6/+$9) and extra toppings. The listed price is treated as the small size. Confirm the real sizes and prices with the restaurant.
 
-- SEULE PIZZA (`single-pizza-2`, 24 items)
+- Seule pizza (`single-pizza-2`, 24 items)

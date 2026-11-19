@@ -2,6 +2,7 @@ import { load, type CheerioAPI } from 'cheerio';
 import { Menu, parseOrThrow, type Item, type Localized, type Menu as MenuT } from '@rdsf/schema';
 import { assumedPizzaOptions, isPizzaSection } from './assumed-options.ts';
 import { parsePriceCents } from './price.ts';
+import { tidyCase } from './tidy-case.ts';
 
 interface RawItem {
   id: string;
@@ -48,8 +49,8 @@ export function readPage($: CheerioAPI): RawPage {
     sections.push({
       key,
       anchor: anchor.attr('id') ?? key,
-      name: text(anchor.find('.section-wrap h3').first().text()),
-      description: text(anchor.find('.section-wrap p').first().text()),
+      name: tidyCase(text(anchor.find('.section-wrap h3').first().text())),
+      description: tidyCase(text(anchor.find('.section-wrap p').first().text())),
     });
     anchor.find('.menu-item[data-item]').each((__, itemEl) => {
       const item = $(itemEl);
@@ -57,8 +58,8 @@ export function readPage($: CheerioAPI): RawPage {
       items.push({
         id: item.attr('data-item') ?? '',
         sectionKey: item.attr('data-section') ?? key,
-        name: text(dts.first().text()),
-        description: text(item.find('dl > dd').first().text()),
+        name: tidyCase(text(dts.first().text())),
+        description: tidyCase(text(item.find('dl > dd').first().text())),
         priceText: dts.length > 1 ? text(dts.last().text()) : '',
       });
     });

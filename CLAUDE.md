@@ -37,7 +37,7 @@ pnpm demo:batch [--city X] [--cuisine pizza] [--type standalone] [--limit N] [--
                        #   (also .cache/batch-report.md)
 pnpm pitch <slug…>     # pitch-kit/<slug>/ from the built demo: screens/ (iPhone + desktop; home, menu, cart),
                        # audit.json (current site vs demo; --no-audit, --no-lighthouse), one-pager.pdf
-                       # (bilingual before/after; draft until content/studio.json has email, phone, website),
+                       # (bilingual before/after; draft until content/studio.json has email and website),
                        # table-tent.pdf (QR to the demo menu; FR face + upside-down EN face)
 pnpm lead <slug> <status> ["note"] [--contact "…"]  # data/leads.csv (not-contacted|demo-built|pitched|follow-up|won|lost)
 pnpm status            # progress snapshot + leads pipeline, flags pitches quiet for 7+ days

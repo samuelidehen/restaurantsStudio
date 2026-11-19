@@ -94,5 +94,5 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - 🚦 **GATE 6:** 10 pilot demos deployed privately, QA green (ADR-009). Reached 2026-11-19, awaiting owner.
 
 ## Phase 7 — Pilot & learn
-- [ ] **T070** Build and review the 10 pilot restaurants (ADR-009); fix data issues in `brand.json`.
+- [x] **T070** Build and review the 10 pilot restaurants (ADR-009); fix data issues in `brand.json`.
 - [ ] **T071** Record pitch outcomes in leads; write a retrospective in `docs/status/decisions.md`; draft spec `002-production-ordering` (real payments, kitchen order delivery, promotion to the client's domain; see ADR-005). Use `/new-spec 002-production-ordering`.

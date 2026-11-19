@@ -246,3 +246,9 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
   - `content/studio.json`: email `samueliden57@gmail.com`, website the owner's LinkedIn profile. The `phone` field is removed from the `Studio` schema and the one-pager's contact line; a pitch document is complete with name, email and website.
   - Gate 6 is approved; Phase 7 starts.
 - Consequences: The pitch PDFs lose their BROUILLON/DRAFT watermark. A phone number can come back later as an optional field.
+
+## ADR-031: Menu names typed in capitals are set in sentence case (T070)
+- Date: 2026-11-19 · Status: accepted (agent; a data-quality fix within US-2)
+- Context: The pilot review found menus typed with caps lock: Centre Pizza has about 50 names like "PIZZA AU POULET", and Ozias, Le Surfin and Vincent have shouted section titles. Next to the other items they read as shouting and look unfinished. Fixing them one by one in `menu-overrides.json` doesn't scale to 300 restaurants.
+- Decision: `data:parse` passes every section and item name and description through `tidyCase`. A text with no lowercase letters becomes sentence case. Numbers, sizes ("16\"", "2LT") and a short list of food acronyms (BBQ, BLT, XL…) stay as they are. Any text that already has a lowercase letter is left exactly as written. `menu-overrides.json` still wins for proper names that lose their capitals.
+- Consequences: Re-parsed pilots changed only in letter case. Item ids, prices and options are unchanged, and so is photo matching, which ignores case. Other restaurants pick up the fix the next time they are parsed.
