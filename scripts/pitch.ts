@@ -1,9 +1,10 @@
 // pnpm pitch <slug…> [--no-audit] [--no-lighthouse] → pitch-kit/<slug>/ (US-7):
 //   screens/     screenshots of the built demo (T050)
 //   audit.json   the restaurant's current site next to the demo (T051)
+//   one-pager.pdf (+ .html)  bilingual before/after, Letter (T052)
 // Build the demos first: pnpm demo:build <slug…>.
-import { chromium } from '@playwright/test';
-import { Audit } from '@rdsf/schema';
+import { chromium, type Browser, type Page } from '@playwright/test';
+import { Audit, missingStudioFields, Studio } from '@rdsf/schema';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -13,8 +14,15 @@ import {
   checkSite,
   findCurrentSite,
   lighthouseScores,
+  onePagerHtml,
+  qrSvg,
 } from '../packages/pitch/src/index.ts';
-import { loadSiteData } from '../site/src/lib/data.ts';
+import { logoPath, loadSiteData } from '../site/src/lib/data.ts';
+import { checkoutOffer } from '../site/src/lib/home.ts';
+import { logoColors } from '../site/src/lib/palette.ts';
+import { siteTemplate } from '../site/src/lib/template.ts';
+import { brandColors, resolvePalette } from '../site/src/lib/tokens.ts';
+import sharp from 'sharp';
 import { serveDist } from './lib/serve.ts';
 
 const { positionals, values } = parseArgs({
@@ -46,6 +54,16 @@ if (missing.length) {
   process.exit(1);
 }
 
+const studio = Studio.parse(JSON.parse(readFileSync('content/studio.json', 'utf8')));
+const missingContact = missingStudioFields(studio);
+if (missingContact.length)
+  console.warn(
+    `⚠ content/studio.json has no ${missingContact.join(', ')}: PDFs are marked as drafts.`,
+  );
+const FONT = `data:font/woff2;base64,${readFileSync(
+  resolve('site/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2'),
+).toString('base64')}`;
+
 const server = await serveDist(DIST, PORT);
 const browser = await chromium.launch();
 try {
@@ -55,6 +73,7 @@ try {
     const files = await captureScreens(browser, `${server.origin}/${demoDir(slug)}/`, out);
     console.log(`✓ ${slug}: ${String(files.length)} screenshots → ${relative('.', out)}/`);
     if (!values['no-audit']) await audit(slug, `${server.origin}/${demoDir(slug)}/`);
+    await documents(browser, slug);
   }
 } finally {
   await browser.close();
@@ -103,4 +122,73 @@ async function audit(slug: string, demoUrl: string): Promise<void> {
   writeFileSync(join(OUT, slug, 'audit.json'), `${JSON.stringify(report, null, 2)}\n`);
   const where = current.url ? `${current.url} (${current.source})` : 'no site found';
   console.log(`  ↳ audit: ${where}${current.error ? ` · ${current.error}` : ''}`);
+}
+
+/** Fails when anything spills past the bottom of a printed page (a long name, a long URL). */
+async function assertFits(page: Page, what: string): Promise<void> {
+  const overflow = await page.evaluate<number[]>(
+    `[...document.querySelectorAll('.page')].map((p) => Math.max(...[...p.querySelectorAll('*')]
+      .filter((e) => !e.closest('.draft')).map((e) => e.getBoundingClientRect().bottom))
+      - p.getBoundingClientRect().bottom)`,
+  );
+  if (overflow.some((px) => px > 0.5))
+    throw new Error(`${what} doesn't fit its page (overflow ${overflow.join(', ')} px)`);
+}
+
+function dataUri(buf: Buffer, type: string): string {
+  return `data:${type};base64,${buf.toString('base64')}`;
+}
+
+/** one-pager.pdf (T052) from audit.json and the screenshots, in the restaurant's colours. */
+async function documents(browser: Browser, slug: string): Promise<void> {
+  const dir = join(OUT, slug);
+  const auditFile = join(dir, 'audit.json');
+  if (!existsSync(auditFile)) {
+    console.warn(`  ↳ no audit.json; run without --no-audit first to make the PDFs`);
+    return;
+  }
+  const audit = Audit.parse(JSON.parse(readFileSync(auditFile, 'utf8')));
+  const { restaurant, brand } = loadSiteData(slug, CONTENT);
+  const template = siteTemplate(restaurant, brand);
+  const logoFile = logoPath(slug, CONTENT);
+  const palette = resolvePalette({
+    template,
+    colors: brandColors(template, await logoColors(logoFile), brand.colors),
+  });
+  const html = onePagerHtml({
+    name: restaurant.name,
+    city: restaurant.address.city,
+    audit,
+    phoneShot: dataUri(
+      await sharp(join(dir, 'screens', 'iphone-home.png'))
+        .resize({ width: 700 })
+        .jpeg({ quality: 85 })
+        .toBuffer(),
+      'image/jpeg',
+    ),
+    logo: logoFile
+      ? dataUri(
+          await sharp(readFileSync(logoFile)).resize(300, 300, { fit: 'inside' }).png().toBuffer(),
+          'image/png',
+        )
+      : undefined,
+    font: FONT,
+    qrSvg: await qrSvg(audit.demo.url),
+    colors: {
+      primary: palette.primary,
+      ink: palette.ink,
+      accent: palette.accent,
+      onAccent: palette.onAccent,
+    },
+    studio,
+    offerPercent: checkoutOffer(restaurant, new Date())?.percentOff,
+  });
+  writeFileSync(join(dir, 'one-pager.html'), html);
+  const page = await browser.newPage();
+  await page.setContent(html, { waitUntil: 'load' });
+  await page.evaluate('document.fonts.ready');
+  await assertFits(page, 'one-pager');
+  await page.pdf({ path: join(dir, 'one-pager.pdf'), format: 'Letter', printBackground: true });
+  await page.close();
+  console.log(`  ↳ one-pager.pdf`);
 }

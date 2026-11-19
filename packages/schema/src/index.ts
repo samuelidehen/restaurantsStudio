@@ -8,4 +8,5 @@ export * from './menu.ts';
 export * from './order.ts';
 export * from './overrides.ts';
 export * from './restaurant.ts';
+export * from './studio.ts';
 export * from './validate.ts';

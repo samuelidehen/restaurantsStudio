@@ -15,12 +15,12 @@
 | 2 Site core | done ✅ | 10/10 | Gate 4 approved (ADR-024) |
 | 3 Sales & SEO | ✅ done | 8/8 | T030–T037 (ADR-025) |
 | 4 Templates | ✅ done | 5/5 | Gate 5 ✅ (ADR-027) |
-| 5 Pitch kit | in progress | 2/5 | T050 screenshots, T051 audit (ADR-028) |
+| 5 Pitch kit | in progress | 3/5 | T050 screenshots, T051 audit (ADR-028), T052 one-pager |
 | 6 Batch & deploy | not started | 0/3 | |
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T052 before/after one-pager
+T053 QR flyer / table tent
 
 ## Resolved 2026-11-18
 - ✅ Templates: by cuisine; logo colours, refined to a natural palette (ADR-027, Gate 5)
@@ -43,7 +43,7 @@ No hard blockers.
 
 **Deferred (owner: Samuel Haven):**
 1. ✅ Demo address: free `haven-demos.pages.dev`, no custom domain (ADR-026). ✅ Pages project `haven-demos` created by direct upload (placeholder live; `X-Robots-Tag: noindex, nofollow` verified 2026-11-19). Still owner: Zero Trust Access on `haven-demos.pages.dev/gallery*`, and the `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` GitHub secrets, before T061.
-2. Haven Studios contact details (email, phone, website, logo file), needed before pitch-kit output is used (Phase 5).
+2. Haven Studios contact details: email, phone, website → `content/studio.json`. Until then the pitch PDFs print "[à compléter]" and a BROUILLON/DRAFT watermark.
 3. A free Cloudflare account, needed by T061.
 
 **Housekeeping (owner, optional):** `~/.npm` contains root-owned files, so plain `npm` commands fail with EACCES. pnpm is unaffected. To fix it, run `sudo chown -R 501:20 ~/.npm`.
