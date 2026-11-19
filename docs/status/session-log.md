@@ -106,3 +106,10 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Cloudflare: token verified (Pages + Access); `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` added to GitHub secrets without printing them; the `haven-demos` Pages project exists (direct upload); Zero Trust enabled by the owner. The gallery email is kept in `.env` (`ACCESS_EMAILS`), not in the repo.
 - Checks: 232 unit, 84 e2e, `test:templates` 12/12 axe-clean with computed colours matching, `test:modes` green; all 10 pilots and the gallery rebuilt.
 - Next: Phase 5 (T050 pitch screenshots).
+
+## 2026-11-19: T050–T054 (Phase 5 complete)
+- T050 `pnpm pitch`: iPhone and desktop screenshots of home, menu and a filled cart. T051 audit (ADR-028): finds the restaurant's own site (brand.json, or a domain guess confirmed by its phone number), checks HTTPS, French, ordering, schema and viewport, and runs Lighthouse mobile on it and on the demo. T052 bilingual before/after one-pager PDF. T053 QR table tent (FR face, upside-down EN face). T054 `pnpm lead` / `pnpm status` on `data/leads.csv`; the 10 pilots are recorded as demo-built.
+- Pilot audit: 6 of 10 sites found. Their mobile performance is 32–61/100, against 100 for the demos; 4 of them send orders to a third-party app. Casa la Pizza, Le Surfin, Vincent and Paragon: no site found.
+- Studio contact details live in `content/studio.json`. Until email, phone and website are filled in, the one-pager prints "[à compléter]" with a BROUILLON/DRAFT watermark.
+- Checks: 253 unit tests; every pilot's PDFs fit their pages (checked by `pnpm pitch`).
+- Next: Phase 6 (T060 batch builds, T061 Cloudflare deploy, T062 QA) → Gate 6.

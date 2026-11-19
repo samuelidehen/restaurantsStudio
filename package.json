@@ -29,7 +29,9 @@
     "e2e": "playwright test",
     "lhci": "lhci autorun",
     "prepare": "simple-git-hooks",
-    "pitch": "tsx scripts/pitch.ts"
+    "pitch": "tsx scripts/pitch.ts",
+    "lead": "tsx scripts/lead.ts",
+    "status": "tsx scripts/status.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

@@ -36,6 +36,8 @@ pnpm pitch <slug…>     # pitch-kit/<slug>/ from the built demo: screens/ (iPho
                        # audit.json (current site vs demo; --no-audit, --no-lighthouse), one-pager.pdf
                        # (bilingual before/after; draft until content/studio.json has email, phone, website),
                        # table-tent.pdf (QR to the demo menu; FR face + upside-down EN face)
+pnpm lead <slug> <status> ["note"] [--contact "…"]  # data/leads.csv (not-contacted|demo-built|pitched|follow-up|won|lost)
+pnpm status            # progress snapshot + leads pipeline, flags pitches quiet for 7+ days
 pnpm demo:gallery      # dist/gallery/: every built demo with a phone thumbnail (private, ADR-014); e2e expects it
 pnpm dev <slug>        # Astro dev server for one restaurant
 pnpm fixtures:scrub    # redact keys/tokens from tests/fixtures/menus/*.html before committing
@@ -55,7 +57,6 @@ Planned (Phase 1–6; see plan §9):
 ```
 pnpm demo <slug>       # full pipeline + build one demo
 pnpm qa <slug>         # lighthouse + axe + e2e against a built demo
-pnpm status            # progress + leads summary
 ```
 
 ## Environment

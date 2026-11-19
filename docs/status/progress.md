@@ -3,9 +3,9 @@
 > Updated by the agent at the end of every task and session. The owner reads this first.
 
 **Active spec:** 001-demo-site-factory
-**Current phase:** 5 — Pitch kit
+**Current phase:** 6 — Batch & deploy
 **Next gate:** 🚦 Gate 6 (10 pilot demos deployed privately, QA green). Gate 5 ✅ 2026-11-19.
-**Last updated:** 2026-11-19 (Gate 5 approved, ADR-027)
+**Last updated:** 2026-11-19 (Phase 5 done: T050–T054)
 
 ## Snapshot
 | Phase | Status | Tasks done | Notes |
@@ -15,12 +15,12 @@
 | 2 Site core | done ✅ | 10/10 | Gate 4 approved (ADR-024) |
 | 3 Sales & SEO | ✅ done | 8/8 | T030–T037 (ADR-025) |
 | 4 Templates | ✅ done | 5/5 | Gate 5 ✅ (ADR-027) |
-| 5 Pitch kit | in progress | 4/5 | T050 screenshots, T051 audit (ADR-028), T052 one-pager, T053 table tent |
+| 5 Pitch kit | ✅ done | 5/5 | T050–T054 (ADR-028); PDFs are drafts until studio contact is set |
 | 6 Batch & deploy | not started | 0/3 | |
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T054 leads tracker
+Next: T060 (`pnpm demo:batch`)
 
 ## Resolved 2026-11-18
 - ✅ Templates: by cuisine; logo colours, refined to a natural palette (ADR-027, Gate 5)
@@ -56,4 +56,4 @@ No hard blockers.
 ## Demos & leads
 | Built | Deployed | Pitched | Won | Lost |
 |---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 0 |
+| 10 | 0 | 0 | 0 | 0 |
