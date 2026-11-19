@@ -4,7 +4,7 @@
 
 **Active spec:** 001-demo-site-factory
 **Current phase:** 7 — Pilot & learn
-**Next gate:** none in spec 001; spec 002 needs owner approval (T071).
+**Next gate:** 🚦 owner approves the spec 002 draft (then plan.md, then tasks.md).
 **Last updated:** 2026-11-19 (T070 done)
 
 ## Snapshot
@@ -17,10 +17,10 @@
 | 4 Templates | ✅ done | 7/7 | Gate 5 ✅ (ADR-027); T045–T046 food photos (ADR-029) |
 | 5 Pitch kit | ✅ done | 5/5 | T050–T054 (ADR-028); studio contact set (ADR-030) |
 | 6 Batch & deploy | ✅ done | 3/3 | Gate 6 ✅ (ADR-030); live on haven-demos.pages.dev |
-| 7 Pilot | in progress | 1/2 | T070 pilot review (`docs/pilot-review.md`, ADR-031) |
+| 7 Pilot | 🚦 spec 002 approval | 1/2 | T070 pilot review (ADR-031); retrospective done; spec 002 drafted (ADR-032) |
 
 ## In progress
-T071: retrospective and spec 002 (needs the owner's answers to the spec interview)
+T071: spec 002 draft written (`specs/002-production-ordering/spec.md`); awaiting owner approval
 
 ## Resolved
 - ✅ Gate 6 approved; One-time PIN login added; studio email and website set, no phone (ADR-030)

@@ -129,3 +129,10 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Performance: the photos first pushed LCP over 2 s, and the constitution keeps that budget. Fixes: a quality-40 hero; build-time crops; non-hero photos deferred until after load, each photo's srcset written once per page; a transparent placeholder so pending photos never show a broken icon; and a short menu lead paragraph, so the menu's LCP is text rather than a deferred thumbnail.
 - QA: all 10 pilots score 99–100 Performance and 100 A11y/BP/SEO, with 40/40 e2e. Full e2e passes 86/86, as do the templates and build modes. Pitch kits regenerated, with screenshots that wait for the photos.
 - Next: Gate 6 review with photos, then Phase 7.
+
+## 2026-11-19: Gate 6 approved; T070; T071 (retrospective, spec 002 draft)
+- Gate 6 approved (ADR-030): the owner liked the photos, added the One-time PIN login, and set the studio email and website (LinkedIn). The phone field was removed from the studio contact. Pitch PDFs are no longer drafts.
+- T070 (`docs/pilot-review.md`): all-caps menu names now get sentence case at parse time (ADR-031); duplicates hidden for Dominic and Casa La Pizza; a typo fixed for Centre Pizza. Items with no price and the assumed pizza sizes stay as they are, flagged for the pitch. QA: 40/40 e2e and 100 in every Lighthouse category on all 10. Pitch kits regenerated.
+- Gotcha: `pnpm qa` reuses existing builds, so run `pnpm demo:build` after a data change first.
+- T071: retrospective in `decisions.md`. No pitch outcomes yet: all 10 leads are `demo-built`. The spec 002 interview answers are recorded (ADR-032), and `specs/002-production-ordering/spec.md` is drafted with 11 `[NEEDS CLARIFICATION]` points.
+- Next: the owner approves or edits the spec 002 draft → plan.md → tasks.md. T071 closes when the spec is approved; pitch outcomes are recorded with `pnpm lead` as they happen.

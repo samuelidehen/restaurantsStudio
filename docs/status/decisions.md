@@ -265,3 +265,16 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
   - `pnpm qa` reuses existing builds, so it can test stale pages after a data change. T070 hit this. Rebuild with `pnpm demo:build` first; spec 002's tooling should rebuild when the content is newer than the build.
 - **Not done in spec 001:** no pilot has been pitched yet, so `data/leads.csv` has no outcomes (all 10 are `demo-built`). Record them with `pnpm lead <slug> pitched|won|lost "note"` as the pitches happen. The first pitches should inform spec 002's priorities.
 - **Carried into spec 002:** real payments, kitchen order delivery, order storage, refunds, Law 25 data handling, the domain cut-over (ADR-005), real menu options (sizes and drink prices from the restaurant), the restaurant's own photos (ADR-008 c), and real geocoding for delivery zones (ADR-023).
+
+## ADR-032: Spec 002 interview answers (owner, 2026-11-19)
+- Date: 2026-11-19 · Status: accepted (owner answers); spec draft awaiting approval
+- Decision: For `specs/002-production-ordering/spec.md`:
+  - **Payments:** card online and pay on pickup or delivery; each restaurant chooses.
+  - **Kitchen:** email and SMS alerts plus a tablet kitchen screen; no printers.
+  - **Menu:** Haven Studios edits it for the restaurant; no owner dashboard.
+  - **First launch:** one restaurant live.
+  - **Pricing:** a setup fee plus a monthly fee, billed outside the site; no per-order fee.
+  - **Delivery:** third-party couriers.
+  - **Marketing:** opt-in consent only, with an export.
+  - **Domain:** the restaurant's existing domain.
+- Consequences: Courier delivery replaces spec 001's restaurant-driver model (own zone and fee) as the live delivery mode. Open points are marked `[NEEDS CLARIFICATION]` in the spec.
