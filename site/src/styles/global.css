@@ -1,4 +1,6 @@
-@import 'tailwindcss';
+/* Only the site's own source is scanned for classes, so a build's CSS doesn't depend on where
+   it runs from (demo:batch builds in worker copies, scripts/lib/build.ts). */
+@import 'tailwindcss' source('../');
 
 /* Design tokens: the classic defaults. Base.astro overrides them per restaurant (lib/tokens.ts, T040). */
 :root {

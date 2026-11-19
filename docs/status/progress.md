@@ -16,11 +16,11 @@
 | 3 Sales & SEO | ✅ done | 8/8 | T030–T037 (ADR-025) |
 | 4 Templates | ✅ done | 5/5 | Gate 5 ✅ (ADR-027) |
 | 5 Pitch kit | ✅ done | 5/5 | T050–T054 (ADR-028); PDFs are drafts until studio contact is set |
-| 6 Batch & deploy | not started | 0/3 | |
+| 6 Batch & deploy | in progress | 1/3 | T060 demo:batch |
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-Next: T060 (`pnpm demo:batch`)
+T061 Cloudflare Pages deploy
 
 ## Resolved 2026-11-18
 - ✅ Templates: by cuisine; logo colours, refined to a natural palette (ADR-027, Gate 5)

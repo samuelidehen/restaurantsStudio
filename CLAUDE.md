@@ -32,6 +32,9 @@ pnpm test:modes        # builds demo + production, checks banner/noindex/canonic
 pnpm format            # prettier --write
 pnpm demo:build <slug…> # build demo(s) → dist/<slug>-<token>/ (+ dist/_headers, robots.txt in demo mode)
                        #   env: DEMO_ORIGIN=https://… for absolute og:image (ADR-025); SITE_MODE=production needs SITE_URL
+pnpm demo:batch [--city X] [--cuisine pizza] [--type standalone] [--limit N] [--jobs 3] [slug…]
+                       # fetch (cache first) → parse → parallel builds in .cache/build-workers/ → table
+                       #   (also .cache/batch-report.md)
 pnpm pitch <slug…>     # pitch-kit/<slug>/ from the built demo: screens/ (iPhone + desktop; home, menu, cart),
                        # audit.json (current site vs demo; --no-audit, --no-lighthouse), one-pager.pdf
                        # (bilingual before/after; draft until content/studio.json has email, phone, website),
@@ -55,7 +58,6 @@ pnpm test:templates    # builds the pilot in every template; axe + contrast + no
 ```
 Planned (Phase 1–6; see plan §9):
 ```
-pnpm demo <slug>       # full pipeline + build one demo
 pnpm qa <slug>         # lighthouse + axe + e2e against a built demo
 ```
 

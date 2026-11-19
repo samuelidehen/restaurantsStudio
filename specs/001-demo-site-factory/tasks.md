@@ -78,7 +78,7 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T054** [P] Leads tracker updates via `pnpm lead <slug> <status> "<note>"`; `pnpm status` summary.
 
 ## Phase 6 — Batch & deploy
-- [ ] **T060** `pnpm demo:batch` with filters (city, cuisine, type, limit); parallel builds; summary table.
+- [x] **T060** `pnpm demo:batch` with filters (city, cuisine, type, limit); parallel builds; summary table.
 - [ ] **T061** Cloudflare Pages deploy (ADR-007):
   - `pnpm demos:deploy` runs `wrangler pages deploy dist`, plus a GitHub Actions job on `main`;
   - `_headers` sets noindex on `/*`;
