@@ -113,3 +113,11 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Studio contact details live in `content/studio.json`. Until email, phone and website are filled in, the one-pager prints "[à compléter]" with a BROUILLON/DRAFT watermark.
 - Checks: 253 unit tests; every pilot's PDFs fit their pages (checked by `pnpm pitch`).
 - Next: Phase 6 (T060 batch builds, T061 Cloudflare deploy, T062 QA) → Gate 6.
+
+## 2026-11-19: T060–T062 (Phase 6 complete) → 🚦 Gate 6
+- T060 `pnpm demo:batch`: filters (city, cuisine, type, limit), fetch/parse, parallel builds in worker copies under `.cache/build-workers/` with their own Vite/Astro caches, and a summary table. Fixed along the way: Astro builds sharing one project deleted each other's images; Tailwind's automatic file scan made the CSS depend on the build directory (now `source('../')`).
+- T061: `pnpm demos:deploy` builds every demo that has a `deploy.json` from committed content only (`--build-only`: no fetching at deploy time), runs the demo-safety gate (noindex header and meta, robots.txt, no sitemap, absolute og:image, gallery present), then uploads with wrangler 4.163.0. A CI `deploy` job runs it on green pushes to `main`. `pnpm demos:access` puts `/gallery*` behind Cloudflare Access, including on preview hosts, for `ACCESS_EMAILS`. Guide: `docs/deploy.md`.
+- T062 `pnpm qa`: per demo, demo-safety + axe + a generic order smoke test, plus Lighthouse budgets; scorecard in `.cache/qa-report.md`.
+- Live: 10 pilots at `https://haven-demos.pages.dev/<slug>-<token>/` with `X-Robots-Tag: noindex, nofollow`; `/gallery/` redirects to the Access login. QA: 40/40 e2e and 100/100/100/100 Lighthouse on every pilot. CI (ci + deploy) green.
+- Owner, open: add the One-time PIN login method in Zero Trust (one click); Haven Studios contact details for the PDFs.
+- Next: Gate 6 review, then Phase 7 (T070 pilot review, T071 retrospective + spec 002).
