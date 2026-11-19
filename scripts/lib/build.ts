@@ -33,7 +33,7 @@ export function prepareWorker(n: number): string {
   const site = join(base, 'site');
   mkdirSync(site, { recursive: true });
   for (const f of ['src', 'public', 'astro.config.mjs', 'package.json', 'tsconfig.json'])
-    cpSync(join(SITE, f), join(site, f), { recursive: true });
+    if (existsSync(join(SITE, f))) cpSync(join(SITE, f), join(site, f), { recursive: true });
   symlinkSync(join(SITE, 'node_modules'), join(site, 'node_modules'));
   symlinkSync(resolve('content'), join(base, 'content'));
   return site;

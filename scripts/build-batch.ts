@@ -1,5 +1,7 @@
-// pnpm demo:batch [--city X] [--cuisine pizza] [--type standalone] [--limit N] [--jobs 3] [slug…]
+// pnpm demo:batch [--city X] [--cuisine pizza] [--type standalone] [--limit N] [--jobs 3]
+//                 [--build-only] [slug…]
 // (T060): fetch (polite, cache first) → parse → build in parallel → summary table.
+// --build-only builds from the committed content as is (no network, no re-parse): demos:deploy.
 // Slugs given explicitly skip the filters. The table is also written to .cache/batch-report.md.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,6 +18,7 @@ const { values, positionals } = parseArgs({
     type: { type: 'string' },
     limit: { type: 'string' },
     jobs: { type: 'string', default: '3' },
+    'build-only': { type: 'boolean', default: false },
   },
 });
 
@@ -58,8 +61,10 @@ const run = (script: string, args: string[]) => {
     // Per-restaurant failures are reported by the script and show up as missing menus below.
   }
 };
-run('data:fetch', slugs);
-run('data:parse', slugs);
+if (!values['build-only']) {
+  run('data:fetch', slugs);
+  run('data:parse', slugs);
+}
 
 const jobs = Math.max(1, Number(values.jobs));
 console.log(`Building with ${String(jobs)} at a time…`);

@@ -34,7 +34,8 @@ if (!values['skip-build']) {
   const slugs = readdirSync(CONTENT).filter((s) => existsSync(join(CONTENT, s, 'deploy.json')));
   // A clean dist/: only the demos built now (and the gallery) are published.
   rmSync(DIST, { recursive: true, force: true });
-  run(['-s', 'demo:batch', ...slugs], { DEMO_ORIGIN: ORIGIN, SITE_MODE: 'demo' });
+  // Only reviewed, committed content is published: no fetching or re-parsing at deploy time.
+  run(['-s', 'demo:batch', '--build-only', ...slugs], { DEMO_ORIGIN: ORIGIN, SITE_MODE: 'demo' });
   run(['-s', 'demo:gallery']);
 }
 

@@ -4,8 +4,8 @@
 
 **Active spec:** 001-demo-site-factory
 **Current phase:** 6 — Batch & deploy
-**Next gate:** 🚦 Gate 6 (10 pilot demos deployed privately, QA green). Gate 5 ✅ 2026-11-19.
-**Last updated:** 2026-11-19 (Phase 5 done: T050–T054)
+**Next gate:** 🚦 Gate 6 reached: 10 pilots live privately, QA green; awaiting owner review.
+**Last updated:** 2026-11-19 (Phase 6 done: at Gate 6)
 
 ## Snapshot
 | Phase | Status | Tasks done | Notes |
@@ -16,11 +16,11 @@
 | 3 Sales & SEO | ✅ done | 8/8 | T030–T037 (ADR-025) |
 | 4 Templates | ✅ done | 5/5 | Gate 5 ✅ (ADR-027) |
 | 5 Pitch kit | ✅ done | 5/5 | T050–T054 (ADR-028); PDFs are drafts until studio contact is set |
-| 6 Batch & deploy | in progress | 2/3 | T060 demo:batch, T061 deploy (live) |
+| 6 Batch & deploy | 🚦 Gate 6 | 3/3 | T060–T062; live on haven-demos.pages.dev |
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-T062 `pnpm qa`
+🚦 Gate 6: owner reviews the live demos and the gallery
 
 ## Resolved 2026-11-18
 - ✅ Templates: by cuisine; logo colours, refined to a natural palette (ADR-027, Gate 5)
@@ -50,10 +50,12 @@ No hard blockers.
 
 **Housekeeping (owner, optional):** `~/.npm` contains root-owned files, so plain `npm` commands fail with EACCES. pnpm is unaffected. To fix it, run `sudo chown -R 501:20 ~/.npm`.
 
-## Quality metrics (latest `pnpm qa`)
-| Demo | Perf | A11y | BP | SEO | LCP | JS (menu) | e2e |
-|---|---|---|---|---|---|---|---|
-| empty-demo (CI fixture) | 100 | 100 | 100 | 100 | < 2 s | — | 4/4 |
+## Quality metrics (latest `pnpm qa`, 2026-11-19)
+Every demo: 40/40 e2e (demo safety on 18 pages, axe WCAG 2.2 AA, menu count, pickup order with no data sent) and all Lighthouse budgets. Lowest score per category across home, menu, cart, checkout, about and privacy:
+
+| Demo | e2e | Perf | A11y | BP | SEO |
+|---|---|---:|---:|---:|---:|
+| all 10 pilots | ✅ 40 | 100 | 100 | 100 | 100 |
 
 ## Demos & leads
 | Built | Deployed | Pitched | Won | Lost |

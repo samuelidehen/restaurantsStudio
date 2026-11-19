@@ -28,7 +28,7 @@ module.exports = {
         `${demo}fr/about/`,
         `${demo}fr/privacy/`,
       ],
-      numberOfRuns: 3,
+      numberOfRuns: Number(process.env.LHCI_RUNS ?? 3),
       settings: {
         // SEO is measured with noindex disabled (constitution §5), so the crawlability audit is skipped.
         skipAudits: ['is-crawlable'],

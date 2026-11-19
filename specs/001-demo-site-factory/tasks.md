@@ -86,8 +86,8 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
   - add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` to `.env.example`.
   - set `DEMO_ORIGIN` to the demo host in the deploy build, so link previews get an absolute `og:image` (ADR-025).
   *Done when:* a pilot demo is live on `*.pages.dev`, `curl -I` shows `X-Robots-Tag`, and `/gallery/` asks for a login.
-- [ ] **T062** `pnpm qa` runs Lighthouse + axe + e2e per demo and fails on budget misses.
-- 🚦 **GATE 6:** 10 pilot demos deployed privately, QA green (ADR-009).
+- [x] **T062** `pnpm qa` runs Lighthouse + axe + e2e per demo and fails on budget misses.
+- 🚦 **GATE 6:** 10 pilot demos deployed privately, QA green (ADR-009). Reached 2026-11-19, awaiting owner.
 
 ## Phase 7 — Pilot & learn
 - [ ] **T070** Build and review the 10 pilot restaurants (ADR-009); fix data issues in `brand.json`.

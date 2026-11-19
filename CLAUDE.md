@@ -22,7 +22,7 @@ A factory that turns public restaurant data (name, address, hours, menu) into fa
 - Keep this file current: if a command, path or convention changes, update it here.
 
 ## Commands
-Working now (Phase 0):
+Working now:
 ```
 pnpm install           # also installs the pre-commit hook (lint-staged)
 pnpm lint              # eslint (strict type-checked)
@@ -32,7 +32,7 @@ pnpm test:modes        # builds demo + production, checks banner/noindex/canonic
 pnpm format            # prettier --write
 pnpm demo:build <slug…> # build demo(s) → dist/<slug>-<token>/ (+ dist/_headers, robots.txt in demo mode)
                        #   env: DEMO_ORIGIN=https://… for absolute og:image (ADR-025); SITE_MODE=production needs SITE_URL
-pnpm demo:batch [--city X] [--cuisine pizza] [--type standalone] [--limit N] [--jobs 3] [slug…]
+pnpm demo:batch [--city X] [--cuisine pizza] [--type standalone] [--limit N] [--jobs 3] [--build-only] [slug…]
                        # fetch (cache first) → parse → parallel builds in .cache/build-workers/ → table
                        #   (also .cache/batch-report.md)
 pnpm pitch <slug…>     # pitch-kit/<slug>/ from the built demo: screens/ (iPhone + desktop; home, menu, cart),
@@ -56,12 +56,10 @@ pnpm data:parse <slug…> # cache → content/restaurants/<slug>/{menu.json, rev
 pnpm data:logos <slug…> # JSON-LD logo → assets/logo.png + assets/assets.json provenance (once, never hot-linked)
 pnpm data:fsa          # CSV → site/src/data/fsa-centroids.json (postal-code zone check, ADR-023)
 pnpm e2e               # playwright (serves dist/ with _headers applied)
-pnpm lhci              # Lighthouse CI budgets (constitution §5)
+pnpm lhci              # Lighthouse CI budgets (constitution §5); E2E_SLUG picks the demo, LHCI_RUNS the runs
+pnpm qa [slug…]        # per demo: demo-safety + axe + order smoke e2e, Lighthouse budgets → .cache/qa-report.md
+                       #   (default: every demo with a deploy.json; --runs N, --no-lighthouse)
 pnpm test:templates    # builds the pilot in every template; axe + contrast + no overflow; screenshots → .cache/templates/
-```
-Planned (Phase 1–6; see plan §9):
-```
-pnpm qa <slug>         # lighthouse + axe + e2e against a built demo
 ```
 
 ## Environment
