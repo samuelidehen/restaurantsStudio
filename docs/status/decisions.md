@@ -227,3 +227,14 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
   - **Scoring:** Lighthouse mobile defaults. The demo's run skips `is-crawlable`, because demos are noindexed on purpose (ADR-012) and the client's production site will not be. The demo is scored from the local build until it is deployed; pass `DEMO_ORIGIN` for the public address in the report.
   - **Ordering** is reported as direct, third-party or none. The platform's name is never shown on the one-pager (constitution: no implied affiliation).
 - Consequences: Pilot audits found 6 of 10 sites. Restaurants with no site found get "no website found", which is itself a pitch point. A wrong or missing guess is fixed by setting `currentSite` in `brand.json`.
+
+## ADR-029: A shared AI food-photo library fills the demos (owner request, 2026-11-19)
+- Date: 2026-11-19 · Status: accepted (owner: "we need pictures of pizzas, lots of them… AI-generated… all of the above, I want the sites filled with pictures")
+- Context: ADR-008 allows stock or AI food images, but the site had no photos beyond logos. The owner reviewed the live demos at Gate 6 and asked for many photos.
+- Decision:
+  - About 100 AI-generated food photos, made on the owner's Higgsfield account, live in `content/photos/` with a `library.json` that records each photo's dish, alt text (FR/EN) and provenance (model, prompt, date, `kind: "ai"`). Every demo shares them.
+  - Photos appear everywhere: the home hero, menu section banners, menu item thumbnails, best-seller cards and the item sheet.
+  - A dish is matched to a photo by keywords in the item or section name (`site/src/lib/photos.ts`). The setting (dark wood or light marble) is picked from a hash of the slug, so neighbouring demos differ; a dish shown twice on a page alternates between its two photos. Items with no match get none, so a photo never shows the wrong dish.
+  - Photos are illustrative: the menu says so ("Photos à titre indicatif" / "Photos for illustration"). A restaurant's own photos replace them later (ADR-008 c).
+  - The performance budgets still apply: responsive AVIF/WebP via Astro, lazy-loaded below the fold, explicit sizes (no layout shift).
+- Consequences: About 60 Higgsfield credits (116 photos: 55 dishes × 2 settings + 6 heroes, GPT Image at medium quality). The repo grows by a few MB of source images. `brand.json` can name a hero photo or switch photos off (`photos: false`).

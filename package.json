@@ -35,7 +35,8 @@
     "prepare": "simple-git-hooks",
     "pitch": "tsx scripts/pitch.ts",
     "lead": "tsx scripts/lead.ts",
-    "status": "tsx scripts/status.ts"
+    "status": "tsx scripts/status.ts",
+    "photos:generate": "tsx scripts/generate-photos.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

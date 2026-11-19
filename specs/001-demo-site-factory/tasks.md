@@ -68,6 +68,10 @@ Each completed task updates `docs/status/progress.md`. Stop at every 🚦 gate.
 - [x] **T042** [P] *Fresh Market* template.
 - [x] **T043** Logo colour extraction → palette when no colours are set.
 - [x] **T044** Private gallery page (`dist/gallery/`, ADR-014) listing demos with thumbnails + links.
+- [x] **T045** Food-photo library (ADR-029): about 100 AI-generated photos in `content/photos/` with `library.json` (dish, FR/EN alt text, provenance).
+  *Done when:* the library validates against its schema and covers the 40 most common dishes on the pilot menus, plus hero shots.
+- [~] **T046** Photos on the site (ADR-029): dish matching by name, with a per-restaurant variant; hero, section banners, item thumbnails, best-seller cards, item sheet; "photos for illustration" note; `brand.json` `photos: false` / `hero`.
+  *Done when:* unit tests cover the matching; e2e, axe and Lighthouse budgets stay green with photos on; the pilots are redeployed and the pitch kits regenerated.
 - 🚦 **GATE 5:** owner picks a default template per cuisine. ✅ Approved 2026-11-19 (ADR-027).
 
 ## Phase 5 — Pitch kit

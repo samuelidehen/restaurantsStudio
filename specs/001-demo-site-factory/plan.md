@@ -187,6 +187,7 @@ Lead { slug; status: 'not-contacted'|'demo-built'|'pitched'|'follow-up'|'won'|'l
 - Home order: Hero (name, open status, Order CTA) → Deal strip → Best-sellers carousel → Why order direct → Menu teaser → Hours + map + delivery area → Reviews CTA → Footer (NAP, hours, socials, language toggle).
 - Each template is a set of layouts + token defaults; components are shared.
 - Images: AVIF/WebP via `astro:assets`, explicit dimensions, lazy below the fold, hero `fetchpriority=high`.
+- Food photos (ADR-029): a shared AI library in `content/photos/` (`pnpm photos:generate`). `dishes.ts` lists each dish's match words, alt text and prompt. `photos.ts` matches item and section names to dishes: a strong word in the name wins, then a dish the section holds ("Steak" under "Sous-marins" → steak sub), then the section, then weak hints. Unmatched items get no photo. `site-photos.ts` resolves photos at build time. Placements: full-bleed hero behind an ink gradient, best-seller cards, menu-teaser tiles, section banners, 112 px item thumbnails with the add button on top, and the item sheet (720 px WebP via `getImage`). Each place says "Photos à titre indicatif".
 
 ## 8. Demo safety implementation
 - `SITE_MODE=demo` is the default and is read at build time (ADR-012); a missing or unknown value means `demo`. It causes:

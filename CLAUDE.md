@@ -54,6 +54,8 @@ pnpm data:fetch <slug…> # FR+EN menu HTML → .cache/html/ (robots.txt, 1 req/
 pnpm data:parse <slug…> # cache → content/restaurants/<slug>/{menu.json, review.md}; --all for every cached slug
                        #   also enriches restaurant.json: offers, cuisine, hours, deliveryArea (T015)
 pnpm data:logos <slug…> # JSON-LD logo → assets/logo.png + assets/assets.json provenance (once, never hot-linked)
+pnpm photos:generate   # AI food-photo library → content/photos/*.webp + library.json (ADR-029; Higgsfield CLI,
+                       #   owner's account; keeps existing photos; --only id,id to remake; --jobs 2)
 pnpm data:fsa          # CSV → site/src/data/fsa-centroids.json (postal-code zone check, ADR-023)
 pnpm e2e               # playwright (serves dist/ with _headers applied)
 pnpm lhci              # Lighthouse CI budgets (constitution §5); E2E_SLUG picks the demo, LHCI_RUNS the runs
@@ -70,6 +72,7 @@ pnpm test:templates    # builds the pilot in every template; axe + contrast + no
 - Hosting: Cloudflare Pages (ADR-007); private gallery at `/gallery/` (ADR-014)
 
 ## Key paths
+- Food photos: `content/photos/` (shared library, ADR-029); dishes and prompts in `site/src/lib/dishes.ts`, matching in `site/src/lib/photos.ts`
 - Restaurant list: `data/raw/restomenu_restaurants.csv`; pitch tracker: `data/leads.csv`
 - Per-restaurant data: `content/restaurants/<slug>/` (`brand.json` and `menu-overrides.json` are **manual: never overwrite them**)
 - Schemas: `packages/schema` (single source of truth for types)
