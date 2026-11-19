@@ -100,3 +100,9 @@ Append one entry per working session (newest at the bottom). Keep each entry und
 - Checks: 223 unit, 84 e2e; `test:templates` gives 12/12 axe-clean (4 restaurants × 3 templates); Lighthouse green; all 10 pilots build.
 - Gate 5 material: `.cache/templates/index.html` (first screens side by side) and `dist/gallery/` (all 10 pilots).
 - Open questions: the default template per cuisine; whether logo colours or template colours win when `brand.json` sets none.
+
+## 2026-11-19: Gate 5 approved; Cloudflare set up
+- Gate 5 (ADR-027): template chosen from the cuisine (name first, then tags); logo colours kept but refined in OKLCH, with brand-tinted neutrals. Both sous-marins pilots now use Modern Bold.
+- Cloudflare: token verified (Pages + Access); `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` added to GitHub secrets without printing them; the `haven-demos` Pages project exists (direct upload); Zero Trust enabled by the owner. The gallery email is kept in `.env` (`ACCESS_EMAILS`), not in the repo.
+- Checks: 232 unit, 84 e2e, `test:templates` 12/12 axe-clean with computed colours matching, `test:modes` green; all 10 pilots and the gallery rebuilt.
+- Next: Phase 5 (T050 pitch screenshots).

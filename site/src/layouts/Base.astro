@@ -11,6 +11,7 @@ import { STUDIO_NAME } from '../lib/config';
 import { getSite } from '../lib/site';
 import { serializeJsonLd } from '../lib/jsonld';
 import { sitePalette } from '../lib/palette';
+import { siteTemplate } from '../lib/template';
 import { paletteCss } from '../lib/tokens';
 
 interface Props {
@@ -45,7 +46,7 @@ const favicon = logo ? await getImage({ src: logo, width: 64, height: 64, fit: '
 ---
 
 <!doctype html>
-<html lang={lang === 'fr' ? 'fr-CA' : 'en-CA'} data-slug={restaurant.slug} data-template={brand.template}>
+<html lang={lang === 'fr' ? 'fr-CA' : 'en-CA'} data-slug={restaurant.slug} data-template={siteTemplate(restaurant, brand)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

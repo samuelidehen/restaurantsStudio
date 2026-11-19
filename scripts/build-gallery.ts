@@ -7,6 +7,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
 import { parseCsvRecords } from '../packages/ingest/src/csv.ts';
+import { siteTemplate } from '../site/src/lib/template.ts';
 import { galleryHtml, type GalleryEntry } from './lib/gallery.ts';
 
 const { values } = parseArgs({ options: { 'no-thumbs': { type: 'boolean', default: false } } });
@@ -36,14 +37,17 @@ for (const slug of readdirSync(CONTENT)) {
   const menu = readJson<{ sections: { items: unknown[] }[] }>(join(CONTENT, slug, 'menu.json'), {
     sections: [],
   });
-  const brand = readJson<{ template?: string }>(join(CONTENT, slug, 'brand.json'), {});
+  const brand = readJson<{ template?: 'classic' | 'modern' | 'fresh' }>(
+    join(CONTENT, slug, 'brand.json'),
+    {},
+  );
   entries.push({
     slug,
     dir,
     name: r.name,
     city: r.address.city,
     cuisine: r.cuisine,
-    template: brand.template ?? 'classic',
+    template: siteTemplate(r, brand),
     items: menu.sections.reduce((n, s) => n + s.items.length, 0),
     status: statusOf(slug),
   });

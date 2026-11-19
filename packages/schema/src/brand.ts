@@ -13,7 +13,8 @@ export const DELIVERY_DEFAULTS = {
  * valid; strict so a typo fails the build instead of being silently ignored.
  */
 export const Brand = z.strictObject({
-  template: z.enum(['classic', 'modern', 'fresh']).default('classic'),
+  // Unset: chosen from the cuisine (site/src/lib/template.ts, ADR-027).
+  template: z.enum(['classic', 'modern', 'fresh']).optional(),
   colors: z
     .strictObject({ primary: HexColor, accent: HexColor, bg: HexColor, text: HexColor })
     .partial()

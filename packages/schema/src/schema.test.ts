@@ -197,7 +197,7 @@ describe('Menu', () => {
 
 describe('Brand', () => {
   it('accepts an empty brand.json and applies defaults', () => {
-    expect(Brand.parse({})).toEqual({ template: 'classic', showAppComparison: true });
+    expect(Brand.parse({})).toEqual({ showAppComparison: true });
   });
 
   it('accepts a full brand.json', () => {
@@ -251,8 +251,8 @@ describe('error reporting (constitution §6.2)', () => {
   });
 
   it('returns the parsed data with defaults on success', () => {
-    expect(parseOrThrow(Brand, {}, { slug: 'ozias-pizza', file: 'brand.json' }).template).toBe(
-      'classic',
-    );
+    expect(
+      parseOrThrow(Brand, {}, { slug: 'ozias-pizza', file: 'brand.json' }).showAppComparison,
+    ).toBe(true);
   });
 });

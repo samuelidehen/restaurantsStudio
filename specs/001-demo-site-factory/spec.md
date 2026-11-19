@@ -117,7 +117,7 @@ Resolved 2026-11-18:
 - ✅ Delivery defaults: $3.99 fee, free over $35, 10 km radius; fee $0 when the source says "Free Delivery"; overridable in `brand.json` (ADR-010).
 
 Deferred (owner: Samuel Haven):
-- Haven Studios domain for `demos.<domain>`. Use the `*.pages.dev` address until it is provided; needed only for the custom subdomain in T061.
+- ✅ Demo address: the free `haven-demos.pages.dev` (no custom domain for demos; ADR-026).
 - Haven Studios contact details (email, phone, website, logo file) for the banner link and pitch kit. Placeholders until provided; required before Gate 6 / Phase 5 output is pitched.
 
 ### FR-PROD-1 Production readiness (added 2026-11-18, ADR-005)

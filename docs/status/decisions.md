@@ -205,3 +205,16 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
   - OG images are 1200×630 PNGs, built per language by `sharp` at build time. They use generic font stacks because librsvg can't load the woff2 fonts. Demo images carry "Website concept by Haven Studios", so a shared link can't pass for the restaurant's official site.
   - Crawlers need an absolute `og:image` URL. In production that's `SITE_URL`; for demos it's `DEMO_ORIGIN` (https only), which is set once the Cloudflare host exists (T061). Until then the URL is root-relative, so the image appears on the site but not in link previews.
 - Consequences: T061 must set `DEMO_ORIGIN` in the deploy build.
+
+## ADR-026: Demos use the free `pages.dev` address
+- Date: 2026-11-18 · Status: accepted (owner chose the free option)
+- Decision: Demos are served from `https://haven-demos.pages.dev/<slug>-<token>/`, with no custom domain and no domain purchase. Cloudflare Zero Trust Access (free plan) protects `haven-demos.pages.dev/gallery*`. `DEMO_ORIGIN=https://haven-demos.pages.dev`.
+- Consequences: Costs nothing. Link previews and pitch materials show the `pages.dev` address. A custom domain can be added later by attaching it to the same Pages project and changing `DEMO_ORIGIN`, with no code change. Client production sites still go on the clients' own domains (ADR-005).
+
+## ADR-027: Template per cuisine; logo colours, refined (Gate 5)
+- Date: 2026-11-19 · Status: accepted (owner: "go with your suggestions… a more natural aesthetic, not a generic look; don't set the colours by hand")
+- Decision:
+  - Default template when `brand.json` sets none (`site/src/lib/template.ts`): Classic for pizzerias and anything unlisted; Modern Bold for subs and burgers; Fresh Market for Greek, Lebanese, Indian, sushi, Thai and Vietnamese. The main cuisine comes from the name when it says so ("Sous-Marins", "Burger", "Sushi", "Souvlaki"), else the first cuisine tag. Nearly every casse-croûte lists pizza first, so the name is the better signal. `brand.template` is no longer defaulted by the schema.
+  - Logo colours win over template colours, refined in OKLCH (`brandColors` in `tokens.ts`). The hue is kept; lightness and chroma are clamped to a calm range (no neon, no mud). Background, surface, text, muted and banner neutrals carry a trace of the brand hue, so each site feels like the restaurant's own rather than a stock template. The template still sets layout, radii, type and light/dark. Colours set in `brand.json` are used as given. The AA guard runs last.
+  - No colours are set by hand for the pilots.
+- Consequences: All 10 pilots get distinct, cohesive palettes with no manual work. Pilot templates: the two sous-marins shops use Modern Bold; the rest use Classic. Le Surfin stays Classic because its name and tags lead with pizza. A logo with no colour (Dominic Sous-Marins) uses the template defaults. `test:templates` now checks the computed theme against the refined palette.

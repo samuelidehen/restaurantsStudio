@@ -3,9 +3,9 @@
 > Updated by the agent at the end of every task and session. The owner reads this first.
 
 **Active spec:** 001-demo-site-factory
-**Current phase:** 2 — Site core (Classic template)
-**Next gate:** 🚦 Gate 4 (ozias-pizza demo on a real phone). Gate 3 ✅ 2026-11-18.
-**Last updated:** 2026-11-18 (T010–T015 done, T016 proposed; at Gate 3)
+**Current phase:** 5 — Pitch kit
+**Next gate:** 🚦 Gate 6 (10 pilot demos deployed privately, QA green). Gate 5 ✅ 2026-11-19.
+**Last updated:** 2026-11-19 (Gate 5 approved, ADR-027)
 
 ## Snapshot
 | Phase | Status | Tasks done | Notes |
@@ -14,15 +14,17 @@
 | 1 Data pipeline | ✅ done | 8/8 | Gate 3 ✅ |
 | 2 Site core | done ✅ | 10/10 | Gate 4 approved (ADR-024) |
 | 3 Sales & SEO | ✅ done | 8/8 | T030–T037 (ADR-025) |
-| 4 Templates | 🚦 Gate 5 | 5/5 | T040–T044 |
+| 4 Templates | ✅ done | 5/5 | Gate 5 ✅ (ADR-027) |
 | 5 Pitch kit | not started | 0/5 | |
 | 6 Batch & deploy | not started | 0/3 | |
 | 7 Pilot | not started | 0/2 | |
 
 ## In progress
-🚦 Gate 5: owner picks a default template per cuisine
+Next: T050 (pitch screenshots)
 
 ## Resolved 2026-11-18
+- ✅ Templates: by cuisine; logo colours, refined to a natural palette (ADR-027, Gate 5)
+- ✅ Cloudflare: account, API token (Pages + Access) in `.env` and GitHub secrets; `haven-demos` Pages project exists; Zero Trust enabled; gallery access for the owner's email (in `.env`, `ACCESS_EMAILS`)
 - ✅ Studio name: Haven Studios (ADR-004)
 - ✅ Production path: real ordering on the client's domain after signing (ADR-005 → spec 002)
 - ✅ Real names and logos licensed (ADR-006)
@@ -40,7 +42,7 @@
 No hard blockers.
 
 **Deferred (owner: Samuel Haven):**
-1. Haven Studios domain for `demos.<domain>` (only for the custom subdomain in T061; `*.pages.dev` until then).
+1. ✅ Demo address: free `haven-demos.pages.dev`, no custom domain (ADR-026). ✅ Pages project `haven-demos` created by direct upload (placeholder live; `X-Robots-Tag: noindex, nofollow` verified 2026-11-19). Still owner: Zero Trust Access on `haven-demos.pages.dev/gallery*`, and the `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` GitHub secrets, before T061.
 2. Haven Studios contact details (email, phone, website, logo file), needed before pitch-kit output is used (Phase 5).
 3. A free Cloudflare account, needed by T061.
 

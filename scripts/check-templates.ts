@@ -9,7 +9,14 @@ import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { resolvePalette, TEMPLATE_DEFAULTS, type TemplateName } from '../site/src/lib/tokens.ts';
+import { logoPath } from '../site/src/lib/data.ts';
+import { logoColors } from '../site/src/lib/palette.ts';
+import {
+  brandColors,
+  resolvePalette,
+  TEMPLATE_DEFAULTS,
+  type TemplateName,
+} from '../site/src/lib/tokens.ts';
 
 const SLUGS = process.argv.slice(2).length ? process.argv.slice(2) : ['ozias-pizza'];
 const PORT = 4398;
@@ -102,7 +109,14 @@ try {
         // The theme must actually apply: computed colours equal the resolved palette.
         const rgb = (hex: string) =>
           `rgb(${[1, 3, 5].map((i) => String(parseInt(hex.slice(i, i + 2), 16))).join(', ')})`;
-        const expected = resolvePalette({ template });
+        const brand = JSON.parse(
+          readFileSync(join(work, SLUG, template, 'content', SLUG, 'brand.json'), 'utf8'),
+        ) as { colors?: Record<string, string> };
+        const logo = await logoColors(logoPath(SLUG, CONTENT));
+        const expected = resolvePalette({
+          template,
+          colors: brandColors(template, logo, brand.colors),
+        });
         const actual = await page.evaluate<string[]>(
           '[getComputedStyle(document.body).backgroundColor, getComputedStyle(document.body).color]',
         );
