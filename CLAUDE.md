@@ -34,7 +34,8 @@ pnpm demo:build <slug…> # build demo(s) → dist/<slug>-<token>/ (+ dist/_head
                        #   env: DEMO_ORIGIN=https://… for absolute og:image (ADR-025); SITE_MODE=production needs SITE_URL
 pnpm pitch <slug…>     # pitch-kit/<slug>/ from the built demo: screens/ (iPhone + desktop; home, menu, cart),
                        # audit.json (current site vs demo; --no-audit, --no-lighthouse), one-pager.pdf
-                       # (bilingual before/after; draft until content/studio.json has email, phone, website)
+                       # (bilingual before/after; draft until content/studio.json has email, phone, website),
+                       # table-tent.pdf (QR to the demo menu; FR face + upside-down EN face)
 pnpm demo:gallery      # dist/gallery/: every built demo with a phone thumbnail (private, ADR-014); e2e expects it
 pnpm dev <slug>        # Astro dev server for one restaurant
 pnpm fixtures:scrub    # redact keys/tokens from tests/fixtures/menus/*.html before committing

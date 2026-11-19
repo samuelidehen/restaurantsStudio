@@ -2,6 +2,7 @@
 //   screens/     screenshots of the built demo (T050)
 //   audit.json   the restaurant's current site next to the demo (T051)
 //   one-pager.pdf (+ .html)  bilingual before/after, Letter (T052)
+//   table-tent.pdf (+ .html) QR to the demo menu, French and English faces (T053)
 // Build the demos first: pnpm demo:build <slug…>.
 import { chromium, type Browser, type Page } from '@playwright/test';
 import { Audit, missingStudioFields, Studio } from '@rdsf/schema';
@@ -16,6 +17,7 @@ import {
   lighthouseScores,
   onePagerHtml,
   qrSvg,
+  tableTentHtml,
 } from '../packages/pitch/src/index.ts';
 import { logoPath, loadSiteData } from '../site/src/lib/data.ts';
 import { checkoutOffer } from '../site/src/lib/home.ts';
@@ -155,6 +157,19 @@ async function documents(browser: Browser, slug: string): Promise<void> {
     template,
     colors: brandColors(template, await logoColors(logoFile), brand.colors),
   });
+  const logo = logoFile
+    ? dataUri(
+        await sharp(readFileSync(logoFile)).resize(300, 300, { fit: 'inside' }).png().toBuffer(),
+        'image/png',
+      )
+    : undefined;
+  const colors = {
+    primary: palette.primary,
+    ink: palette.ink,
+    accent: palette.accent,
+    onAccent: palette.onAccent,
+  };
+  const offerPercent = checkoutOffer(restaurant, new Date())?.percentOff;
   const html = onePagerHtml({
     name: restaurant.name,
     city: restaurant.address.city,
@@ -166,22 +181,12 @@ async function documents(browser: Browser, slug: string): Promise<void> {
         .toBuffer(),
       'image/jpeg',
     ),
-    logo: logoFile
-      ? dataUri(
-          await sharp(readFileSync(logoFile)).resize(300, 300, { fit: 'inside' }).png().toBuffer(),
-          'image/png',
-        )
-      : undefined,
+    logo,
     font: FONT,
     qrSvg: await qrSvg(audit.demo.url),
-    colors: {
-      primary: palette.primary,
-      ink: palette.ink,
-      accent: palette.accent,
-      onAccent: palette.onAccent,
-    },
+    colors,
     studio,
-    offerPercent: checkoutOffer(restaurant, new Date())?.percentOff,
+    offerPercent,
   });
   writeFileSync(join(dir, 'one-pager.html'), html);
   const page = await browser.newPage();
@@ -189,6 +194,24 @@ async function documents(browser: Browser, slug: string): Promise<void> {
   await page.evaluate('document.fonts.ready');
   await assertFits(page, 'one-pager');
   await page.pdf({ path: join(dir, 'one-pager.pdf'), format: 'Letter', printBackground: true });
-  await page.close();
   console.log(`  ↳ one-pager.pdf`);
+
+  const menuUrl = new URL('menu/', audit.demo.url).href;
+  const tent = tableTentHtml({
+    name: restaurant.name,
+    logo,
+    font: FONT,
+    colors,
+    offerPercent,
+    url: menuUrl,
+    qrSvg: await qrSvg(menuUrl),
+    studioName: studio.name,
+  });
+  writeFileSync(join(dir, 'table-tent.html'), tent);
+  await page.setContent(tent, { waitUntil: 'load' });
+  await page.evaluate('document.fonts.ready');
+  await assertFits(page, 'table tent');
+  await page.pdf({ path: join(dir, 'table-tent.pdf'), format: 'Letter', printBackground: true });
+  await page.close();
+  console.log(`  ↳ table-tent.pdf`);
 }
