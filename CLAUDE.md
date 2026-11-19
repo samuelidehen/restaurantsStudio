@@ -32,6 +32,7 @@ pnpm test:modes        # builds demo + production, checks banner/noindex/canonic
 pnpm format            # prettier --write
 pnpm demo:build <slug…> # build demo(s) → dist/<slug>-<token>/ (+ dist/_headers, robots.txt in demo mode)
                        #   env: DEMO_ORIGIN=https://… for absolute og:image (ADR-025); SITE_MODE=production needs SITE_URL
+pnpm pitch <slug…>     # pitch-kit/<slug>/ from the built demo: screens/ (iPhone + desktop; home, menu, cart)
 pnpm demo:gallery      # dist/gallery/: every built demo with a phone thumbnail (private, ADR-014); e2e expects it
 pnpm dev <slug>        # Astro dev server for one restaurant
 pnpm fixtures:scrub    # redact keys/tokens from tests/fixtures/menus/*.html before committing

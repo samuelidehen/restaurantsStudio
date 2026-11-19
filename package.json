@@ -28,13 +28,15 @@
     "data:fsa": "tsx packages/ingest/src/cli/fsa.ts",
     "e2e": "playwright test",
     "lhci": "lhci autorun",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "pitch": "tsx scripts/pitch.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
     "@eslint/js": "10.0.1",
     "@lhci/cli": "0.16.1",
     "@playwright/test": "1.65.1",
+    "@rdsf/pitch": "workspace:*",
     "@rdsf/schema": "workspace:*",
     "@types/node": "26.6.6",
     "eslint": "10.15.0",

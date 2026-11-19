@@ -1,0 +1,14 @@
+{
+  "name": "@rdsf/pitch",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pitch kit: demo screenshots, web-presence audit, before/after one-pager and QR flyer (US-7).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@playwright/test": "1.65.1",
+    "@rdsf/schema": "workspace:*"
+  }
+}

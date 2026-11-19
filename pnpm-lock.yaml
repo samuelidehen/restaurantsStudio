@@ -187,6 +187,9 @@ importers:
       '@playwright/test':
         specifier: 1.65.1
         version: 1.65.1
+      '@rdsf/pitch':
+        specifier: workspace:*
+        version: link:packages/pitch
       '@rdsf/schema':
         specifier: workspace:*
         version: link:packages/schema
@@ -235,6 +238,15 @@ importers:
       cheerio:
         specifier: 1.2.0
         version: 1.2.0
+
+  packages/pitch:
+    dependencies:
+      '@playwright/test':
+        specifier: 1.65.1
+        version: 1.65.1
+      '@rdsf/schema':
+        specifier: workspace:*
+        version: link:../schema
 
   packages/schema:
     dependencies:
