@@ -119,7 +119,7 @@ Resolved 2026-11-18:
 
 Deferred (owner: Samuel Haven):
 - ✅ Demo address: the free `haven-demos.pages.dev` (no custom domain for demos; ADR-026).
-- Haven Studios contact details (email, phone, website, logo file) for the banner link and pitch kit. Placeholders until provided; required before Gate 6 / Phase 5 output is pitched.
+- Haven Studios contact details (email, website, logo file; no phone for now, ADR-030) for the banner link and pitch kit. Placeholders until provided; required before Gate 6 / Phase 5 output is pitched.
 
 ### FR-PROD-1 Production readiness (added 2026-11-18, ADR-005)
 - Checkout calls an `OrderSubmitter` interface. Spec 001 ships only `DemoSubmitter` (no network). Spec 002 adds the real implementation.

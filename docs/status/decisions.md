@@ -238,3 +238,11 @@ Format: one entry per decision, newest at the bottom. Never edit an accepted ADR
   - Photos are illustrative: the menu says so ("Photos à titre indicatif" / "Photos for illustration"). A restaurant's own photos replace them later (ADR-008 c).
   - The performance budgets still apply (LCP < 2 s on simulated 4G). The hero is the only eager photo: AVIF/WebP at quality 40 under its gradient. Every other photo is deferred: its sources are set about 600 ms after `load`, at the next idle moment, then load lazily. Each distinct photo's srcset is written once per page, keeping the menu HTML near its old size. Banners are cropped to their shape at build time, and the first section's banner is hidden on phones. Measured: menu LCP is back to its pre-photo baseline, home went from 1.9 s to 1.5 s. Without JS, deferred photos don't show; the ordering flow needs JS anyway.
 - Consequences: About 60 Higgsfield credits (116 photos: 55 dishes × 2 settings + 6 heroes, GPT Image at medium quality). The repo grows by a few MB of source images. `brand.json` can name a hero photo or switch photos off (`photos: false`).
+
+## ADR-030: Gate 6 approved; studio contact without a phone number
+- Date: 2026-11-19 · Status: accepted (owner)
+- Context: The owner reviewed the live demos with photos ("the pictures look really good"), added the One-time PIN login to Zero Trust, and supplied the studio contact details, asking to drop the phone number for now.
+- Decision:
+  - `content/studio.json`: email `samueliden57@gmail.com`, website the owner's LinkedIn profile. The `phone` field is removed from the `Studio` schema and the one-pager's contact line; a pitch document is complete with name, email and website.
+  - Gate 6 is approved; Phase 7 starts.
+- Consequences: The pitch PDFs lose their BROUILLON/DRAFT watermark. A phone number can come back later as an optional field.

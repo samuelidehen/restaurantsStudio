@@ -63,8 +63,9 @@ export function studioLine(lang: PitchLang, studio: Studio): string {
   const parts = [
     `<strong>${esc(studio.name)}</strong>`,
     studio.email ? esc(studio.email) : missing,
-    studio.phone ? esc(studio.phone) : missing,
-    studio.website ? esc(studio.website.replace(/^https?:\/\//, '').replace(/\/$/, '')) : missing,
+    studio.website
+      ? esc(studio.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))
+      : missing,
   ];
   return parts.join(' · ');
 }

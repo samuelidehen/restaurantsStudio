@@ -82,11 +82,11 @@ describe('one-pager (T052)', () => {
       input(audit({ url: null, source: 'none' }), {
         name: 'Haven Studios',
         email: 'bonjour@example.com',
-        phone: '514 555-0100',
-        website: 'https://example.com',
+        website: 'https://www.linkedin.com/in/example/',
       }),
     );
     expect(done).not.toContain('class="draft"');
+    expect(done).toContain('linkedin.com/in/example');
     expect(studioLine('fr', { name: 'Haven Studios' })).toContain('[à compléter]');
   });
 

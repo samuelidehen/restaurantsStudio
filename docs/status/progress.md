@@ -3,9 +3,9 @@
 > Updated by the agent at the end of every task and session. The owner reads this first.
 
 **Active spec:** 001-demo-site-factory
-**Current phase:** 6 — Batch & deploy
-**Next gate:** 🚦 Gate 6 reached: 10 pilots live privately, QA green; awaiting owner review.
-**Last updated:** 2026-11-19 (Phase 6 done: at Gate 6)
+**Current phase:** 7 — Pilot & learn
+**Next gate:** none in spec 001; spec 002 needs owner approval (T071).
+**Last updated:** 2026-11-19 (Gate 6 approved, ADR-030)
 
 ## Snapshot
 | Phase | Status | Tasks done | Notes |
@@ -15,14 +15,15 @@
 | 2 Site core | done ✅ | 10/10 | Gate 4 approved (ADR-024) |
 | 3 Sales & SEO | ✅ done | 8/8 | T030–T037 (ADR-025) |
 | 4 Templates | ✅ done | 7/7 | Gate 5 ✅ (ADR-027); T045–T046 food photos (ADR-029) |
-| 5 Pitch kit | ✅ done | 5/5 | T050–T054 (ADR-028); PDFs are drafts until studio contact is set |
-| 6 Batch & deploy | 🚦 Gate 6 | 3/3 | T060–T062; live on haven-demos.pages.dev |
-| 7 Pilot | not started | 0/2 | |
+| 5 Pitch kit | ✅ done | 5/5 | T050–T054 (ADR-028); studio contact set (ADR-030) |
+| 6 Batch & deploy | ✅ done | 3/3 | Gate 6 ✅ (ADR-030); live on haven-demos.pages.dev |
+| 7 Pilot | in progress | 0/2 | |
 
 ## In progress
-🚦 Gate 6: owner reviews the live demos, now with food photos (ADR-029)
+T070: review the 10 pilots' data
 
-## Resolved 2026-11-18
+## Resolved
+- ✅ Gate 6 approved; One-time PIN login added; studio email and website set, no phone (ADR-030)
 - ✅ Templates: by cuisine; logo colours, refined to a natural palette (ADR-027, Gate 5)
 - ✅ Cloudflare: account, API token (Pages + Access) in `.env` and GitHub secrets; `haven-demos` Pages project exists; Zero Trust enabled; gallery access for the owner's email (in `.env`, `ACCESS_EMAILS`)
 - ✅ Studio name: Haven Studios (ADR-004)
@@ -40,13 +41,6 @@
 
 ## Blocked / waiting on owner
 No hard blockers.
-
-**Deferred (owner: Samuel Haven):**
-1. ✅ Demo address: free `haven-demos.pages.dev`, no custom domain (ADR-026). ✅ Pages project `haven-demos` created by direct upload (placeholder live; `X-Robots-Tag: noindex, nofollow` verified 2026-11-19). Still owner: Zero Trust Access on `haven-demos.pages.dev/gallery*`, and the `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` GitHub secrets, before T061.
-2. Haven Studios contact details: email, phone, website → `content/studio.json`. Until then the pitch PDFs print "[à compléter]" and a BROUILLON/DRAFT watermark.
-3. A free Cloudflare account, needed by T061.
-
-**Owner, 1 click:** Zero Trust → Settings → Authentication → Login methods → Add new → **One-time PIN**, so the gallery login emails you a code (docs/deploy.md).
 
 **Housekeeping (owner, optional):** `~/.npm` contains root-owned files, so plain `npm` commands fail with EACCES. pnpm is unaffected. To fix it, run `sudo chown -R 501:20 ~/.npm`.
 
